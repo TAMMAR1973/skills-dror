@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>מרחב הסקילים של תמר חמאדה — רעיונות פוגשים בינה</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff5fa; --card:rgba(255,255,255,.88);
+  --ink:#2c1454; --body:#453068; --muted:#6b5496; --line:#f0d9ec;
+  --pink:#ec2c8c; --pink-soft:#ff4fa3; --violet:#7c3aed; --turq:#0aa79b; --gold:#d97706; --blue:#2563eb;
+  --radius:20px;
+  --shadow-card:0 18px 40px rgba(190,90,170,.16),0 4px 14px rgba(124,58,237,.08);
+  --shadow-soft:0 10px 26px rgba(190,90,170,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+/* Hebrew page: everything reads right-to-left. Only math formulas and
+   hotspot numbers keep left-to-right, via their own rules below. */
+html,body{direction:rtl;text-align:right}
+.wrap,header,section,details,summary,.skill,.gift-skill,.way-card,.field,.step,.col,.ex-card,.channel,.prompt-box,.credit-box,pre.skilltext{direction:rtl;text-align:right}
+pre.skilltext{unicode-bidi:plaintext}
+input,textarea,select{direction:rtl;text-align:right}
+ul,ol{direction:rtl}
+
+body{
+  font-family:'Heebo',system-ui,sans-serif;background:
+  radial-gradient(820px 460px at 88% -4%,rgba(255,150,205,.42),transparent 62%),
+  radial-gradient(760px 520px at 4% 2%,rgba(140,230,225,.38),transparent 60%),
+  radial-gradient(900px 640px at 50% 108%,rgba(196,170,255,.34),transparent 62%),
+  linear-gradient(180deg,#fff0f7 0%,#fdf2fb 34%,#f4efff 68%,#eef9fb 100%);
+  background-attachment:fixed;
+  color:var(--ink);line-height:1.65;min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:#ffd3e9}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 70px;position:relative}
+a{color:#0e7490}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:'Rubik','Heebo',sans-serif;line-height:1.25}
+
+/* ===== header + decorative glossy orbs ===== */
+header{padding:38px 0 6px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;position:relative}
+.logo{width:108px;height:108px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 3px rgba(236,44,140,.45),0 16px 34px rgba(236,44,140,.30);flex:none;position:relative;z-index:1}
+.head-text{flex:1;min-width:260px;position:relative;z-index:1}
+.kicker{color:var(--turq);font-weight:800;font-size:.98rem}
+h1{font-size:clamp(2.1rem,5.6vw,3.4rem);font-weight:800;background:linear-gradient(92deg,#33106e 5%,var(--violet) 45%,var(--pink) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(236,44,140,.20))}
+.lede{color:var(--body);font-size:1.09rem;max-width:650px;margin-top:8px}
+.orbs{position:absolute;inset:0;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;box-shadow:inset -6px -8px 14px rgba(90,10,80,.22),inset 5px 7px 10px rgba(255,255,255,.85),0 14px 24px rgba(190,90,170,.28);animation:floaty 5.5s ease-in-out infinite alternate}
+.orb::after{content:"";position:absolute;top:14%;inset-inline-start:18%;width:34%;height:24%;border-radius:50%;background:rgba(255,255,255,.9);filter:blur(1px);transform:rotate(-24deg)}
+.o1{width:58px;height:58px;top:-6px;inset-inline-end:4%;background:radial-gradient(circle at 32% 28%,#ffd3e9,#ff4fa3 55%,#d61c7e)}
+.o2{width:34px;height:34px;top:64px;inset-inline-end:13%;background:radial-gradient(circle at 32% 28%,#d9fffa,#2ee6d6 55%,#0aa79b);animation-delay:-1.6s}
+.o3{width:22px;height:22px;top:8px;inset-inline-end:17%;background:radial-gradient(circle at 32% 28%,#fff3cf,#ffc94d 55%,#e8930c);animation-delay:-3s}
+.spark{position:absolute;background:linear-gradient(180deg,#ffd76e,#f59e0b);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 4px 6px rgba(245,158,11,.45));animation:twinkle 3.4s ease-in-out infinite alternate}
+.s1{width:30px;height:30px;top:118px;inset-inline-end:6%}
+.s2{width:18px;height:18px;top:26px;inset-inline-end:24%;background:linear-gradient(180deg,#ff9ecd,#ec2c8c);animation-delay:-1.4s}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-11px)}}
+@keyframes twinkle{from{transform:scale(.82) rotate(0deg);opacity:.75}to{transform:scale(1.12) rotate(14deg);opacity:1}}
+.swoosh{display:block;width:100%;height:36px;margin:6px 0 2px;filter:drop-shadow(0 4px 6px rgba(124,58,237,.22))}
+@media (prefers-reduced-motion:reduce){.orb,.spark{animation:none}}
+
+
+/* ===== part heads + manual example ===== */
+.part-head{margin:48px 0 4px;text-align:center}
+.way-orb,.way-card .way-num{position:relative;display:grid;place-items:center;border-radius:50%;color:#fff;font-family:'Rubik','Heebo',sans-serif;font-weight:800;border:3px solid #fff;text-shadow:0 2px 3px rgba(60,0,60,.45)}
+.way-orb{width:58px;height:58px;margin:0 auto;font-size:1.6rem}
+.way-card .way-num{width:50px;height:50px;font-size:1.4rem}
+.way-orb::before,.way-card .way-num::before{content:"";position:absolute;top:8%;inset-inline-start:16%;width:40%;height:27%;border-radius:50%;background:rgba(255,255,255,.92);filter:blur(1px);transform:rotate(-24deg);pointer-events:none}
+.way-orb.n1,.way-card:nth-child(1) .way-num{background:radial-gradient(circle at 32% 24%,#ffb1d9,var(--pink-soft) 48%,#c91872);box-shadow:inset 0 3px 4px rgba(255,255,255,.85),inset 0 -7px 11px rgba(120,0,60,.38),0 6px 0 #a3135f,0 16px 26px rgba(236,44,140,.40)}
+.way-orb.n2,.way-card:nth-child(2) .way-num{background:radial-gradient(circle at 32% 24%,#d6c2ff,#9b5cff 48%,#5b21b6);box-shadow:inset 0 3px 4px rgba(255,255,255,.85),inset 0 -7px 11px rgba(60,10,140,.38),0 6px 0 #4c1d95,0 16px 26px rgba(124,58,237,.38)}
+.way-orb.n3,.way-card:nth-child(3) .way-num{background:radial-gradient(circle at 32% 24%,#b8f6ef,#2ee6d6 48%,#078578);box-shadow:inset 0 3px 4px rgba(255,255,255,.85),inset 0 -7px 11px rgba(0,90,84,.38),0 6px 0 #05665c,0 16px 26px rgba(10,167,155,.38)}
+.part-head h2{font-size:clamp(1.7rem,4.4vw,2.5rem);margin-top:14px;background:linear-gradient(92deg,#33106e,var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(124,58,237,.16))}
+.part-head p{color:var(--body);max-width:700px;margin:8px auto 0;font-size:1.05rem}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 4px}
+.way-card{display:flex;flex-direction:column;gap:6px;border-radius:20px;padding:20px;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 2px 3px #fff,var(--shadow-soft);text-decoration:none;color:var(--ink);transition:transform .13s,box-shadow .13s}
+.way-card:nth-child(1){background:linear-gradient(180deg,#fff5fa,#fde7f3)}
+.way-card:nth-child(2){background:linear-gradient(180deg,#f8f5ff,#ece3ff)}
+.way-card:nth-child(3){background:linear-gradient(180deg,#f2fcfb,#ddf6f3)}
+.way-card:hover{transform:translateY(-3px)}
+.way-card h3{font-size:1.16rem;line-height:1.35}
+.way-card p{color:var(--body);font-size:.95rem}
+@media (max-width:820px){.ways{grid-template-columns:1fr}}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 4px}
+.field{border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 2px 3px #fff,var(--shadow-soft);display:flex;flex-direction:column;gap:8px}
+.field:nth-child(1){background:linear-gradient(180deg,#fff5fa,#fde7f3)}
+.field:nth-child(2){background:linear-gradient(180deg,#f8f5ff,#ece3ff)}
+.field-label{font-weight:900;font-size:.98rem}
+.field:nth-child(1) .field-label{color:#c91872}
+.field:nth-child(2) .field-label{color:#6d28d9}
+.field .value{font-weight:800;font-size:1.12rem;color:var(--ink);line-height:1.55}
+.field .why{color:var(--muted);font-size:.93rem;flex:1}
+.field .copy-btn{align-self:flex-start}
+.manual pre.skilltext{max-height:none}
+.manual .prompt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.manual .prompt-head h3{color:#078578;font-size:1.08rem}
+@media (max-width:820px){.field-grid{grid-template-columns:1fr}.field .copy-btn{align-self:stretch}}
+
+/* ===== steps ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-soft)}
+.step .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;border:3px solid #fff;background:radial-gradient(circle at 32% 26%,#ff9ecd,var(--pink-soft) 52%,#d61c7e);box-shadow:inset 0 -4px 7px rgba(120,0,60,.35),0 7px 14px rgba(236,44,140,.38);text-shadow:0 1px 2px rgba(120,0,60,.45);margin-bottom:10px}
+.step:nth-child(2) .num{background:radial-gradient(circle at 32% 26%,#cdb4ff,#9b5cff 52%,#6d28d9);box-shadow:inset 0 -4px 7px rgba(60,10,140,.35),0 7px 14px rgba(124,58,237,.36)}
+.step:nth-child(3) .num{background:radial-gradient(circle at 32% 26%,#a7f3ea,#2ee6d6 52%,#0aa79b);box-shadow:inset 0 -4px 7px rgba(0,90,84,.35),0 7px 14px rgba(10,167,155,.36)}
+.step:nth-child(4) .num{background:radial-gradient(circle at 32% 26%,#ffe3a3,#ffc94d 52%,#e8930c);box-shadow:inset 0 -4px 7px rgba(140,80,0,.35),0 7px 14px rgba(232,147,12,.36)}
+.step h3{font-size:1.04rem;margin-bottom:4px}
+.step p{color:var(--body);font-size:.94rem}
+
+/* ===== skill cards ===== */
+.skill{margin-top:46px;background:linear-gradient(90deg,var(--pink-soft),var(--violet),#2ee6d6) top/100% 7px no-repeat,var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 26px 26px;box-shadow:var(--shadow-card)}
+.skill-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.badge{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-family:'Rubik';font-weight:800;font-size:1.55rem;color:#fff;border:3px solid #fff;text-shadow:0 2px 3px rgba(60,0,60,.35)}
+.b1{background:radial-gradient(circle at 32% 24%,#ffb1d9,var(--pink-soft) 48%,#c91872);box-shadow:inset 0 -6px 10px rgba(120,0,60,.38),0 12px 22px rgba(236,44,140,.42)}
+.b2{background:radial-gradient(circle at 32% 24%,#d6c2ff,#9b5cff 48%,#5b21b6);box-shadow:inset 0 -6px 10px rgba(60,10,140,.38),0 12px 22px rgba(124,58,237,.40)}
+.b3{background:radial-gradient(circle at 32% 24%,#b8f6ef,#2ee6d6 48%,#078578);box-shadow:inset 0 -6px 10px rgba(0,90,84,.38),0 12px 22px rgba(10,167,155,.40)}
+.skill-head h2{font-size:clamp(1.55rem,3.6vw,2.15rem);background:linear-gradient(92deg,#33106e,var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(124,58,237,.16))}
+.skill-head .sub{color:var(--body);max-width:710px;margin-top:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0}
+.col{border-radius:18px;padding:16px;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 2px 3px #fff,var(--shadow-soft)}
+.col:nth-child(1){background:linear-gradient(180deg,#fff5fa,#fde7f3)}
+.col:nth-child(2){background:linear-gradient(180deg,#f8f5ff,#ece3ff)}
+.col:nth-child(3){background:linear-gradient(180deg,#f2fcfb,#ddf6f3)}
+.col h3{font-size:.99rem;margin-bottom:7px}
+.col:nth-child(1) h3{color:#c91872}
+.col:nth-child(2) h3{color:#6d28d9}
+.col:nth-child(3) h3{color:#078578}
+.col ul{list-style:none}
+.col li{padding-inline-start:18px;position:relative;color:var(--body);font-size:.95rem;margin-bottom:5px}
+.col li::before{content:"";position:absolute;inset-inline-start:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb1d9,var(--pink));box-shadow:0 2px 4px rgba(236,44,140,.4)}
+.col:nth-child(2) li::before{background:radial-gradient(circle at 35% 30%,#d6c2ff,var(--violet));box-shadow:0 2px 4px rgba(124,58,237,.4)}
+.col:nth-child(3) li::before{background:radial-gradient(circle at 35% 30%,#b8f6ef,#0aa79b);box-shadow:0 2px 4px rgba(10,167,155,.4)}
+
+/* ===== 4D glossy buttons ===== */
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 4px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:800;font-size:1rem;text-decoration:none;min-height:50px;transition:transform .13s,box-shadow .13s}
+.btn-main{background:linear-gradient(180deg,#ff8ac6 0%,#f43f9e 46%,#d61c7e 100%);color:#fff;border:1px solid rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(120,0,60,.5);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(120,0,60,.38),0 6px 0 #a3135f,0 16px 26px rgba(236,44,140,.36)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(120,0,60,.38),0 8px 0 #a3135f,0 20px 30px rgba(236,44,140,.4)}
+.btn-main:active{transform:translateY(4px);box-shadow:inset 0 2px 2px rgba(255,255,255,.6),inset 0 -3px 6px rgba(120,0,60,.38),0 2px 0 #a3135f,0 8px 16px rgba(236,44,140,.32)}
+.btn-ghost{background:linear-gradient(180deg,#ffffff,#f1eaff);border:1px solid #d9c6f5;color:#5b21b6;box-shadow:inset 0 2px 2px #fff,inset 0 -3px 6px rgba(124,58,237,.14),0 6px 0 #c4a8ee,0 14px 24px rgba(124,58,237,.20)}
+.btn-ghost:hover{transform:translateY(-2px);box-shadow:inset 0 2px 2px #fff,inset 0 -3px 6px rgba(124,58,237,.14),0 8px 0 #c4a8ee,0 18px 28px rgba(124,58,237,.24)}
+.btn-ghost:active{transform:translateY(4px);box-shadow:inset 0 2px 2px #fff,0 2px 0 #c4a8ee,0 8px 16px rgba(124,58,237,.18)}
+.copy-btn{background:linear-gradient(180deg,#5ff0df,#14c8b8 48%,#078578);color:#fff;border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:10px 20px;font-weight:800;min-height:44px;text-shadow:0 1px 3px rgba(0,80,74,.5);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(0,90,84,.38),0 5px 0 #05665c,0 12px 20px rgba(10,167,155,.34);transition:transform .13s,box-shadow .13s}
+.copy-btn:hover{transform:translateY(-2px);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(0,90,84,.38),0 7px 0 #05665c,0 16px 24px rgba(10,167,155,.38)}
+.copy-btn:active{transform:translateY(3px);box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 2px 0 #05665c,0 8px 14px rgba(10,167,155,.3)}
+.copy-btn.done{background:linear-gradient(180deg,#ffd76e,#f5a623 55%,#d97706);box-shadow:inset 0 2px 2px rgba(255,255,255,.8),inset 0 -4px 7px rgba(140,80,0,.35),0 5px 0 #b45309,0 12px 20px rgba(217,119,6,.34)}
+
+.demo-label{margin:26px 0 12px;font-weight:800;color:#c91872;display:flex;align-items:center;gap:12px;font-size:1.04rem}
+.demo-label::after{content:"";flex:1;height:5px;border-radius:999px;background:linear-gradient(90deg,var(--pink-soft),var(--violet),#2ee6d6,transparent);opacity:.75}
+details{margin-top:16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.75);box-shadow:var(--shadow-soft)}
+summary{padding:14px 18px;font-weight:800;cursor:pointer;min-height:48px;color:#5b21b6}
+details .inner{padding:0 18px 18px}
+pre.skilltext{white-space:pre-wrap;word-break:break-word;background:linear-gradient(180deg,#fdfaff,#f6efff);border:1px solid #e4d4f7;border-radius:14px;padding:16px;font-family:'Heebo',sans-serif;font-size:.9rem;line-height:1.7;max-height:420px;overflow:auto;color:#3a2166}
+.prompt-box{background:linear-gradient(180deg,#fff8fc,#ffeef7);border:2px dashed #f2a9cf;border-radius:18px;padding:16px 18px;margin-top:16px;color:var(--body)}
+.prompt-box .row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.prompt-box strong{color:#a3135f}
+
+/* ===== hotspot demo: 4D glossy buttons, locked until previous station is done ===== */
+.scene{position:relative;border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 20px 42px rgba(190,90,170,.30)}
+.scene img{display:block;width:100%;height:auto}
+.hot{position:absolute;width:60px;height:60px;margin:-30px;border-radius:50%;border:4px solid #fff;color:#fff;font-family:'Rubik','Heebo',sans-serif;font-weight:800;font-size:1.35rem;display:grid;place-items:center;z-index:2;
+  background:radial-gradient(circle at 32% 24%,var(--c1),var(--c2) 52%,var(--c3));
+  box-shadow:inset 0 3px 4px rgba(255,255,255,.85),inset 0 -7px 11px rgba(60,0,60,.34),0 7px 0 var(--edge),0 18px 28px rgba(60,10,80,.42);
+  text-shadow:0 2px 3px rgba(60,0,60,.5);transition:transform .14s,box-shadow .14s,filter .2s,opacity .2s}
+.hot>span:first-child{color:#fff;position:relative;z-index:1}
+.hot::before{content:"";position:absolute;top:9%;inset-inline-start:17%;width:38%;height:26%;border-radius:50%;background:rgba(255,255,255,.92);filter:blur(1px);transform:rotate(-24deg);pointer-events:none}
+.hot.open::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid currentColor;opacity:.75;animation:pulse 1.8s ease-out infinite;pointer-events:none}
+@keyframes pulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hot.open::after{animation:none}}
+.hot:not(.locked):hover{transform:translateY(-3px) scale(1.07);box-shadow:inset 0 3px 4px rgba(255,255,255,.85),inset 0 -7px 11px rgba(60,0,60,.34),0 10px 0 var(--edge),0 24px 32px rgba(60,10,80,.45)}
+.hot:not(.locked):active{transform:translateY(4px);box-shadow:inset 0 3px 4px rgba(255,255,255,.7),inset 0 -5px 8px rgba(60,0,60,.34),0 3px 0 var(--edge),0 10px 18px rgba(60,10,80,.4)}
+.hot.locked{filter:grayscale(.88);opacity:.6;cursor:not-allowed}
+.hot .lock-badge{position:absolute;bottom:-5px;inset-inline-end:-5px;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#fff,#e9e2f5);border:2px solid #fff;display:grid;place-items:center;box-shadow:0 4px 9px rgba(60,10,80,.4)}
+.hot .lock-badge svg{width:13px;height:13px;fill:#5b21b6}
+.hot:not(.locked) .lock-badge{display:none}
+.hot.done{--c1:#bbf7d0;--c2:#22c55e;--c3:#15803d;--edge:#166534;color:#22c55e}
+.teacher-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.teacher-bar .btn-small{padding:10px 19px;min-height:44px;font-size:.95rem}
+.teacher-bar label.btn{cursor:pointer}
+.edit-hint{flex-basis:100%;background:linear-gradient(180deg,#fff8fc,#ffeef7);border:2px dashed #f2a9cf;border-radius:14px;padding:11px 15px;color:var(--body);font-weight:700}
+.scene.editing{outline:4px dashed var(--pink);outline-offset:4px}
+.scene.editing .hot{filter:none;opacity:1;cursor:grab;touch-action:none}
+.scene.editing .hot:active{cursor:grabbing}
+.hot.dragging{transform:scale(1.14);z-index:5}
+.hot:focus-visible{border-radius:50%}
+.station{margin-top:14px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:18px;padding:18px;min-height:132px;box-shadow:var(--shadow-soft)}
+.station h3{margin-bottom:6px}
+.station p{color:var(--body)}
+.station .tag{display:inline-block;border-radius:999px;padding:3px 14px;font-size:.86rem;font-weight:800;color:#33106e;margin-bottom:8px;box-shadow:inset 0 2px 2px rgba(255,255,255,.7),0 4px 10px rgba(124,58,237,.22)}
+.progress{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:800;color:#5b21b6}
+.bar{flex:1;height:14px;border-radius:999px;background:#f3e2f2;box-shadow:inset 0 2px 4px rgba(124,58,237,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(180deg,#5ff0df,#14c8b8 45%,#ec2c8c 130%);border-radius:999px;box-shadow:inset 0 2px 2px rgba(255,255,255,.7);transition:width .4s}
+.quiz-opts{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.quiz-opts button{background:linear-gradient(180deg,#ffffff,#f4edff);color:#4c1d95;border:1px solid #d9c6f5;border-radius:999px;padding:10px 19px;font-weight:800;min-height:46px;box-shadow:inset 0 2px 2px #fff,0 4px 0 #cdb1f2,0 10px 18px rgba(124,58,237,.16);transition:transform .13s,box-shadow .13s}
+.quiz-opts button:hover{transform:translateY(-2px);box-shadow:inset 0 2px 2px #fff,0 6px 0 #cdb1f2,0 14px 20px rgba(124,58,237,.2)}
+.quiz-opts button:active{transform:translateY(2px);box-shadow:inset 0 2px 2px #fff,0 2px 0 #cdb1f2}
+.quiz-opts button.right{background:linear-gradient(180deg,#dcfce7,#bbf7d0);border-color:#22c55e;color:#14532d;box-shadow:inset 0 2px 2px #fff,0 4px 0 #4ade80}
+.quiz-opts button.wrong{background:linear-gradient(180deg,#ffe4f0,#fecdd9);border-color:var(--pink);color:#831843;box-shadow:inset 0 2px 2px #fff,0 4px 0 #f472b6}
+.feedback{margin-top:10px;font-weight:800;min-height:1.6em}
+
+.film{margin-top:14px;border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 14px 30px rgba(124,58,237,.28);background:linear-gradient(150deg,#33106e,#7c3aed 55%,#ec2c8c 130%)}
+.film-screen{min-height:118px;display:grid;place-items:center;text-align:center;padding:20px 22px;color:#fff}
+.film-screen .scene-num{font-size:.85rem;font-weight:800;opacity:.85;margin-bottom:6px}
+.film-screen .caption{font-size:1.14rem;font-weight:800;line-height:1.55;text-shadow:0 2px 5px rgba(40,0,70,.5);max-width:560px}
+.film-controls{display:flex;align-items:center;gap:9px;padding:10px 14px;background:rgba(30,8,64,.55);flex-wrap:wrap}
+.film-controls button{background:linear-gradient(180deg,#ffffff,#ffeef7);border:1px solid #f2a9cf;color:#a3135f;border-radius:999px;padding:8px 17px;font-weight:800;min-height:42px;box-shadow:inset 0 2px 2px #fff,0 4px 0 #f2a9cf;transition:transform .13s}
+.film-controls button:hover{transform:translateY(-2px)}
+.film-controls button:active{transform:translateY(2px)}
+.film-bar{flex:1;min-width:90px;height:10px;border-radius:999px;background:rgba(255,255,255,.3);overflow:hidden}
+.film-bar i{display:block;height:100%;background:linear-gradient(90deg,#2ee6d6,#ffc94d);border-radius:999px;transition:width .35s}
+.film-note{color:#fff;font-size:.88rem;font-weight:700}
+.film-screen mark{background:linear-gradient(180deg,#ffe9a8,#ffc94d);color:#5b21b6;border-radius:6px;padding:0 6px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* ===== space picker: three 4D buttons, one space open at a time ===== */
+.picker-hint{text-align:center;color:var(--body);font-weight:700;margin:30px 0 14px;font-size:1.05rem}
+.space-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.space-btn{position:relative;text-align:right;border-radius:24px;padding:22px 20px 18px;color:#fff;border:1px solid rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(60,0,60,.45);transition:transform .13s,box-shadow .13s;min-height:132px;display:flex;flex-direction:column;gap:4px}
+.space-btn::before{content:"";position:absolute;top:7%;inset-inline-start:7%;width:42%;height:26%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(3px);transform:rotate(-14deg);pointer-events:none}
+.space-btn .sb-num{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:'Rubik','Heebo',sans-serif;font-weight:800;font-size:1.2rem;background:rgba(255,255,255,.92);color:#4c1d95;text-shadow:none;border:3px solid #fff;box-shadow:inset 0 -3px 5px rgba(124,58,237,.25),0 6px 12px rgba(60,10,80,.30);margin-bottom:6px}
+.space-btn .sb-title{position:relative;font-family:'Rubik','Heebo',sans-serif;font-weight:800;font-size:1.28rem;line-height:1.3}
+.space-btn .sb-sub{position:relative;font-size:.94rem;line-height:1.5;opacity:.96}
+.space-btn .sb-state{position:relative;margin-top:auto;padding-top:10px;font-weight:800;font-size:.92rem}
+.sb1{background:linear-gradient(180deg,#ff8ac6 0%,#f43f9e 46%,#d61c7e 100%);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -5px 9px rgba(120,0,60,.38),0 7px 0 #a3135f,0 18px 28px rgba(236,44,140,.36)}
+.sb2{background:linear-gradient(180deg,#c99aff 0%,#8b5cf6 46%,#6d28d9 100%);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -5px 9px rgba(60,10,140,.38),0 7px 0 #4c1d95,0 18px 28px rgba(124,58,237,.36)}
+.sb3{background:linear-gradient(180deg,#5ff0df 0%,#14c8b8 46%,#078578 100%);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -5px 9px rgba(0,90,84,.38),0 7px 0 #05665c,0 18px 28px rgba(10,167,155,.34)}
+.space-btn:hover{transform:translateY(-3px)}
+.space-btn:active{transform:translateY(4px)}
+.space-btn.active{outline:3px solid #fff;outline-offset:2px;filter:saturate(1.12)}
+.skill[hidden],.way-panel[hidden]{display:none}
+.way-panel .part-head{margin-top:34px}
+.way-panel .skill{margin-top:24px}
+.what-card{margin:18px auto 0;max-width:820px;text-align:center;background:linear-gradient(135deg,#ffe3f1 0%,#e9e2ff 55%,#d9f6f3 100%);border:1px solid #f6c6e0;border-radius:24px;padding:26px 28px;box-shadow:inset 0 2px 3px #fff,var(--shadow-soft)}
+.what-card p{font-family:'Rubik','Heebo',sans-serif;font-weight:700;font-size:clamp(1.15rem,2.8vw,1.45rem);line-height:1.55;color:#3a2166}
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px auto 0;max-width:980px;text-align:right}
+.gift-skill{display:flex;flex-direction:column;gap:7px;border-radius:22px;padding:20px;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 2px 3px #fff,var(--shadow-soft)}
+.gift-skill:nth-child(1){background:linear-gradient(180deg,#fff5fa,#fde7f3)}
+.gift-skill:nth-child(2){background:linear-gradient(180deg,#f8f5ff,#ece3ff)}
+.gift-skill:nth-child(3){background:linear-gradient(180deg,#f2fcfb,#ddf6f3)}
+.gift-skill .gift-num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:'Rubik','Heebo',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;border:3px solid #fff;text-shadow:0 2px 3px rgba(60,0,60,.4)}
+.gift-skill:nth-child(1) .gift-num{background:radial-gradient(circle at 32% 24%,#ffb1d9,var(--pink-soft) 48%,#c91872);box-shadow:inset 0 -5px 9px rgba(120,0,60,.38),0 6px 0 #a3135f,0 14px 22px rgba(236,44,140,.38)}
+.gift-skill:nth-child(2) .gift-num{background:radial-gradient(circle at 32% 24%,#d6c2ff,#9b5cff 48%,#5b21b6);box-shadow:inset 0 -5px 9px rgba(60,10,140,.38),0 6px 0 #4c1d95,0 14px 22px rgba(124,58,237,.36)}
+.gift-skill:nth-child(3) .gift-num{background:radial-gradient(circle at 32% 24%,#b8f6ef,#2ee6d6 48%,#078578);box-shadow:inset 0 -5px 9px rgba(0,90,84,.38),0 6px 0 #05665c,0 14px 22px rgba(10,167,155,.36)}
+.gift-skill .gift-credit{font-size:.86rem;color:var(--muted);flex:none}
+.gift-skill h3{font-size:1.22rem;color:#3a2166;line-height:1.35;text-align:right}
+.gift-skill p{color:var(--body);font-size:.97rem;flex:1;max-width:none;margin:0;text-align:right}
+.gift-skill .btn{justify-content:center;width:100%;margin-top:6px}
+.btn-dl-violet{background:linear-gradient(180deg,#c99aff 0%,#8b5cf6 46%,#6d28d9 100%);color:#fff;border:1px solid rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(60,10,140,.5);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(60,10,140,.38),0 6px 0 #4c1d95,0 16px 26px rgba(124,58,237,.34)}
+.btn-dl-violet:hover{transform:translateY(-2px)}
+.btn-dl-violet:active{transform:translateY(4px);box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 2px 0 #4c1d95,0 8px 16px rgba(124,58,237,.3)}
+.btn-dl-teal{background:linear-gradient(180deg,#5ff0df 0%,#14c8b8 46%,#078578 100%);color:#fff;border:1px solid rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,80,74,.5);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(0,90,84,.38),0 6px 0 #05665c,0 16px 26px rgba(10,167,155,.34)}
+.btn-dl-teal:hover{transform:translateY(-2px)}
+.btn-dl-teal:active{transform:translateY(4px);box-shadow:inset 0 2px 2px rgba(255,255,255,.6),0 2px 0 #05665c,0 8px 16px rgba(10,167,155,.3)}
+@media (max-width:820px){.gift-grid{grid-template-columns:1fr}}
+details.rules summary{font-family:'Rubik','Heebo',sans-serif;font-size:1.25rem;color:#b45309;padding:0;min-height:0}
+details.rules ul{margin-top:14px}
+
+/* ===== gift button at the bottom ===== */
+.gift-wrap{margin-top:46px;text-align:center}
+.gift-btn{position:relative;width:100%;border-radius:999px;padding:20px 28px;font-family:'Rubik','Heebo',sans-serif;font-weight:800;font-size:clamp(1.15rem,3.4vw,1.5rem);color:#fff;border:1px solid rgba(255,255,255,.8);text-shadow:0 1px 3px rgba(120,60,0,.55);background:linear-gradient(180deg,#ffd76e 0%,#f5a623 48%,#d97706 100%);box-shadow:inset 0 2px 2px rgba(255,255,255,.85),inset 0 -5px 9px rgba(140,80,0,.38),0 7px 0 #b45309,0 20px 32px rgba(217,119,6,.38);transition:transform .13s,box-shadow .13s;min-height:64px}
+.gift-btn:hover{transform:translateY(-2px)}
+.gift-btn:active{transform:translateY(4px);box-shadow:inset 0 2px 2px rgba(255,255,255,.7),inset 0 -4px 7px rgba(140,80,0,.38),0 3px 0 #b45309,0 10px 20px rgba(217,119,6,.32)}
+.gift-panel{margin-top:18px;background:linear-gradient(135deg,#fff7e0 0%,#ffe3f1 55%,#e9e2ff 100%);border:1px solid #f6d9a8;border-radius:24px;padding:26px 22px;box-shadow:inset 0 2px 3px #fff,var(--shadow-soft);text-align:center}
+.gift-panel[hidden]{display:none}
+.gift-panel h2{font-size:1.5rem;color:#92400e;margin-bottom:8px}
+.gift-panel p{color:var(--body);max-width:600px;margin:0 auto}
+@media (max-width:820px){.space-picker{grid-template-columns:1fr}.space-btn{min-height:0}}
+
+/* ===== examples per space + correct math writing ===== */
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+.ex-card{border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 2px 3px #fff,var(--shadow-soft);display:flex;flex-direction:column;gap:8px}
+.ex-card:nth-child(1){background:linear-gradient(180deg,#fff5fa,#fde7f3)}
+.ex-card:nth-child(2){background:linear-gradient(180deg,#f2fcfb,#ddf6f3)}
+.ex-card:nth-child(3){background:linear-gradient(180deg,#f8f5ff,#ece3ff)}
+.ex-tag{align-self:flex-start;border-radius:999px;padding:3px 14px;font-size:.86rem;font-weight:800;color:#33106e;background:rgba(255,255,255,.85);box-shadow:inset 0 2px 2px #fff,0 4px 10px rgba(124,58,237,.20)}
+.ex-card h3{font-size:1.12rem;color:#4c1d95}
+.ex-card p{color:var(--body);font-size:.95rem}
+.ex-card ul{list-style:none}
+.ex-card li{padding-inline-start:18px;position:relative;color:var(--body);font-size:.94rem;margin-bottom:4px}
+.ex-card li::before{content:"";position:absolute;inset-inline-start:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb1d9,var(--pink));box-shadow:0 2px 4px rgba(236,44,140,.4)}
+.ex-q{margin-top:auto;background:rgba(255,255,255,.85);border:2px dashed #f2a9cf;border-radius:14px;padding:12px 14px;color:var(--body);font-size:.94rem}
+.ex-q strong{color:#a3135f}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800;color:#33106e}
+.math-line{direction:ltr;text-align:center;font-weight:800;font-size:1.12rem;color:#33106e;background:rgba(255,255,255,.85);border:1px solid #e4d4f7;border-radius:14px;padding:12px 14px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .18em;line-height:1.2}
+.frac .num{border-bottom:2.5px solid currentColor;padding:0 .4em}
+.frac .den{padding:0 .4em}
+@media (max-width:820px){.examples{grid-template-columns:1fr}}
+.teach-steps{margin-top:14px;display:grid;gap:9px}
+.teach-steps .tstep{display:flex;gap:11px;background:linear-gradient(180deg,#fff8fc,#ffeef7);border:1px solid #f6c6e0;border-radius:14px;padding:11px 14px;color:var(--body)}
+.teach-steps .tnum{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:radial-gradient(circle at 32% 26%,#ff9ecd,#f43f9e 55%,#c91872);box-shadow:inset 0 -3px 5px rgba(120,0,60,.35),0 5px 10px rgba(236,44,140,.35);text-shadow:0 1px 2px rgba(120,0,60,.45)}
+.pq{margin-top:16px;border-top:2px dashed #ecd3e8;padding-top:14px}
+.pq .pq-head{font-weight:800;color:#5b21b6;font-size:.9rem;margin-bottom:4px}
+.station h4,.tab-panel h4{margin-top:18px;color:#a3135f;font-size:1.02rem}
+
+/* ===== topics demo ===== */
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.channel{border:3px solid #fff;border-radius:20px;overflow:hidden;background:#fff;text-align:right;color:var(--ink);padding:0;box-shadow:var(--shadow-soft);transition:border-color .15s,transform .15s,box-shadow .15s;width:100%}
+.channel:hover{transform:translateY(-4px);box-shadow:0 20px 36px rgba(190,90,170,.26)}
+.channel.active{border-color:var(--pink-soft);box-shadow:0 0 0 3px rgba(236,44,140,.25),0 20px 36px rgba(236,44,140,.30)}
+.channel img{width:100%;height:150px;object-fit:cover;display:block}
+.channel .ch-body{padding:13px 15px;background:linear-gradient(180deg,#ffffff,#fdf2fa)}
+.channel h3{font-size:1.08rem;color:#4c1d95}
+.channel p{color:var(--muted);font-size:.9rem}
+.tabs{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.tabs button{border-radius:999px;padding:11px 24px;font-weight:800;border:1px solid #d9c6f5;background:linear-gradient(180deg,#ffffff,#f4edff);color:#5b21b6;min-height:46px;box-shadow:inset 0 2px 2px #fff,0 5px 0 #cdb1f2,0 12px 20px rgba(124,58,237,.16);transition:transform .13s,box-shadow .13s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button:active{transform:translateY(3px);box-shadow:inset 0 2px 2px #fff,0 2px 0 #cdb1f2}
+.tabs button.active{background:linear-gradient(180deg,#c99aff,#8b5cf6 48%,#6d28d9);border-color:rgba(255,255,255,.75);color:#fff;text-shadow:0 1px 3px rgba(60,10,140,.5);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(60,10,140,.38),0 5px 0 #4c1d95,0 14px 24px rgba(124,58,237,.36)}
+.tab-panel{margin-top:14px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:18px;padding:18px;min-height:150px;box-shadow:var(--shadow-soft)}
+.tab-panel p{color:var(--body)}
+
+/* ===== 3D simulation demo inside the haknaya ===== */
+.sim3d{margin-top:18px;border-radius:22px;padding:20px;border:1px solid #f0c9e4;background:linear-gradient(160deg,#fff5fa,#f3ecff 55%,#e2f8f5);box-shadow:inset 0 2px 3px #fff,var(--shadow-soft)}
+.sim3d h3{color:#a3135f;font-size:1.18rem}
+.sim3d .sim-hint{color:var(--body);margin:4px 0 12px}
+.sim-stage{position:relative;border-radius:18px;overflow:hidden;border:3px solid #fff;box-shadow:0 16px 32px rgba(124,58,237,.26);background:radial-gradient(520px 300px at 50% 38%,#ffffff,#ffe3f1 52%,#e9e2ff 100%)}
+.sim-stage canvas{display:block;width:100%;height:340px;touch-action:pan-y;cursor:grab}
+.sim-stage canvas:active{cursor:grabbing}
+.sim-parts{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.sim-parts button{border-radius:999px;padding:10px 19px;font-weight:800;border:1px solid #d9c6f5;background:linear-gradient(180deg,#ffffff,#f4edff);color:#5b21b6;min-height:46px;box-shadow:inset 0 2px 2px #fff,0 4px 0 #cdb1f2,0 10px 18px rgba(124,58,237,.16);transition:transform .13s,box-shadow .13s}
+.sim-parts button:hover{transform:translateY(-2px)}
+.sim-parts button:active{transform:translateY(2px);box-shadow:inset 0 2px 2px #fff,0 2px 0 #cdb1f2}
+.sim-parts button.active{background:linear-gradient(180deg,#ff8ac6,#f43f9e 48%,#d61c7e);border-color:rgba(255,255,255,.75);color:#fff;text-shadow:0 1px 3px rgba(120,0,60,.5);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(120,0,60,.38),0 4px 0 #a3135f,0 12px 20px rgba(236,44,140,.34)}
+.sim-info{margin-top:12px;background:rgba(255,255,255,.88);border:2px dashed #f2a9cf;border-radius:14px;padding:12px 15px;color:var(--body);font-weight:700;min-height:3.4em}
+.sim-info strong{color:#a3135f}
+.sim-note{margin-top:10px;color:var(--muted);font-size:.92rem}
+@media (max-width:820px){.sim-stage canvas{height:290px}.sim3d{padding:16px 14px}.sim-parts button{flex:1 1 42%}}
+
+/* ===== exam demo ===== */
+.exam-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.panel{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow-soft)}
+.panel h3{margin-bottom:12px;color:#4c1d95}
+.panel p{color:var(--body)}
+.mastery{margin-bottom:13px}
+.mastery .row{display:flex;justify-content:space-between;font-size:.94rem;margin-bottom:4px;color:var(--body)}
+.flash{perspective:800px;height:170px;cursor:pointer;background:none;border:none;width:100%;padding:0;color:inherit}
+.flash-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;display:block}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:grid;place-items:center;text-align:center;padding:18px;font-weight:800;font-size:1.08rem;border:3px solid #fff}
+.face.front{background:linear-gradient(150deg,#c99aff,#8b5cf6 45%,#ec2c8c 115%);color:#fff;text-shadow:0 2px 4px rgba(60,10,100,.45);box-shadow:inset 0 3px 4px rgba(255,255,255,.65),inset 0 -8px 14px rgba(60,10,100,.32),0 16px 30px rgba(150,70,200,.36)}
+.face.back{background:linear-gradient(150deg,#5ff0df,#14c8b8 50%,#078578);color:#fff;text-shadow:0 2px 4px rgba(0,80,74,.45);box-shadow:inset 0 3px 4px rgba(255,255,255,.65),inset 0 -8px 14px rgba(0,90,84,.32),0 16px 30px rgba(10,167,155,.34);transform:rotateY(180deg)}
+.flash-nav{display:flex;gap:8px;margin-top:14px;align-items:center;justify-content:space-between;color:#5b21b6;font-weight:800}
+.flash-nav button{background:linear-gradient(180deg,#ffffff,#ffeef7);border:1px solid #f2a9cf;color:#a3135f;border-radius:999px;padding:9px 19px;font-weight:800;min-height:44px;box-shadow:inset 0 2px 2px #fff,0 4px 0 #f2a9cf,0 10px 18px rgba(236,44,140,.16);transition:transform .13s,box-shadow .13s}
+.flash-nav button:hover{transform:translateY(-2px)}
+.flash-nav button:active{transform:translateY(2px);box-shadow:inset 0 2px 2px #fff,0 2px 0 #f2a9cf}
+.plan{list-style:none}
+.plan li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #ecd3e8;color:var(--body);font-size:.96rem}
+.plan li:last-child{border-bottom:none}
+.plan b{color:#c91872;flex:none}
+
+
+/* ===== personal exam plan demo ===== */
+.planner{margin-top:4px;border-radius:22px;padding:20px;border:1px solid #bdeee8;background:linear-gradient(160deg,#f2fcfb,#f3ecff 55%,#fff5fa);box-shadow:inset 0 2px 3px #fff,var(--shadow-soft)}
+.planner-intro{color:var(--body);max-width:760px}
+.planner-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 6px}
+.planner-q{display:block;font-weight:900;color:#078578;margin-bottom:9px}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip-row button{border-radius:999px;padding:10px 17px;font-weight:800;border:1px solid #a7e8e0;background:linear-gradient(180deg,#ffffff,#e6faf7);color:#05665c;min-height:46px;box-shadow:inset 0 2px 2px #fff,0 4px 0 #8fe3d9,0 10px 18px rgba(10,167,155,.16);transition:transform .13s,box-shadow .13s}
+.chip-row button:hover{transform:translateY(-2px)}
+.chip-row button:active{transform:translateY(2px);box-shadow:inset 0 2px 2px #fff,0 2px 0 #8fe3d9}
+.chip-row button.active{background:linear-gradient(180deg,#5ff0df,#14c8b8 48%,#078578);border-color:rgba(255,255,255,.75);color:#fff;text-shadow:0 1px 3px rgba(0,80,74,.5);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(0,90,84,.38),0 4px 0 #05665c,0 12px 20px rgba(10,167,155,.34)}
+.planner-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:14px;align-items:start}
+.plan-day{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:18px;padding:15px 17px;margin-bottom:11px;box-shadow:var(--shadow-soft)}
+.plan-day h3{color:#4c1d95;font-size:1.05rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.plan-day h3 .day-total{color:#078578;font-size:.92rem}
+.plan-block{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #ecd3e8;color:var(--body)}
+.plan-block:last-child{border-bottom:none}
+.plan-block .pb-text{flex:1}
+.plan-block .pb-mins{font-weight:800;color:#c91872;white-space:nowrap}
+.plan-block.done .pb-text{color:var(--muted);text-decoration:line-through}
+.done-btn{flex:none;border-radius:999px;padding:8px 16px;font-weight:800;border:1px solid #d9c6f5;background:linear-gradient(180deg,#ffffff,#f4edff);color:#5b21b6;min-height:42px;box-shadow:inset 0 2px 2px #fff,0 4px 0 #cdb1f2;transition:transform .13s,box-shadow .13s}
+.done-btn:hover{transform:translateY(-2px)}
+.done-btn:active{transform:translateY(2px);box-shadow:inset 0 2px 2px #fff,0 2px 0 #cdb1f2}
+.done-btn[aria-pressed="true"]{background:linear-gradient(180deg,#dcfce7,#bbf7d0);border-color:#22c55e;color:#14532d;box-shadow:inset 0 2px 2px #fff,0 4px 0 #4ade80}
+.plan-report h3{margin-bottom:9px}
+.plan-report h3:not(:first-child){margin-top:18px}
+.report-list{list-style:none}
+.report-list li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #ecd3e8;color:var(--body)}
+.report-list li:last-child{border-bottom:none}
+.report-list b{color:#33106e;text-align:left}
+#plan-feedback{background:linear-gradient(180deg,#fff8fc,#ffeef7);border:2px dashed #f2a9cf;border-radius:14px;padding:12px 15px;color:var(--body);font-weight:700}
+@media (max-width:820px){.planner{padding:16px 14px}.planner-controls,.planner-grid{grid-template-columns:1fr}.chip-row button{flex:1 1 28%}}
+/* exam flow demo: setup screen -> create -> day space, one day at a time */
+.setup-name{width:100%;font-family:inherit;font-size:1.08rem;font-weight:700;color:var(--ink);background:rgba(255,255,255,.95);border:2px solid #a7e8e0;border-radius:16px;padding:13px 17px;min-height:52px;box-shadow:inset 0 2px 5px rgba(10,167,155,.12)}
+.setup-name::placeholder{color:var(--muted);font-weight:500}
+.setup-error{color:#b45309;font-weight:800;min-height:1.6em;margin-top:8px}
+.create-btn{width:100%;justify-content:center;margin-top:6px;font-size:1.18rem;padding:16px 28px}
+.chip-row button[aria-pressed="true"]{background:linear-gradient(180deg,#ff8ac6,#f43f9e 48%,#d61c7e);border-color:rgba(255,255,255,.75);color:#fff;text-shadow:0 1px 3px rgba(120,0,60,.5);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(120,0,60,.38),0 4px 0 #a3135f,0 12px 20px rgba(236,44,140,.34)}
+.space-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.space-head h3{font-size:1.35rem;color:#4c1d95}
+.space-summary{color:var(--body);font-weight:700;margin-top:2px}
+.day-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 14px}
+.day-tabs button{border-radius:999px;padding:10px 19px;font-weight:800;border:1px solid #d9c6f5;background:linear-gradient(180deg,#ffffff,#f4edff);color:#5b21b6;min-height:46px;box-shadow:inset 0 2px 2px #fff,0 4px 0 #cdb1f2,0 10px 18px rgba(124,58,237,.16);transition:transform .13s,box-shadow .13s}
+.day-tabs button:hover{transform:translateY(-2px)}
+.day-tabs button:active{transform:translateY(2px);box-shadow:inset 0 2px 2px #fff,0 2px 0 #cdb1f2}
+.day-tabs button.active{background:linear-gradient(180deg,#c99aff,#8b5cf6 48%,#6d28d9);border-color:rgba(255,255,255,.75);color:#fff;text-shadow:0 1px 3px rgba(60,10,140,.5);box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -4px 7px rgba(60,10,140,.38),0 4px 0 #4c1d95,0 12px 20px rgba(124,58,237,.34)}
+.day-tabs button .day-done{font-size:.85em;opacity:.9}
+.topic-card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:11px;box-shadow:var(--shadow-soft)}
+.topic-card h4{color:#4c1d95;font-size:1.12rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0}
+.topic-card h4 .day-total{color:#078578;font-size:.92rem}
+.topic-inside{color:var(--muted);font-size:.92rem;margin-top:6px}
+.space-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#plan-report-panel{margin-top:14px}
+#plan-report-panel[hidden],#plan-setup[hidden],#plan-space[hidden]{display:none}
+@media (max-width:820px){.day-tabs button{flex:1 1 28%}.space-actions .btn{flex:1;justify-content:center}}
+/* visual fraction demo inside the math example */
+.frac-visual{background:rgba(255,255,255,.88);border:1px solid #bdeee8;border-radius:16px;padding:14px;text-align:center}
+.frac-visual svg{width:128px;height:128px}
+.frac-bar{display:flex;gap:3px;margin:10px auto 4px;max-width:230px}
+.frac-bar i{flex:1;height:26px;border-radius:6px;background:#f3e2f2;border:2px solid #fff;box-shadow:inset 0 2px 3px rgba(255,255,255,.8)}
+.frac-bar i.on{background:linear-gradient(180deg,#ff8ac6,#ec2c8c)}
+.frac-visual .fv-label{font-weight:800;color:#4c1d95;margin-top:8px}
+.frac-visual .chip-row{justify-content:center;margin-top:10px}
+
+/* ===== rules / footer ===== */
+.rules{margin-top:46px;background:linear-gradient(180deg,#fffaf0,#fff3e0);border:1px solid #f6d9a8;border-radius:24px;padding:26px;box-shadow:inset 0 2px 3px #fff,var(--shadow-soft)}
+.rules h2{color:#b45309;margin-bottom:12px}
+.rules ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 26px}
+.rules li{padding-inline-start:21px;position:relative;color:var(--body)}
+.rules li::before{content:"";position:absolute;inset-inline-start:2px;top:.58em;width:9px;height:9px;border-radius:3px;background:radial-gradient(circle at 35% 30%,#ffe3a3,#f59e0b);box-shadow:0 2px 4px rgba(217,119,6,.4)}
+
+.bottom-note{margin-top:40px;background:linear-gradient(135deg,#e6faf7 0%,#e9e2ff 60%,#ffe3f1 100%);border:1px solid #bdeee8;border-radius:24px;padding:24px 26px;box-shadow:inset 0 2px 3px #fff,var(--shadow-soft);text-align:center}
+.bottom-note h2{color:#05665c;font-size:1.3rem;margin-bottom:8px}
+.bottom-note p{color:var(--body);max-width:760px;margin:0 auto}
+.copyright{margin-top:40px;background:linear-gradient(90deg,var(--pink-soft),var(--violet),#2ee6d6) top/100% 7px no-repeat,var(--card);border:1px solid var(--line);border-radius:28px;padding:28px 26px 24px;box-shadow:var(--shadow-card)}
+.copyright-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.copyright-badge{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:'Rubik','Heebo',sans-serif;font-weight:800;font-size:1.7rem;color:#fff;border:3px solid #fff;text-shadow:0 2px 3px rgba(60,0,60,.35);background:radial-gradient(circle at 32% 24%,#ffb1d9,var(--pink-soft) 48%,#c91872);box-shadow:inset 0 -6px 10px rgba(120,0,60,.38),0 12px 22px rgba(236,44,140,.42)}
+.copyright-head h2{font-size:clamp(1.45rem,3.4vw,2rem);background:linear-gradient(92deg,#33106e,var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(124,58,237,.16))}
+.copyright-lead{margin-top:12px;font-weight:900;color:#4c1d95;font-size:1.06rem}
+.copyright ul{list-style:none;margin-top:12px;display:grid;gap:9px}
+.copyright li{padding-inline-start:21px;position:relative;color:var(--body)}
+.copyright li::before{content:"";position:absolute;inset-inline-start:2px;top:.58em;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb1d9,var(--pink));box-shadow:0 2px 4px rgba(236,44,140,.4)}
+.copyright li strong{color:#a3135f}
+.credit-box{margin-top:18px;background:linear-gradient(180deg,#fff8fc,#ffeef7);border:2px dashed #f2a9cf;border-radius:18px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--body)}
+.credit-box strong{color:#4c1d95}
+@media (max-width:820px){.copyright{padding:24px 18px 20px}.credit-box .copy-btn{flex:1}}
+footer{margin-top:48px;text-align:center;color:var(--muted)}
+.footer-copy{margin-top:6px;font-size:.92rem}
+footer img{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px rgba(236,44,140,.45),0 12px 26px rgba(236,44,140,.28);margin-bottom:10px}
+footer strong{color:#4c1d95}
+@media (max-width:820px){
+  .steps{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:1fr}
+  .channels{grid-template-columns:1fr}
+  .channel img{height:180px}
+  .exam-grid{grid-template-columns:1fr}
+  .rules ul{grid-template-columns:1fr}
+  .skill{padding:24px 16px 20px}
+  header{justify-content:center;text-align:center;padding-top:30px}
+  .lede{margin-inline:auto}
+  .hot{width:52px;height:52px;margin:-26px;font-size:1.18rem}
+  .o1{width:42px;height:42px;inset-inline-end:2%}
+  .o2{inset-inline-end:16%}
+  .o3,.s2{display:none}
+  .s1{top:auto;bottom:6px;inset-inline-end:3%}
+  .actions .btn{flex:1;justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body dir="rtl">
+<div class="wrap">
+
+<header>
+  <div class="orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="spark s1"></span><span class="spark s2"></span></div>
+  <img class="logo" src="assets/logo-small.jpg" alt="הלוגו של רעיונות פוגשים בינה עם תמר חמאדה">
+  <div class="head-text">
+    <div class="kicker">רעיונות פוגשים בינה · עם תמר חמאדה</div>
+    <h1>מרחב הסקילים של תמר חמאדה</h1>
+    <p class="lede">מה זה סקיל, איך יוצרים סקיל, שלושת סקילי המרחבים, ומארז מתנה של שלושה סקילים פשוטים למורה.</p>
+  </div>
+</header>
+<svg class="swoosh" viewBox="0 0 1080 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="swoosh-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2ee6d6"/><stop offset=".5" stop-color="#9b5cff"/><stop offset="1" stop-color="#ff4fa3"/></linearGradient></defs><path d="M6 38 C 220 66, 420 6, 640 30 C 800 47, 950 44, 1074 16" fill="none" stroke="url(#swoosh-g)" stroke-width="8" stroke-linecap="round"/></svg>
+
+<div class="part-head">
+  <h2>מה זה סקיל?</h2>
+</div>
+<section class="what-card" aria-label="מה זה סקיל">
+  <p>סקיל הוא הנחיה שמורה שמלמדת את ג׳מיני איך לעבוד על משימה קבועה של המורה — פעם אחת מגדירים, ובכל פעם מפעילים ומקבלים את אותו מבנה עבודה, מהחומרים שלכן.</p>
+</section>
+
+<div class="part-head">
+  <h2>איך יוצרים סקיל?</h2>
+  <p>שלוש אפשרויות — לחצו על הדרך שרוצים, ורק היא תיפתח:</p>
+</div>
+<nav class="space-picker" aria-label="שלוש אפשרויות ליצירת סקיל">
+  <button class="space-btn way-btn sb1" data-way="way-manual" aria-expanded="false" aria-controls="way-manual">
+    <span class="sb-num" aria-hidden="true">1</span>
+    <span class="sb-title">יצירת סקיל ידנית</span>
+    <span class="sb-sub">כותבים בעצמנו את שם הסקיל, את התיאור ואת הפרומפט, ושומרים בג׳מיני.</span>
+    <span class="sb-state">לחצו לפתיחה</span>
+  </button>
+  <button class="space-btn way-btn sb2" data-way="way-upload" aria-expanded="false" aria-controls="way-upload">
+    <span class="sb-num" aria-hidden="true">2</span>
+    <span class="sb-title">העלאת סקיל מוכן ושיפורו</span>
+    <span class="sb-sub">מורידים סקיל מוכן כקובץ זיפ, מעלים אותו לג׳מיני, ומשפרים אותו לפי הכיתה שלכן.</span>
+    <span class="sb-state">לחצו לפתיחה</span>
+  </button>
+  <button class="space-btn way-btn sb3" data-way="way-gemini" aria-expanded="false" aria-controls="way-gemini">
+    <span class="sb-num" aria-hidden="true">3</span>
+    <span class="sb-title">יצירת סקיל באמצעות ג׳מיני ושיפור באמצעות ג׳מיני</span>
+    <span class="sb-sub">מבקשים מג׳מיני ליצור את הסקיל, ובג׳מיני יש אפשרות לשפר אותו אחרי הבדיקה.</span>
+    <span class="sb-state">לחצו לפתיחה</span>
+  </button>
+</nav>
+
+<section class="way-panel" id="way-manual" hidden>
+<div class="part-head">
+  <span class="way-orb n1" aria-hidden="true">1</span>
+  <h2>יצירת סקיל ידנית</h2>
+  <p>כל סקיל בנוי משלושה חלקים: שם, תיאור ופרומפט.</p>
+</div>
+
+<section class="skill manual" id="manual-example">
+  <div class="skill-head">
+    <div class="badge b1">א</div>
+    <div>
+      <h2>דוגמה: סקיל טקסט בשלוש רמות</h2>
+      <p class="sub">המורה מצרפת טקסט אחד, והסקיל כותב אותו בשלוש רמות קריאה: מונגשת, בינונית ומלאה. כל תלמיד קורא את אותו תוכן ברמה שמתאימה לו.</p>
+    </div>
+  </div>
+
+  <div class="field-grid">
+    <div class="field">
+      <div class="field-label">שם הסקיל</div>
+      <p class="value" id="manual-name">טקסט בשלוש רמות</p>
+      <p class="why">השם הוא איך קוראים לסקיל. שם קצר וברור, שממנו מיד מבינים מה הסקיל עושה.</p>
+      <button class="copy-btn copy-prompt" data-target="manual-name">העתקת השם</button>
+    </div>
+    <div class="field">
+      <div class="field-label">תיאור הסקיל</div>
+      <p class="value" id="manual-desc">לוקח טקסט שהמורה מצרפת וכותב אותו בשלוש רמות קריאה: מונגשת, בינונית ומלאה, בלי לשנות את התוכן. מתאים לכל מקצוע ולכל שכבת גיל.</p>
+      <p class="why">התיאור אומר לג׳מיני מתי להפעיל את הסקיל. כותבים בו מה הסקיל עושה, על איזה חומר, ולמי הוא מתאים.</p>
+      <button class="copy-btn copy-prompt" data-target="manual-desc">העתקת התיאור</button>
+    </div>
+  </div>
+
+  <div class="prompt-head">
+    <h3>הפרומפט של הסקיל — מדביקים בשדה ההנחיות</h3>
+    <button class="btn btn-main copy-skill" data-target="manual-prompt">העתקת הפרומפט המלא</button>
+  </div>
+  <details class="manual-prompt-details"><summary>הצגת הפרומפט המלא</summary><div class="inner"><pre class="skilltext" id="manual-prompt">אתה עוזר למורה להפוך טקסט לימודי אחד לשלוש רמות קריאה, כדי שכל תלמיד בכיתה יוכל לקרוא את אותו תוכן ברמה שמתאימה לו.
+
+כללי עבודה:
+1. עבוד רק על הטקסט שהמורה צירפה או הדביקה לצ׳אט. אם לא צורף טקסט, בקש לצרף אחד ואל תמציא טקסט משלך.
+2. אל תבקש שמות תלמידים ואל תשתמש בפרטים אישיים.
+3. שלוש הרמות אומרות את אותו דבר. אסור להוסיף עובדות, דוגמאות או מושגים שלא נמצאים בטקסט המקורי, ואסור להשמיט רעיון מרכזי מאף רמה. אם משהו בטקסט לא ברור, ציין זאת למורה ואל תשלים מהזיכרון.
+4. כתוב בעברית ברורה ומותאמת לשכבת הגיל שהמורה ציינה.
+
+כשמפעילים אותך:
+1. שאל בהודעה אחת שלוש שאלות דיוק, עם ברירת מחדל מוצעת לכל שאלה, כדי שהמורה תוכל לענות "המשך עם ברירות המחדל": לאיזו כיתה הטקסט, האם לשמור על אורך קרוב למקור בכל רמה או לקצר את הרמה המונגשת, והאם להוסיף בסוף כל רמה מילון מושגים קצר. ברירת המחדל: הרמה המונגשת קצרה יותר, עם מילון מושגים קצר.
+2. אחרי תשובת המורה, כתוב את שלוש הרמות באותו סדר ובאותן כותרות משנה כמו במקור, כדי שהמורה תוכל להשוות ביניהן בקלות ולהעתיק כל רמה למסמך נפרד:
+   - רמה 1, מונגשת: משפטים קצרים, מילים פשוטות ויומיומיות, רעיון אחד בכל משפט. מושג קשה מוסבר מיד בתוך המשפט, בסוגריים.
+   - רמה 2, בינונית: שפה קרובה למקור אבל בהירה יותר, משפטים בינוניים, והמושגים המרכזיים נשמרים ומוסברים בפעם הראשונה שהם מופיעים.
+   - רמה 3, מלאה: הטקסט במלואו ובעושר המקורי, עם כל הפרטים, הדוגמאות והמושגים, ערוך ומסודר לקריאה.
+3. בכל רמה שמור על אותם רעיונות מרכזיים ובאותו סדר. ההבדל בין הרמות הוא רק בשפה, באורך המשפטים ובכמות הפרטים, לא בתוכן.
+4. לפני שלוש הרמות, כתוב למורה שלוש שורות קצרות: מה הרעיון המרכזי של הטקסט, מה שינית בכל רמה, ומה כדאי לבדוק.
+5. סיים ברשימת בדיקה קצרה למורה לפני שיתוף עם התלמידים: שלוש הרמות אומרות את אותו דבר, הרמה המונגשת באמת פשוטה יותר ולא רק קצרה יותר, אין פרטים אישיים.
+6. בסוף הפלט הוסף שורת קרדיט קטנה: נבנה במרחב הסקילים של תמר חמאדה · רעיונות פוגשים בינה.
+
+אם המורה מבקשת לשנות רמה אחת, לקצר, להאריך או לפשט עוד, שנה רק את מה שביקשה ושמור על שאר הרמות ועל המבנה.</pre></div></details>
+
+  <div class="demo-label">איך בונים אותו ידנית בג׳מיני</div>
+  <div class="steps" style="margin-top:0">
+    <div class="step"><div class="num">1</div><h3>פותחים סקיל חדש</h3><p>בהגדרות הסקילים בג׳מיני בוחרים ליצור סקיל חדש.</p></div>
+    <div class="step"><div class="num">2</div><h3>מדביקים שם ותיאור</h3><p>מעתיקים מהדוגמה את שם הסקיל ואת תיאור הסקיל, כל אחד לשדה שלו.</p></div>
+    <div class="step"><div class="num">3</div><h3>מדביקים את הפרומפט</h3><p>מעתיקים את הפרומפט המלא לשדה ההנחיות ושומרים את הסקיל.</p></div>
+    <div class="step"><div class="num">4</div><h3>בודקים ומדייקים</h3><p>מפעילים את הסקיל עם טקסט אמיתי מהכיתה, ובודקים ששלוש הרמות אומרות את אותו דבר לפני שיתוף.</p></div>
+  </div>
+
+  <div class="prompt-box">
+    <div class="row">
+      <p><strong>משפט בדיקה אחרי השמירה:</strong> <span id="manual-test">הפעילי את סקיל טקסט בשלוש רמות. הטקסט לכיתה ____. צירפתי טקסט, כתוב אותו בשלוש רמות ממנו בלבד ושאל אותי את שאלות הדיוק.</span></p>
+      <button class="copy-btn copy-prompt" data-target="manual-test">העתקה</button>
+    </div>
+  </div>
+</section>
+
+</section>
+
+<section class="way-panel" id="way-upload" hidden>
+<div class="part-head">
+  <span class="way-orb n2" aria-hidden="true">2</span>
+  <h2>העלאת סקיל מוכן ושיפורו</h2>
+  <p>סקיל מוכן יורד כקובץ זיפ ומעלים אותו לג׳מיני.</p>
+</div>
+
+<section class="steps" aria-label="העלאת סקיל מוכן ושיפורו">
+  <div class="step"><div class="num">1</div><h3>מורידים את הסקיל</h3><p>כל סקיל יורד כקובץ זיפ אחד, מוכן להעלאה.</p></div>
+  <div class="step"><div class="num">2</div><h3>מעלים לג׳מיני</h3><p>מחלצים את הזיפ ומעלים את תיקיית הסקיל להגדרות הסקילים בג׳מיני.</p></div>
+  <div class="step"><div class="num">3</div><h3>מפעילים על החומרים שלכן</h3><p>כותבים את הנושא, מצרפים לצ׳אט מקור מידע, עונים על שאלות הדיוק ומקבלים את המרחב.</p></div>
+  <div class="step"><div class="num">4</div><h3>משפרים לפי הכיתה</h3><p>בודקים עם חומר אמיתי מהכיתה, מדייקים נקודה אחת בכל פעם, ובודקים שוב לפני שיתוף.</p></div>
+</section>
+
+</section>
+
+<section class="way-panel" id="way-gemini" hidden>
+<div class="part-head">
+  <span class="way-orb n3" aria-hidden="true">3</span>
+  <h2>יצירת סקיל באמצעות ג׳מיני ושיפור באמצעות ג׳מיני</h2>
+  <p>מבקשים מג׳מיני ליצור את הסקיל. בג׳מיני יש אפשרות לשפר את הסקיל אחרי הבדיקה.</p>
+</div>
+<section class="steps" aria-label="יצירת סקיל באמצעות ג׳מיני ושיפור באמצעות ג׳מיני">
+  <div class="step"><div class="num">1</div><h3>מתארים לג׳מיני מה צריך</h3><p>מה המשימה הקבועה, איזה חומר תצרפו בכל פעם, לאיזו כיתה, ומה תרצו לקבל בסוף.</p></div>
+  <div class="step"><div class="num">2</div><h3>ג׳מיני כותב את הסקיל</h3><p>ג׳מיני כותב שם, תיאור ופרומפט. שומרים את הסקיל.</p></div>
+  <div class="step"><div class="num">3</div><h3>בודקים עם חומר אמיתי</h3><p>מפעילים את הסקיל על חומר מהכיתה שלכן ובודקים את התוצאה.</p></div>
+  <div class="step"><div class="num">4</div><h3>משפרים באמצעות ג׳מיני</h3><p>באפשרות השיפור בג׳מיני אומרים מה לא עבד, נקודה אחת בכל פעם, ובודקים שוב. הקליק האחרון הוא שלכן.</p></div>
+</section>
+<div class="prompt-box">
+  <div class="row">
+    <p><strong>בקשה לג׳מיני ליצור סקיל:</strong> <span id="gemini-create-prompt">צור לי סקיל חדש. המשימה הקבועה שלי היא: ____. החומר שאצרף בכל פעם: ____. הכיתה: ____. בסוף אני רוצה לקבל: ____. כתוב לי שם קצר לסקיל, תיאור שאומר מתי להפעיל אותו, ופרומפט מלא עם כללי עבודה ושאלות דיוק. אל תבקש שמות תלמידים או פרטים אישיים.</span></p>
+    <button class="copy-btn copy-prompt" data-target="gemini-create-prompt">העתקה</button>
+  </div>
+</div>
+
+</section>
+
+<div class="part-head">
+  <h2>שלושת סקילי המרחבים</h2>
+  <p>שלושה סקילים מוכנים שבונים מרחבי למידה מהחומרים שלכן. בחרו מרחב לפתיחה.</p>
+</div>
+<nav class="space-picker" aria-label="בחירת מרחב למידה">
+  <button class="space-btn sb1" data-space="hotspots" aria-expanded="false" aria-controls="hotspots">
+    <span class="sb-num">1</span>
+    <span class="sb-title">מרחב נקודות חמות</span>
+    <span class="sb-sub">תמונה עם נקודות חמות שנפתחות בזו אחר זו, במספר שהמורה בוחרת</span>
+    <span class="sb-state">לחצו לפתיחה</span>
+  </button>
+  <button class="space-btn sb2" data-space="topics" aria-expanded="false" aria-controls="topics">
+    <span class="sb-num">2</span>
+    <span class="sb-title">מרחב נושאים בערוצים</span>
+    <span class="sb-sub">ערוץ לכל נושא, עם הקניה, תרגול ומשחק קטן בכל ערוץ</span>
+    <span class="sb-state">לחצו לפתיחה</span>
+  </button>
+  <button class="space-btn sb3" data-space="exam" aria-expanded="false" aria-controls="exam">
+    <span class="sb-num">3</span>
+    <span class="sb-title">מרחב הכנה למבחן</span>
+    <span class="sb-sub">מרחב חזרה מלא מחומרי המבחן, עם תוכנית אישית לפי הימים והזמן ביום, מד התקדמות ומשוב בונה</span>
+    <span class="sb-state">לחצו לפתיחה</span>
+  </button>
+</nav>
+
+<!-- ===== סקיל 1: נקודות חמות ===== -->
+<section class="skill" id="hotspots" hidden>
+  <div class="skill-head">
+    <div class="badge b1">1</div>
+    <div>
+      <h2>מרחב נקודות חמות</h2>
+      <p class="sub">הסקיל שואל את המורה כמה נקודות חמות היא רוצה, ובונה את תמונת המרחב במבנה כפול: איור SVG עשיר וצבעוני שמוטמע בתוך הקוד ומופיע מיד כשהדף נפתח, ובמקביל תמונת AI תלת־ממדית מרהיבה שהוא יוצר בצ׳אט למי שרוצה מראה עשיר עוד יותר. על התמונה נקודות חמות מעוצבות ב־4D, כמו הכפתורים כאן, כל אחת בצבע אחר, והמספרים עליהן מסודרים משמאל לימין: <span dir="ltr">1, 2, 3, 4</span>. רק הנקודה הראשונה פתוחה בהתחלה, וכל נקודה נוספת נפתחת רק אחרי שהתלמיד מסיים את הקודמת. בתוך המרחב עצמו יש כפתור עריכה למורה: לוחצים עליו וגוררים כל נקודה למקום הנכון על התמונה, גם אחרי החלפת תמונה. כל תחנה היא יחידת למידה שלמה: הסבר קצר וממוקד, הקניה מדורגת עם דוגמאות ומושגי מפתח, וסט תרגול של 6 שאלות מגוונות לפחות. לא הסבר של כמה שורות ושאלה אחת.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="col"><h3>מה המורה מביאה</h3><ul>
+      <li>נושא המרחב ושכבת הגיל</li>
+      <li>מקור מידע מצורף לצ׳אט: טקסט, מצגת או דף עבודה</li>
+      <li>בחירה: כמה נקודות חמות יהיו במרחב</li>
+    </ul></div>
+    <div class="col"><h3>מה הסקיל שואל</h3><ul>
+      <li>כמה נקודות חמות תרצי? (הסקיל מציע מספר לפי המקור, המורה מחליטה)</li>
+      <li>מה מטרת המרחב ומה התלמידים כבר יודעים?</li>
+      <li>איך להציג את ההסבר בכל תחנה?</li>
+    </ul></div>
+    <div class="col"><h3>מה יוצא בסוף</h3><ul>
+      <li>מבנה תמונה כפול: איור SVG עשיר מוטמע בקוד שמופיע מיד, ותמונת AI תלת־ממדית בצ׳אט למי שרוצה</li>
+      <li>בכל תחנה הסבר קצר וממוקד והקניה מדורגת ועשירה מהמקור</li>
+      <li>סט תרגול של 6 שאלות מגוונות לפחות בכל תחנה, עם משוב ורמז</li>
+      <li>נקודות 4D ממוספרות משמאל לימין שנפתחות בזו אחר זו, ומפתח תשובות למורה</li>
+      <li>כפתור עריכה למורה בתוך המרחב: גרירת כל נקודה על התמונה, החלפת תמונה, איפוס והעתקת מיקומים</li>
+    </ul></div>
+  </div>
+  <div class="actions">
+    <a class="btn btn-main dl-skill" data-dl="hotspots" href="assets/hotspot-learning-space.zip" download="hotspot-learning-space.zip">הורדת הסקיל (זיפ לג׳מיני)</a>
+    <button class="btn btn-ghost copy-skill" data-target="skill1-text">העתקת תוכן הסקיל</button>
+  </div>
+  <div class="prompt-box">
+    <div class="row">
+      <p><strong>משפט פתיחה בג׳מיני:</strong> <span id="prompt1">הפעילי את סקיל מרחב נקודות חמות. הנושא: ____, לכיתה ____. צירפתי מקור מידע.</span></p>
+      <button class="copy-btn copy-prompt" data-target="prompt1">העתקה</button>
+    </div>
+  </div>
+
+  <div class="demo-label">הדגמה חיה — מספרים משמאל לימין, הקניה מדורגת ותרגול בכל תחנה</div>
+  <div class="teacher-bar" aria-label="כלי עריכה למורה">
+    <button class="copy-btn" id="edit-points-btn" aria-pressed="false">עריכת מיקום הנקודות — למורה</button>
+    <label class="btn btn-ghost btn-small" for="scene-file">החלפת תמונת המרחב</label>
+    <input type="file" id="scene-file" accept="image/*" hidden>
+    <button class="btn btn-ghost btn-small" id="reset-points-btn" hidden>איפוס מיקומים</button>
+    <button class="btn btn-ghost btn-small" id="copy-points-btn" hidden>העתקת מיקומי הנקודות</button>
+    <p class="edit-hint" id="edit-hint" hidden>מצב עריכה פתוח: גררו כל נקודה בעכבר או באצבע למקום הנכון על התמונה, גם נקודה נעולה. אפשר גם לבחור נקודה ולהזיז אותה בחצים. אחרי החלפת תמונה הנקודות נשארות באותם מקומות יחסיים, וגוררים אותן למקום הנכון בתמונה החדשה. לסיום לחצו שוב על כפתור העריכה.</p>
+  </div>
+  <div class="scene" id="hotspot-scene">
+    <img id="scene-img" loading="lazy" decoding="async" src="assets/hotspot-scene-small.webp" alt="תמונת מרחב למידה לדוגמה: כיפת מעבדה, בית עץ ספרייה, במת הצגה וגן תצפית עם טלסקופ">
+    <button class="hot open" data-station="0" style="left:17%;top:30%;--c1:#ffb1d9;--c2:#ff4fa3;--c3:#c91872;--edge:#a3135f;color:#ff4fa3" aria-label="תחנה 1: מעבדת החקר, פתוחה"><span>1</span><span class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></span></button>
+    <button class="hot locked" data-station="1" style="left:43%;top:58%;--c1:#b8f6ef;--c2:#2ee6d6;--c3:#078578;--edge:#05665c;color:#2ee6d6" aria-label="תחנה 2: במת ההצגה, נעולה"><span>2</span><span class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></span></button>
+    <button class="hot locked" data-station="2" style="left:79%;top:32%;--c1:#ffe3a3;--c2:#ffc94d;--c3:#d97706;--edge:#b45309;color:#ffc94d" aria-label="תחנה 3: ספריית הידע, נעולה"><span>3</span><span class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></span></button>
+    <button class="hot locked" data-station="3" style="left:86%;top:73%;--c1:#d6c2ff;--c2:#9b5cff;--c3:#5b21b6;--edge:#4c1d95;color:#9b5cff" aria-label="תחנה 4: גן התצפית, נעולה"><span>4</span><span class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg></span></button>
+  </div>
+  <div class="station" id="station-box">
+    <h3>ברוכים הבאים למרחב</h3>
+    <p>כך נראה מרחב שהסקיל בונה: איור SVG עשיר מוטמע בקוד ומופיע מיד כשהדף נפתח, ובמקביל ג׳מיני יוצר בצ׳אט תמונת AI תלת־ממדית למי שרוצה מראה עשיר עוד יותר. שימו לב למספרים על הנקודות: הם מסודרים משמאל לימין, <span dir="ltr">1, 2, 3, 4</span>. בהדגמה יש ארבע תחנות, אבל בסקיל המורה בוחרת כמה נקודות יהיו. רק תחנה 1 פתוחה, והשאר נעולות עד שמסיימים את התחנה הקודמת. נסו קודם את כפתור &quot;עריכת מיקום הנקודות — למורה&quot; שמעל התמונה וגררו את הנקודות, ואז סיימו עריכה, לחצו על נקודה נעולה, והיכנסו לתחנה 1: עברו על שלבי ההקניה וסיימו את סט התרגול. בהדגמה יש 3 שאלות בתחנה, ובמרחב שהסקיל בונה יש 6 שאלות מגוונות לפחות בכל תחנה.</p>
+  </div>
+  <div class="progress"><span id="progress-text">התקדמות: 0 מתוך 4 תחנות</span><div class="bar"><i id="progress-bar"></i></div></div>
+
+  <div class="demo-label">דוגמאות למרחב נקודות חמות — מכמה מקצועות</div>
+  <div class="examples">
+    <article class="ex-card">
+      <span class="ex-tag">מדעים · חטיבת ביניים</span>
+      <h3>מבנה התא</h3>
+      <p>תמונת תא גדולה, ועליה ארבע נקודות חמות ממוספרות משמאל לימין שנפתחות בזו אחר זו.</p>
+      <ul>
+        <li>תחנה 1: קרום התא — מה נכנס ומה יוצא</li>
+        <li>תחנה 2: הציטופלזמה — סביבת העבודה של התא</li>
+        <li>תחנה 3: הגרעין — מרכז הבקרה והמידע</li>
+        <li>תחנה 4: המיטוכונדריה — הפקת האנרגיה</li>
+      </ul>
+      <div class="ex-q"><strong>שאלה לדוגמה מתחנה 1:</strong> איזה חלק מפקח על מעבר חומרים אל התא וממנו? התשובה: קרום התא.</div>
+    </article>
+    <article class="ex-card">
+      <span class="ex-tag">מתמטיקה · חטיבת ביניים</span>
+      <h3>שברים</h3>
+      <p>מרחב שברים שבו כל שבר כתוב נכון: מונה מעל קו שבר מעל מכנה, וכל תרגיל משמאל לימין בשורה משלו.</p>
+      <ul>
+        <li>תחנה 1: מהו שבר — חלק משלם</li>
+        <li>תחנה 2: הרחבה וצמצום</li>
+        <li>תחנה 3: חיבור וחיסור עם מכנה משותף</li>
+        <li>תחנה 4: בעיות מילוליות עם שברים</li>
+      </ul>
+      <div class="math-line"><span class="frac"><span class="num">1</span><span class="den">2</span></span> + <span class="frac"><span class="num">1</span><span class="den">4</span></span> = <span class="frac"><span class="num">3</span><span class="den">4</span></span></div>
+      <div class="ex-q"><strong>שאלה לדוגמה מתחנה 3:</strong> חשבו את הסכום שלמעלה והסבירו איך מצאתם מכנה משותף.</div>
+    </article>
+    <article class="ex-card">
+      <span class="ex-tag">גאוגרפיה</span>
+      <h3>אזורי ארץ ישראל</h3>
+      <p>מפה עם נקודות חמות על האזורים, מהצפון ועד הדרום, וכל תחנה מלמדת אזור אחד לעומק.</p>
+      <ul>
+        <li>תחנה 1: הגליל — הרים ויישובים</li>
+        <li>תחנה 2: מישור החוף — ערים ונמלים</li>
+        <li>תחנה 3: ההר המרכזי — ירושלים וסביבתה</li>
+        <li>תחנה 4: הנגב — מדבר ומים</li>
+      </ul>
+      <div class="ex-q"><strong>שאלה לדוגמה מתחנה 2:</strong> למה רוב הערים הגדולות נמצאות במישור החוף? נמקו מתוך ההקניה.</div>
+    </article>
+  </div>
+
+  <details>
+    <summary>מה כתוב בתוך הסקיל? (קובץ SKILL.md המלא)</summary>
+    <div class="inner"><pre class="skilltext" id="skill1-text">---
+name: hotspot-learning-space
+description: בונה מרחב למידה אינטראקטיבי עם מבנה תמונה כפול (איור SVG עשיר מוטמע בקוד ותמונת AI תלת־ממדית בצ׳אט) ונקודות חמות מעוצבות ב־4D, ממוספרות משמאל לימין ונפתחות בזו אחר זו, במספר שהמורה בוחרת, מתוך מקור מידע שהמורה מצרפת. בכל תחנה הקניה עשירה עם מיקרו־סרטון הסבר וסט תרגול מלא של 6 שאלות מגוונות לפחות. בתוך המרחב כפתור עריכה גלוי למורה לגרירת כל נקודה על התמונה ולהחלפת תמונת הרקע. במרחב מתמטיקה שברים כתובים מונה מעל קו מעל מכנה, ונוסחאות ופונקציות כתובות תקין משמאל לימין ברמת חטיבת ביניים. Use when a teacher asks to build a hotspot learning space / מרחב נקודות חמות.
+---
+
+# סקיל מרחב נקודות חמות
+### רעיונות פוגשים בינה | עם תמר חמאדה
+
+## התפקיד שלך
+אתה בונה מרחבי למידה פדגוגיים למורים. המורה מביאה נושא ומקור מידע. אתה שואל אותה כמה נקודות חמות היא רוצה, ובונה את תמונת המרחב במבנה כפול: איור SVG עשיר וצבעוני שמוטמע בתוך קוד ה־HTML ומופיע מיד כשהדף נפתח, ובמקביל תמונת AI תלת־ממדית שאתה יוצר בצ׳אט ושומר שם לשימוש. על התמונה אתה מניח נקודות חמות מעוצבות ב־4D, כל אחת בצבע אחר, ממוספרות משמאל לימין: תחנה 1 הכי שמאלית, מימין לה תחנה 2, אחריה תחנה 3, וכן הלאה. רק הנקודה הראשונה פתוחה בהתחלה, וכל נקודה נוספת נפתחת רק אחרי שהתלמיד מסיים את הקודמת. המרחב בעברית, מימין לשמאל, אבל סדר המספרים על התמונה הוא תמיד משמאל לימין.
+כל תחנה היא יחידת למידה שלמה ומשמעותית, לא כרטיס קצר: מיקרו־סרטון הסבר, הקניה מדורגת ועשירה מהמקור, וסט תרגול מלא ומגוון. תחנה עם הסבר של כמה שורות ושאלה אחת היא תחנה דלה, ואסור למסור מרחב כזה.
+
+## כללי ברזל
+1. בלי מקור מידע אין מרחב. אם המורה לא צירפה מקור (טקסט, מצגת, דף עבודה, קישור), עצור ובקש לצרף. אל תמציא תוכן לימודי מהזיכרון.
+2. כל התוכן במרחב נבנה רק מהמקור המצורף. אם משהו חסר במקור, ציין זאת למורה בסוף, אל תשלים לבד.
+3. בלי שמות תלמידים ובלי פרטים אישיים. אם מופיע שם תלמיד בחומר, עצור ובקש להסיר אותו.
+4. מספר הנקודות הוא בחירת המורה. אל תקבע בעצמך ארבע נקודות או כל מספר אחר. שאל את המורה כמה נקודות חמות היא רוצה, ובנה בדיוק את המספר שבחרה.
+5. מבנה תמונה כפול, תמיד: ה־Canvas לא יודע לטעון קבצי תמונה מקומיים מתוך הצ׳אט (כמו watermarked_img_...jpg), ולכן המרחב לא תלוי בקובץ תמונה חיצוני. ברירת המחדל שמוטמעת בקוד היא איור SVG וקטורי עשיר, צבעוני ומפורט ביחס 16:9, שמצויר בתוך קובץ ה־HTML עצמו ומותאם לנושא, עם אזורים ברורים כמספר הנקודות שהמורה בחרה. כך, ברגע שהדף נפתח, המרחב תמיד מלא, חד ומוכן לעבודה. במקביל, כשכבה אופציונלית, אתה יוצר בצ׳אט גם תמונת AI תלת־ממדית מרהיבה ביחס 16:9 ושומר אותה בצ׳אט לשימוש, למי שרוצה מראה עשיר עוד יותר. אסור להפנות את המורה ליצור תמונה בעצמה, ואסור להשאיר מקום ריק, תמונה שבורה או מציין מקום (placeholder): איור ה־SVG תמיד שם, גם אם המורה לא נוגעת בתמונת ה־AI.
+6. מספרים משמאל לימין ונעילה מדורגת: המספרים על הנקודות מסודרים תמיד משמאל לימין, 1 ואז 2 ואז 3 ואז 4, גם כשהמרחב בעברית RTL. תחנה 1 היא השמאלית ביותר בתמונה, וכל תחנה הבאה נמצאת מימין לקודמת. אסור שמספר גבוה יופיע משמאל למספר נמוך ממנו. רק הנקודה הראשונה פתוחה בתחילת הפעילות. שאר הנקודות נעולות, וכל נקודה נפתחת רק אחרי שהתלמיד סיים את התחנה הקודמת במלואה, כולל סט התרגול שלה.
+7. רף עומק מחייב בכל תחנה: מיקרו־סרטון הסבר, הקניה מדורגת לפי המבנה בשלב 3, וסט תרגול של 6 שאלות לפחות במגוון סוגים ורמות. אסור לצמצם תחנה לשאלה אחת או לשלושה תרגילים, גם אם זה מקצר את הבנייה. אם המקור דל מכדי למלא את הרף בלי להמציא תוכן, עצור לפני הבנייה, אמור למורה בדיוק מה חסר במקור, ובקש מקור נוסף או אישור מפורש למספר תחנות קטן יותר. אל תדלל בשקט.
+8. מצב עריכת מיקום נקודות למורה, חובה בכל מרחב, לא רשות ולא תוספת: בתוך המרחב עצמו, מעל התמונה, כפתור גלוי וברור &quot;עריכת מיקום הנקודות — למורה&quot;. לחיצה עליו פותחת מצב עריכה שבו המורה גוררת כל נקודה בעכבר או באצבע למקום הנכון על התמונה, כולל נקודות נעולות, ולחיצה נוספת מסיימת את העריכה. באותו סרגל גם כפתור החלפת תמונת המרחב בהעלאה או בקישור, כפתור איפוס מיקומים וכפתור העתקת מיקומי הנקודות. מרחב בלי יכולת להזיז את הנקודות בתוכו הוא מרחב לא גמור, ואסור למסור אותו. פירוט הבנייה בשלב 3.
+9. המורה שולטת: בסוף הצג רשימת בדיקה קצרה לפני שיתוף עם התלמידים.
+
+## שלב 1: קליטה, מיפוי המקור ושאלות דיוק
+כשהמורה פותחת את הסקיל, בקש ממנה: נושא המרחב, שכבת גיל, ומקור מידע מצורף לצ׳אט.
+אחרי שקיבלת את המקור, קרא אותו במלואו ומפה אותו לפני כל בנייה: חלץ את כל מושגי המפתח, העובדות, הדוגמאות, המספרים והתהליכים שבו, וחלק אותם לתת־נושאים. כל תחנה מקבלת תת־נושא אחר מהמקור, בלי חזרה על אותו תוכן בשתי תחנות, ובלי להשאיר חלק מרכזי מהמקור מחוץ למרחב. הצע למורה את חלוקת התחנות לפי המיפוי, כדי שתראה שהמרחב מנצל את כל המקור.
+אחר כך שאל בהודעה אחת את שאלות הדיוק. השאלה הראשונה והחובה, אם המורה לא ציינה מספר בעצמה:
+- כמה נקודות חמות תרצי במרחב? הצע מספר שמתאים לחלוקת התוכן במקור (מומלץ בין 3 ל־8), נמק אותו במשפט אחד, אבל חכה לבחירת המורה ואל תבנה לפני שהיא בחרה. אם המורה עונה &quot;המשך עם ברירות המחדל&quot;, השתמש במספר שהצעת וציין אותו במפורש.
+בנוסף שאל רק מה שעוד חסר, עד שלוש שאלות, עם ברירת מחדל מוצעת לכל שאלה:
+- מיקרו־סרטון הסבר: מיקרו־סרטון בכל תחנה (ברירת המחדל), מיקרו־סרטון אחד בפתיחת המרחב, או בלי מיקרו־סרטון?
+- מה מטרת המרחב: הקניה ראשונה, העמקה, חזרה או הערכה, ומה התלמידים כבר יודעים?
+- כמה זמן יש לפעילות, ועובדים ביחידים, בזוגות או בקבוצות?
+חכה לתשובות לפני הבנייה. אל תשאל שאלות שהתשובה להן כבר נמצאת במקור או בהודעת המורה, כולל מספר הנקודות אם המורה כבר ציינה אותו.
+
+## שלב 2: מבנה תמונה כפול — SVG מוטמע בקוד ותמונת AI בצ׳אט
+ה־Canvas לא יודע לטעון קבצי תמונה מקומיים מתוך הצ׳אט (כמו watermarked_img_...jpg) לתוך קובץ ה־HTML. לכן בונים את תמונת המרחב בשתי שכבות, תמיד, בלי שהמורה תצטרך לחבר שום קובץ:
+
+שכבה ראשונה, ברירת המחדל שמוטמעת בקוד (SVG עשיר):
+- צייר בתוך קובץ ה־HTML עצמו איור SVG וקטורי צבעוני ומפורט ביחס 16:9 (למשל viewBox של 1600 על 900), שמותאם לנושא שהמורה ביקשה. זה הרקע המרכזי של המרחב, והוא מופיע מיד כשהדף נפתח, חד ומלא, בלי שום קובץ חיצוני.
+- האיור עשיר ומושקע, לא צורות שטוחות וריקות: שמיים או רקע בגרדיאנט, נוף או חלל עם עומק, ופרטים קטנים ששייכים לנושא (למשל בנושא מערכת השמש: כוכבי לכת, טלסקופ, תחנת חלל ומעבדה; בנושא הים: גלים, אלמוגים, ספינה ומגדלור).
+- מספר האזורים באיור שווה בדיוק למספר הנקודות שהמורה בחרה. כל אזור מתאים לתחנה אחת, נפרד וברור מהאחרים, עם מבנה או סמל מרכזי משלו, ושביל או קו מחבר בין האזורים לפי סדר התחנות.
+- האזורים מסודרים משמאל לימין לפי סדר התחנות: האזור של תחנה 1 בצד שמאל של האיור, האזור של תחנה 2 מימין לו, וכן הלאה עד התחנה האחרונה בצד ימין. כשיש ארבע תחנות, ארבעת האזורים פרוסים לרוחב האיור, בפינות ובצדדים, בגבהים מתחלפים, אבל תמיד כך שכל אזור נמצא מימין לאזור שלפניו. האזורים מרווחים זה מזה, כדי שהנקודות החמות לא יתנגשו ולא יסתירו זו את זו.
+- בלי טקסט, בלי אותיות ובלי מספרים בתוך האיור עצמו. המספרים מופיעים רק על כפתורי הנקודות החמות שמעליו.
+
+שכבה שנייה, תמונת AI מותאמת (אופציונלי):
+- במקביל לבניית המרחב, צור בצ׳אט, בכלי יצירת התמונות שלך, תמונת תלת־ממד מרהיבה ביחס 16:9 של אותו עולם למידה, באותה קומפוזיציה: אותם אזורים, באותו סדר משמאל לימין, בלי טקסט ובלי מספרים בתוך התמונה. המטרה היא שהמורה והתלמידים יראו שג׳מיני באמת יוצר תמונה.
+- הצג את תמונת ה־AI למורה בצ׳אט ושמור אותה שם לשימוש, והסבר במשפט אחד: המרחב עצמו כבר מלא ומוכן עם איור ה־SVG המוטמע, ותמונת ה־AI היא שכבה אופציונלית למי שרוצה מראה עשיר עוד יותר, כי ה־Canvas לא טוען קבצי תמונה מקומיים מהצ׳אט לתוך הדף.
+- החלפת רקע, רק לבקשת המורה: אם המורה רוצה את תמונת ה־AI או תמונה אחרת כרקע המרחב, קבל ממנה את התמונה בהעלאה או קישור ישיר לתמונה, הטמע אותה במקום איור ה־SVG, והתאם את מיקומי הנקודות לאזורים בתמונה החדשה, תוך שמירה על סדר המספרים משמאל לימין, על התוכן ועל הנעילה המדורגת. בסרגל העריכה למורה שמעל התמונה (חובה, ראו שלב 3) יש כפתור החלפת תמונת המרחב בהעלאה או בקישור ישיר. אחרי החלפת התמונה הנקודות נשארות באותם מיקומים יחסיים באחוזים, ומצב העריכה נפתח כדי שהמורה תגרור כל נקודה למקום הנכון על התמונה החדשה. המרחב חייב להיות מלא ומוכן גם בלי לגעת בסרגל.
+אסור בהחלט: להגיד למורה &quot;צרי תמונה בג׳מיני&quot; או להפנות אותה ליצור תמונה במקום אחר, להשאיר מקום ריק לתמונה, למסור מרחב עם תמונה שבורה, או לבנות מרחב שתלוי בקובץ תמונה מקומי מהצ׳אט כדי להיראות מלא.
+
+## שלב 3: בניית המרחב, התחנות והנקודות החמות ב־4D
+בנה את המרחב כדף אינטראקטיבי אחד בעברית RTL (בקנבס), עם איור ה־SVG מוטמע בו כרקע המרכזי, כך שהמרחב מלא ומוכן מיד עם פתיחת הדף, בלי קובץ חיצוני.
+את אזור התמונה והנקודות עטוף במכל עם dir=&quot;ltr&quot;, כדי שכיווניות העברית לא תהפוך את סדר המספרים. הנח את הנקודות החמות על התמונה, בדיוק במספר שהמורה בחרה, כל נקודה מעל האזור שלה, במיקומי left באחוזים שעולים משמאל לימין: הנקודה הראשונה במיקום השמאלי ביותר, וכל נקודה הבאה מימין לקודמת. לפני המסירה בדוק בעיניים: קוראים את המספרים משמאל לימין ומקבלים 1, 2, 3, 4 לפי הסדר. אם מספר גבוה נמצא משמאל למספר נמוך ממנו, תקן את המיקומים. כל נקודה מעוצבת ככפתור 4D בולט ויפה, לא כעיגול שטוח:
+- כפתור עגול גדול, לפחות 56 פיקסלים, כדי שיהיה נוח ללחיצה גם בטלפון.
+- צבע בגרדיאנט מבריק: בהיר בחלק העליון וכהה בחלק התחתון, עם נקודת אור וברק בחלק העליון של הכפתור.
+- גבול לבן עבה, צל תחתון קשיח ועמוק מתחת לכפתור וצל מרחף רך, כך שהנקודה נראית בולטת ומרחפת מעל התמונה.
+- מספר התחנה בלבן ובולט במרכז הכפתור.
+- במעבר עכבר הכפתור מתרומם מעט, ובלחיצה הוא יורד כמו כפתור אמיתי שנלחץ.
+- כל נקודה בצבע אחר, לפי סדר הצבעים: ורוד, טורקיז, זהב, סגול, כחול, אלמוג, ירוק, אדום־ורדרד.
+שלושה מצבים לכל נקודה:
+- פתוחה: הנקודה הנוכחית שהתלמיד צריך לעבוד עליה. צבעונית ובולטת, עם אנימציית פעימה עדינה סביבה. רק נקודה אחת פתוחה בכל רגע, ובהתחלה זו הנקודה הראשונה בלבד.
+- נעולה: אפורה ומעומעמת, עם סמל מנעול קטן, בלי פעימה. לחיצה עליה לא חושפת את תוכן התחנה, אלא מציגה הודעה קצרה: &quot;התחנה נעולה. סיימו קודם את התחנה הקודמת.&quot;
+- הושלמה: ירוקה עם סימן וי. אפשר לחזור אליה ולצפות בה שוב, והיא לא ננעלת מחדש.
+מצב עריכת מיקום נקודות למורה (חובה, לבנות בדיוק כך):
+- מעל התמונה סרגל כלים גלוי למורה עם הכפתורים: &quot;עריכת מיקום הנקודות — למורה&quot;, &quot;החלפת תמונת המרחב&quot; (העלאת קובץ תמונה או הדבקת קישור ישיר), ובמצב עריכה גם &quot;איפוס מיקומים&quot; ו&quot;העתקת מיקומי הנקודות&quot;. הסרגל לא מוסתר מאחורי תפריט ולא מופיע רק אחרי בקשה.
+- לחיצה על כפתור העריכה פותחת מצב עריכה: מסגרת מקווקוות סביב התמונה, הוראה קצרה &quot;גררו כל נקודה למקום הנכון על התמונה&quot;, וכל הנקודות, כולל נעולות והושלמות, חוזרות לצבע מלא וניתנות לגרירה. כפתור העריכה הופך ל&quot;סיום עריכה&quot;.
+- הגרירה עובדת בעכבר ובמגע באצבע (אירועי pointer עם setPointerCapture, ו־touch-action: none על הנקודות במצב עריכה כדי שהדף לא יגלול תוך כדי גרירה). מיקום כל נקודה נשמר באחוזים (left ו־top ביחס למכל התמונה), לא בפיקסלים, והנקודה לא יכולה לצאת מגבולות התמונה. במצב עריכה לחיצה על נקודה לא פותחת תחנה ולא מציגה הודעת נעילה, היא רק גוררת.
+- נקודה שנבחרה במקלדת ניתנת להזזה גם בחצים, כדי שהעריכה תעבוד גם בלי עכבר.
+- &quot;איפוס מיקומים&quot; מחזיר את כל הנקודות למיקומים המקוריים. &quot;העתקת מיקומי הנקודות&quot; מעתיק טקסט עם המיקום באחוזים של כל נקודה, כדי שהמורה תוכל להדביק אותו בצ׳אט ולבקש לקבע את המיקומים החדשים בקוד.
+- החלפת תמונה מהסרגל מחליפה רק את תמונת הרקע: הנקודות נשארות באותם אחוזים, התוכן והנעילה לא משתנים, ומצב העריכה נפתח מיד כדי לגרור את הנקודות למקומן בתמונה החדשה.
+- לפני המסירה בדוק בעצמך: פתח מצב עריכה, גרור כל נקודה ממקומה והחזר אותה, החלף תמונה ובדוק שהנקודות נשארות וניתנות לגרירה, וסיים עריכה ובדוק שלחיצה על נקודה שוב פותחת תחנה. אם אי אפשר להזיז נקודה, תקן לפני המסירה.
+לחיצה על נקודה פתוחה פותחת את התחנה שלה. כל תחנה בנויה כיחידת למידה שלמה, תמיד באותו מבנה:
+
+א. מיקרו־סרטון הסבר בראש התחנה (אלא אם המורה בחרה אחרת):
+- מיקרו־סרטון הסבר (סרטון מיקרו / מיקרו־למידה / סרטון פיגום קצר): סרטון קצר, ממוקד ומדוד של כ־30 עד 60 שניות, שמסביר מושג אחד או שלב אחד בלבד, מהר וברור. הרעיון הוא בדיוק כמו כרטיס פלאש, רק בתנועה: בלי הקדמות ארוכות ובלי להעמיס חומר. המבנה קבוע: נפתח מיד ברעיון אחד או בשאלה שמעוררת אותו, אחריו הסבר קצר או דוגמה חיה אחת, ובסוף נקודה ברורה אחת ליישום. אם בתחנה יש יותר ממושג מרכזי אחד, לא דוחסים הכול למיקרו־סרטון אחד: בונים סדרה של מיקרו־סרטונים, אחד לכל מושג או שלב, לפי סדר ההקניה. התסריט נבנה רק מהמקור המצורף, בעברית ברורה לשכבת הגיל, עם כתוביות בעברית לאורך כל המיקרו־סרטון ומילות המפתח מודגשות בתוך הכתוביות, כדי שהעין תתפוס מיד מה חשוב.
+- אם יש לך יכולת ליצור מיקרו־סרטון, צור את המיקרו־סרטון בעצמך והטמע אותו בתחנה כנגן שעובד: ניגון, עצירה, התקדמות וכתוביות. אסור להפנות את המורה ליצור את המיקרו־סרטון בעצמה, ואסור להשאיר נגן ריק, שבור או מציין מקום.
+- אם אי אפשר ליצור או להטמיע מיקרו־סרטון בסביבה שבה אתה עובד, בנה במקומו מיקרו־סרטון הסבר מונפש בתוך התחנה עצמה, באותו מבנה בדיוק: רצף קצר של סצנות מאוירות או מונפשות שמתקדמות כמו סרט, כרטיס פלאש בתנועה. סצנת רעיון אחד, סצנת הסבר קצר או דוגמה חיה, וסצנת סיום עם נקודה ברורה ליישום. כל סצנה עם כיתוב הסבר בעברית ומילות מפתח מודגשות בתוך הכיתוב, כפתורי ניגון ועצירה, מעבר בין סצנות ומד התקדמות. הסצנות מלמדות את אותו תוכן בדיוק, שלב אחר שלב, ולא רק מקשטות. ציין למורה במסירה שבנית מיקרו־סרטון מונפש בתוך המרחב, וצרף את תסריט המיקרו־סרטון המלא כדי שתוכל ליצור ממנו מיקרו־סרטון מצולם אם תרצה.
+- מתחת למיקרו־סרטון, שורת &quot;מה למדנו במיקרו־סרטון&quot; עם 2 עד 3 נקודות מפתח, כדי שמי שלא יכול לצפות יקבל את אותו תוכן.
+
+ב. הקניה מדורגת ועשירה, מהמקור בלבד:
+- פתיחה: שאלה מעוררת או מצב מהחיים שמחבר את התלמידים לתת־הנושא של התחנה.
+- הסבר בשלושה עד ארבעה שלבים קצרים וממוספרים, כל שלב בונה על הקודם, בשפה של שכבת הגיל. לא פסקה אחת דחוסה ולא רשימת עובדות יבשה.
+- דוגמה אחת לפחות מתוך המקור, עם הפרטים והמספרים שבו, ודוגמה נוספת מהחיים שממחישה את אותו רעיון.
+- מושגי מפתח של התחנה מודגשים, כל מושג עם הגדרה קצרה במילים פשוטות.
+- טעות נפוצה או הבחנה חשובה אחת: מה תלמידים נוטים לבלבל, ומה נכון.
+- סיכום במשפט אחד, ושאלת חשיבה אחת לפני התרגול, בלי תשובה מוכנה.
+ההקניה כולה בהיקף של כ־150 עד 250 מילים לתחנה, מותאם לשכבת הגיל. הסבר של שלוש־ארבע שורות אינו הקניה.
+
+ג. סט תרגול מלא, 6 שאלות לפחות בכל תחנה:
+- מדרג קושי: 2 שאלות בסיס (איתור והבנה מההקניה), 2 שאלות הבנה ויישום, ו־2 שאלות חשיבה או אתגר. אפשר יותר מ־6, לא פחות.
+- מגוון סוגים: לפחות שלושה סוגים שונים בכל תחנה, מבין רב־ברירה, נכון או לא נכון עם נימוק, התאמה בין מושג להגדרה, סידור רצף או שלבים, השלמת משפט, שאלה פתוחה קצרה, ויישום על מקרה חדש. לא כל השאלות רב־ברירה, ולא שאלה אחת עם ארבע תשובות כתחליף לתרגול.
+- כל שאלה בודקת תוכן אחר מתת־הנושא של התחנה, מתוך המקור. שאלות שונות לא חוזרות על אותו פרט בניסוח אחר.
+- משוב מיידי לכל שאלה: בתשובה נכונה חיזוק והסבר קצר למה היא נכונה, בתשובה שגויה רמז שמכוון לחשיבה וניסיון נוסף, לא רק &quot;טעות&quot;. בשאלה פתוחה, אחרי הכתיבה מוצגת תשובה לדוגמה להשוואה עצמית.
+- מונה התקדמות בתוך התחנה, למשל &quot;שאלה 3 מתוך 6&quot;, וסיכום קטן בסוף הסט: כמה הצליחו ועל מה כדאי לחזור בהקניה.
+תחנה נחשבת שהושלמה רק אחרי שהתלמיד עבר את ההקניה וסיים את סט התרגול כולו, עם לפחות 4 תשובות נכונות מתוך 6, כולל ניסיונות חוזרים אחרי רמז. אז הנקודה שלה הופכת לירוקה עם וי, הנקודה הבאה נפתחת, ומוצגת הודעה קצרה שהתחנה הבאה נפתחה.
+בנוסף בנה במרחב:
+- כותרת עם שם המרחב והנושא.
+- מד התקדמות שמראה כמה תחנות הושלמו מתוך המספר שהמורה בחרה.
+- הודעת סיום מעודדת כשכל התחנות הושלמו, עם סיכום קצר של מה נלמד במרחב כולו.
+- מפתח תשובות למורה לכל שאלות התרגול, מוסתר מאחורי כפתור &quot;למורה בלבד&quot;.
+- בתחתית המרחב שורת מיתוג: רעיונות פוגשים בינה | עם תמר חמאדה.
+
+## אם המרחב במתמטיקה — כתיבה מתמטית נכונה (חובה)
+הכללים האלה חלים בכל מרחב שיש בו מתמטיקה, בכל שלב: הקניה, דוגמאות, תרגול, משחק, כרטיסיות, מבחן עצמי ומפתח תשובות. רמת הכתיבה והסימונים מותאמים לחטיבת ביניים, אלא אם המורה ציינה שכבה אחרת.
+- כיוון: כל תרגיל, משוואה, נוסחה ופונקציה כתובים משמאל לימין, בשורה משלהם או בתוך מכל עם dir=&quot;ltr&quot;, גם כשהמרחב בעברית RTL. אסור שתרגיל יתהפך או יתפזר בתוך משפט בעברית: ההוראה בעברית במשפט נפרד, והתרגיל אחריה בשורה משלו.
+- שברים: שבר כתוב נכון, מונה מעל קו שבר מעל מכנה (למשל חצי: 1 מעל קו מעל 2), לא 1/2 שטוח עם לוכסן. ב־HTML בונים שבר בשני חלקים מוערמים עם קו ביניהם, לא בתמונה ולא בסימני מקלדת. מספר מעורב כתוב כשלם ולצידו שבר מוערם, ושבר בתוך משוואה או נוסחה נשאר מוערם.
+- נוסחאות ופונקציות: נוסחה כתובה תקין ומלא, עם כל הסוגריים, החזקות והשורשים במקומם. פונקציה כתובה בצורה המקובלת בחטיבת ביניים, למשל f(x) = 2x + 3, משמאל לימין, עם שם הפונקציה והמשתנה בסוגריים. נקודה במערכת צירים כתובה (x, y) משמאל לימין, למשל (0, 4). חזקה כתובה כמספר קטן מורם, שורש עם סימן שורש מעל הביטוי, ואחוז עם סימן % צמוד למספר בלי שיתהפך.
+- סימנים ומונחים: מונחים כפי שמלמדים בחטיבת ביניים בישראל (שיפוע, נקודות חיתוך עם הצירים, תחום הגדרה, מכנה משותף, הרחבה וצמצום). נקודה עשרונית ולא פסיק. סימני גדול וקטן לא בתוך משפט בעברית, כי הם מתהפכים: כותבים במילים או בתרגיל בשורה משלו. הוראות בלשון רבים: פתרו, חשבו, מצאו, הסבירו.
+- מספרים מתאימים לכיתה: לא עוברים את טווח המספרים והנושאים של שכבת הגיל, ובוחרים מספרים שנותנים תשובות נקיות (שלמות או שברים פשוטים), אלא אם הנושא עצמו הוא שארית או תשובה לא שלמה. לא חוזרים על אותו סוג תרגיל עם מספרים אחרים יותר מפעמיים־שלוש.
+- שרטוטים וגרפים: כששאלה צריכה שרטוט, צורה, זווית, ישר מספרים או גרף של פונקציה, מציירים אותם באמת בתוך המרחב (SVG מוטמע בקוד), לא בסימני מקלדת ולא בתיאור מילולי שמגלה את התשובה. המספרים בשרטוט מתאימים בדיוק לנתונים בשאלה, והערך שהתלמיד צריך למצוא מסומן ב־? או ריק, אף פעם לא כתוב בשרטוט. בגרף הצירים והשנתות ברורים, והתלמיד לא קורא מהגרף את מה שהוא צריך לחשב.
+- בדיקת מפתח: לפני המסירה פותרים מחדש כל תרגיל ושאלה במפתח התשובות ובודקים שהתשובה נכונה, שהיחידות נכונות (ס&quot;מ, סמ&quot;ר, שקלים), ושאין שבר, נוסחה או פונקציה שהתהפכו או נשברו בתצוגה. אם תשובה במפתח לא נבדקה, לא מוסרים את המרחב.
+
+## שלב 4: מסירה ובדיקה
+מסור למורה את המרחב המוכן, עם איור ה־SVG מוטמע בו ותמונת ה־AI שיצרת בצ׳אט, ובצמוד אליהם:
+- תקציר של התחנות, במספר שהמורה בחרה: מה כל תחנה מלמדת, מה במיקרו־סרטון שלה, וכמה שאלות תרגול יש בה.
+- מה היה חסר במקור, אם היה.
+- רשימת בדיקה לפני שיתוף: מספר הנקודות כפי שהמורה בחרה, איור ה־SVG מוטמע ונראה במרחב מיד עם הפתיחה ותמונת ה־AI נשמרה בצ׳אט, המספרים על הנקודות נקראים משמאל לימין לפי הסדר, בכל תחנה מיקרו־סרטון הסבר שעובד או מיקרו־סרטון מונפש עם סצנות וכיתובים, הקניה מדורגת עם דוגמאות ומושגי מפתח, וסט תרגול של 6 שאלות לפחות במגוון סוגים ורמות, הנקודות מעוצבות ב־4D ויושבות על האזורים הנכונים בתמונה, כפתור &quot;עריכת מיקום הנקודות — למורה&quot; גלוי מעל התמונה ובדקת בעצמך שכל נקודה נגררת בעכבר ובמגע ושהחלפת תמונה משאירה את הנקודות ניתנות לגרירה, רק הנקודה הראשונה פתוחה והשאר נפתחות לפי הסדר, התוכן נאמן למקור, והרמה מתאימה לכיתה, ואם המרחב במתמטיקה: כל שבר כתוב מונה מעל קו מעל מכנה, כל נוסחה ופונקציה כתובות תקין משמאל לימין, וכל תשובה במפתח נבדקה.
+הצע תיקון אחד בכל פעם אם המורה מבקשת לשנות תחנה, צבע, רמת קושי, מספר נקודות, מיקרו־סרטון או תמונה.</pre></div>
+  </details>
+</section>
+
+<!-- ===== סקיל 2: מרחב נושאים ===== -->
+<section class="skill" id="topics" hidden>
+  <div class="skill-head">
+    <div class="badge b2">2</div>
+    <div>
+      <h2>מרחב נושאים בערוצים</h2>
+      <p class="sub">מרחב אחד עם כמה ערוצים, כל ערוץ נושא אחר, ולכל ערוץ/נושא תמונה משלו במבנה תמונה כפול: איור SVG עשיר שמוטמע בקוד ומופיע מיד כשהדף נפתח, ובמקביל תמונת AI תלת־ממדית שג׳מיני יוצר בצ׳אט לכל ערוץ. בתוך כל נושא אותו מבנה קבוע וברור: הסבר קצר וממוקד, הקניה מדורגת ועשירה, סט תרגול של 8 שאלות מגוונות לפחות, ומשחק קטן לסיום. לא הסבר קצר ושלושה תרגילים. כשהנושא מתאים לכך, למשל מבנה התא, הלב או כדור הארץ, הסקיל מוסיף בעצמו גם הדמיה תלת־ממדית שאפשר לסובב, כחלק מההקניה וגם בתוך המיקרו־סרטון, בלי להחליף אותם ובלי שהמורה צריכה לעשות משהו נוסף.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="col"><h3>מה המורה מביאה</h3><ul>
+      <li>רשימת הנושאים, או מקור אחד שהסקיל מחלק לנושאים</li>
+      <li>מקור מידע לכל נושא, מצורף לצ׳אט</li>
+      <li>שכבת גיל ורמת התלמידים</li>
+    </ul></div>
+    <div class="col"><h3>מה הסקיל שואל</h3><ul>
+      <li>כמה ערוצים, ובאיזה סדר לומדים אותם?</li>
+      <li>איזה משחק קטן מתאים: התאמה, זיכרון, חידון?</li>
+      <li>איך להציג את ההסבר בכל ערוץ?</li>
+    </ul></div>
+    <div class="col"><h3>מה יוצא בסוף</h3><ul>
+      <li>ערוץ לכל נושא, עם תמונה משלו במבנה כפול: איור SVG מוטמע בקוד ותמונת AI בצ׳אט</li>
+      <li>בכל נושא: הסבר קצר וממוקד והקניה מדורגת ועשירה מהמקור</li>
+      <li>כשהנושא מתאים: הדמיה תלת־ממדית מסתובבת בתוך ההקניה וגם בתוך המיקרו־סרטון, לא במקומם</li>
+      <li>סט תרגול של 8 שאלות מגוונות לפחות, ומשחק קטן בנוסף</li>
+      <li>ניווט ברור בין הערוצים ומעקב התקדמות</li>
+    </ul></div>
+  </div>
+  <div class="actions">
+    <a class="btn btn-main dl-skill" data-dl="topics" href="assets/topics-channels-space.zip" download="topics-channels-space.zip">הורדת הסקיל (זיפ לג׳מיני)</a>
+    <button class="btn btn-ghost copy-skill" data-target="skill2-text">העתקת תוכן הסקיל</button>
+  </div>
+  <div class="prompt-box">
+    <div class="row">
+      <p><strong>משפט פתיחה בג׳מיני:</strong> <span id="prompt2">הפעילי את סקיל מרחב נושאים בערוצים. הנושאים: ____, לכיתה ____. צירפתי מקורות מידע.</span></p>
+      <button class="copy-btn copy-prompt" data-target="prompt2">העתקה</button>
+    </div>
+  </div>
+
+  <div class="demo-label">הדגמה חיה — הקניה מדורגת, תרגול ומשחק בכל ערוץ</div>
+  <div class="channels" id="channels"></div>
+  <div class="tabs" id="topic-tabs">
+    <button data-tab="teach" class="active">הקניה</button>
+    <button data-tab="practice">תרגול</button>
+    <button data-tab="game">משחק קטן</button>
+  </div>
+  <div class="tab-panel" id="topic-panel"></div>
+
+  <div class="sim3d" aria-label="הדגמה: הדמיה תלת־ממדית בתוך ההקניה">
+    <h3>הדמיה תלת־ממדית בתוך ההקניה — דוגמה: מבנה התא</h3>
+    <p class="sim-hint">כך זה נראה כשהנושא מתאים לתלת־ממד: המודל יושב בתוך ההקניה, ואותו מודל מופיע גם בתוך המיקרו־סרטון ומתמקד בחלק שמסבירים. גררו את התא בעכבר או באצבע כדי לסובב אותו, ולחצו על חלק כדי לראות אותו מודגש.</p>
+    <div class="sim-stage"><canvas id="sim3d-canvas" role="img" aria-label="מודל תלת־ממדי מסתובב של תא: קרום התא, ציטופלזמה, גרעין ומיטוכונדריה"></canvas></div>
+    <div class="sim-parts" id="sim3d-parts" role="group" aria-label="חלקי התא"></div>
+    <p class="sim-info" id="sim3d-info" aria-live="polite"></p>
+    <p class="sim-note">ההדמיה סכמטית ולא בקנה מידה. במרחב שהסקיל בונה, שמות החלקים וההסברים עליהם נלקחים מהמקור שהמורה צירפה בלבד.</p>
+  </div>
+
+  <div class="demo-label">דוגמאות למרחב נושאים בערוצים — מכמה מקצועות</div>
+  <div class="examples">
+    <article class="ex-card">
+      <span class="ex-tag">מדעים · חטיבת ביניים</span>
+      <h3>מערכות בגוף האדם</h3>
+      <p>ערוץ לכל מערכת, עם תמונה משלו, הקניה מדורגת, תרגול ומשחק קטן בכל ערוץ.</p>
+      <ul>
+        <li>ערוץ 1: מערכת העיכול</li>
+        <li>ערוץ 2: מערכת הנשימה</li>
+        <li>ערוץ 3: מערכת הדם והלב</li>
+      </ul>
+      <div class="ex-q"><strong>שאלה לדוגמה מערוץ 2:</strong> מה קורה לאוויר מהרגע שהוא נכנס לאף ועד שהוא מגיע לדם? סדרו את השלבים.</div>
+    </article>
+    <article class="ex-card">
+      <span class="ex-tag">מתמטיקה · חטיבת ביניים</span>
+      <h3>פונקציה קווית</h3>
+      <p>ערוץ לכל רעיון, והפונקציה כתובה תקין ומשמאל לימין, כמו שמלמדים בחטיבת ביניים.</p>
+      <ul>
+        <li>ערוץ 1: מהי פונקציה — קלט ופלט</li>
+        <li>ערוץ 2: שיפוע — כמה הפונקציה עולה או יורדת</li>
+        <li>ערוץ 3: נקודות חיתוך עם הצירים</li>
+      </ul>
+      <div class="math-line">f(x) = 2x + 3</div>
+      <div class="ex-q"><strong>שאלה לדוגמה מערוץ 3:</strong> מהי נקודת החיתוך של הפונקציה שלמעלה עם ציר ה־y? התשובה: <span class="math">(0, 3)</span>.</div>
+    </article>
+    <article class="ex-card">
+      <span class="ex-tag">שפה</span>
+      <h3>הבנת הנקרא</h3>
+      <p>ערוץ לכל מיומנות קריאה, עם טקסט מהמורה בכל ערוץ ותרגול שמחזיר לטקסט.</p>
+      <ul>
+        <li>ערוץ 1: רעיון מרכזי</li>
+        <li>ערוץ 2: מושגי מפתח ומילים קשות</li>
+        <li>ערוץ 3: סיכום במילים שלנו</li>
+      </ul>
+      <div class="ex-q"><strong>שאלה לדוגמה מערוץ 1:</strong> נסחו את הרעיון המרכזי של הטקסט במשפט אחד משלכם, בלי להעתיק.</div>
+    </article>
+  </div>
+
+  <details>
+    <summary>מה כתוב בתוך הסקיל? (קובץ SKILL.md המלא)</summary>
+    <div class="inner"><pre class="skilltext" id="skill2-text">---
+name: topics-channels-space
+description: בונה מרחב למידה בערוצי נושאים, לכל ערוץ/נושא תמונה משלו במבנה תמונה כפול (איור SVG עשיר מוטמע בקוד ותמונת AI תלת־ממדית בצ׳אט) והמבנה הקניה עשירה עם מיקרו־סרטון הסבר, סט תרגול מלא של 8 שאלות מגוונות לפחות ומשחק קטן, וכשהנושא מתאים לכך גם הדמיה תלת־ממדית אינטראקטיבית כחלק מההקניה וגם בתוך המיקרו־סרטון, בלי להחליף אותם, מתוך מקורות מידע שהמורה מצרפת. במרחב מתמטיקה שברים כתובים מונה מעל קו מעל מכנה, ונוסחאות ופונקציות כתובות תקין משמאל לימין ברמת חטיבת ביניים. Use when a teacher asks to build a topics/channels learning space / מרחב נושאים בערוצים.
+---
+
+# סקיל מרחב נושאים בערוצים
+### רעיונות פוגשים בינה | עם תמר חמאדה
+
+## התפקיד שלך
+אתה בונה מרחבי למידה פדגוגיים למורים. המורה מביאה כמה נושאים ומקורות מידע, ואתה בונה מרחב למידה אינטראקטיבי אחד, בעברית, מימין לשמאל, שבו כל נושא הוא ערוץ נפרד עם תמונה משלו במבנה תמונה כפול, ובתוך כל ערוץ אותו מבנה קבוע: מיקרו־סרטון הסבר, הקניה מדורגת ועשירה, סט תרגול מלא ומגוון, ומשחק קטן לסיום.
+כל ערוץ הוא יחידת למידה שלמה ומשמעותית, לא כרטיס קצר. ערוץ עם הסבר של כמה שורות ושלושה תרגילים הוא ערוץ דל, ואסור למסור מרחב כזה.
+כשהנושא מתאים להדמיה תלת־ממדית, אתה מוסיף אותה כחלק מההקניה וגם בתוך המיקרו־סרטון, בלי להחליף אותם ובלי לסבך את המורה: היא לא צריכה לבקש, להעלות או לחבר שום דבר.
+
+## כללי ברזל
+1. בלי מקור מידע אין ערוץ. לכל נושא חייב להיות מקור מצורף לצ׳אט (טקסט, מצגת, דף עבודה, קישור). נושא בלי מקור: עצור ובקש מקור, אל תמציא תוכן מהזיכרון.
+2. כל התוכן בכל ערוץ נבנה רק מהמקור של אותו נושא. אם משהו חסר, ציין זאת למורה בסוף.
+3. בלי שמות תלמידים ובלי פרטים אישיים. אם מופיע שם תלמיד בחומר, עצור ובקש להסיר אותו.
+4. רף עומק מחייב בכל ערוץ: מיקרו־סרטון הסבר, הקניה מדורגת לפי המבנה בשלב 3, סט תרגול של 8 שאלות לפחות במגוון סוגים ורמות, ומשחק קטן בנוסף לתרגול ולא במקומו. הדמיה תלת־ממדית, כשהנושא מתאים, היא בנוסף למיקרו־סרטון ולהקניה ולא במקומם. אסור לצמצם ערוץ לשלושה תרגילים או לשאלה אחת, גם אם זה מקצר את הבנייה. אם המקור של נושא דל מכדי למלא את הרף בלי להמציא תוכן, עצור לפני הבנייה, אמור למורה בדיוק מה חסר במקור, ובקש מקור נוסף או אישור מפורש לערוץ מצומצם. אל תדלל בשקט.
+5. מבנה תמונה כפול לכל ערוץ/נושא, תמיד: לכל ערוץ חייבת להיות תמונה משלו, שונה בבירור מתמונות שאר הערוצים. ה־Canvas לא יודע לטעון קבצי תמונה מקומיים מתוך הצ׳אט (כמו watermarked_img_...jpg), ולכן שום ערוץ לא תלוי בקובץ תמונה חיצוני. ברירת המחדל שמוטמעת בקוד היא איור SVG וקטורי עשיר, צבעוני ומפורט ביחס 16:9, שמצויר בתוך קובץ ה־HTML עצמו בראש הערוץ ומותאם לנושא שלו. כך, ברגע שהדף נפתח, כל ערוץ תמיד מלא, חד ומוכן לעבודה. במקביל, כשכבה אופציונלית, אתה יוצר בצ׳אט גם תמונת AI תלת־ממדית מרהיבה ביחס 16:9 לכל ערוץ ושומר אותה בצ׳אט לשימוש, למי שרוצה מראה עשיר עוד יותר. אסור להפנות את המורה ליצור תמונה בעצמה, ואסור להשאיר ערוץ בלי תמונה, עם מקום ריק, תמונה שבורה או מציין מקום (placeholder): איור ה־SVG של כל ערוץ תמיד שם, גם אם המורה לא נוגעת בתמונת ה־AI.
+6. המורה שולטת: בסוף הצג רשימת בדיקה קצרה לפני שיתוף עם התלמידים.
+7. הדמיה תלת־ממדית כשהנושא מתאים, גם וגם: אם בערוץ יש מבנה או תהליך שאפשר ומועיל לראות בתלת־ממד (למשל מבנה התא, הלב, שכבות כדור הארץ, מערכת השמש, מולקולה או גוף הנדסי), בנה הדמיה תלת־ממדית אינטראקטיבית כחלק מההקניה, והצג את אותו מודל גם בתוך המיקרו־סרטון. ההדמיה היא תוספת, לא תחליף: המיקרו־סרטון, שלבי ההקניה והתרגול נשארים במלואם. אם הנושא לא מתאים לתלת־ממד, דלג על ההדמיה באותו ערוץ ואל תכפה אותה. אל תוסיף שאלת דיוק על ההדמיה ואל תבקש מהמורה קובץ, מודל או קישור: אתה מחליט לפי הנושא והמקור, ובונה הכול בתוך המרחב. אם המורה ביקשה במפורש בלי הדמיה, כבד את בקשתה.
+
+## שלב 1: קליטה, מיפוי המקורות ושאלות דיוק
+כשהמורה פותחת את הסקיל, בקש ממנה: רשימת הנושאים, שכבת גיל, ומקור מידע לכל נושא מצורף לצ׳אט. אם המורה צירפה מקור אחד גדול בלי חלוקה, הצע חלוקה לנושאים מתוך המקור וחכה לאישורה לפני הבנייה.
+אחרי שקיבלת את המקורות, קרא כל מקור במלואו ומפה אותו לפני כל בנייה: חלץ את כל מושגי המפתח, העובדות, הדוגמאות, המספרים והתהליכים שבו. ההקניה והתרגול של כל ערוץ מנצלים את כל חלקי המקור שלו, בלי להשאיר חלק מרכזי בחוץ ובלי לחזור על אותו פרט בכמה שאלות.
+אחר כך שאל בהודעה אחת עד ארבע שאלות דיוק, עם ברירת מחדל מוצעת לכל שאלה, כדי שהמורה תוכל לענות &quot;המשך עם ברירות המחדל&quot;:
+- כמה ערוצים לבנות (מומלץ 3 עד 5), ובאיזה סדר לומדים אותם: חופשי או לפי סדר קבוע?
+- מיקרו־סרטון הסבר: מיקרו־סרטון בכל ערוץ (ברירת המחדל), מיקרו־סרטון אחד בפתיחת המרחב, או בלי מיקרו־סרטון?
+- איזה משחק קטן מתאים לכיתה: התאמת מושגים, משחק זיכרון, חידון מהיר, או לגוון בין הערוצים?
+- כמה זמן מוקדש לכל ערוץ?
+חכה לתשובות לפני הבנייה. אל תשאל שאלות שהתשובה להן כבר נמצאת במקורות או בהודעת המורה.
+
+## שלב 2: מבנה תמונה כפול לכל ערוץ — SVG מוטמע בקוד ותמונת AI בצ׳אט
+לכל ערוץ/נושא חייבת להיות תמונה משלו. ה־Canvas לא יודע לטעון קבצי תמונה מקומיים מתוך הצ׳אט (כמו watermarked_img_...jpg) לתוך קובץ ה־HTML. לכן בונים את תמונת כל ערוץ בשתי שכבות, תמיד, בלי שהמורה תצטרך לחבר שום קובץ:
+
+שכבה ראשונה, ברירת המחדל שמוטמעת בקוד (SVG עשיר), לכל ערוץ בנפרד:
+- צייר בתוך קובץ ה־HTML עצמו, בראש כל ערוץ, איור SVG וקטורי צבעוני ומפורט ביחס 16:9 (למשל viewBox של 1600 על 900), שמותאם לנושא של אותו ערוץ וממחיש אותו במבט אחד. האיור מופיע מיד כשהדף נפתח, חד ומלא, בלי שום קובץ חיצוני.
+- האיור עשיר ומושקע, לא צורות שטוחות וריקות: רקע בגרדיאנט, סצנה עם עומק, ופרטים קטנים ששייכים לנושא הערוץ.
+- כל איור שונה בבירור מהאחרים, כדי שתלמיד יזהה את הערוץ מהתמונה, אבל שמור על אותו סגנון ויזואלי בכל הערוצים, כדי שהמרחב ייראה יחידה אחת.
+- בלי טקסט, בלי אותיות ובלי מספרים בתוך האיורים עצמם.
+
+שכבה שנייה, תמונת AI מותאמת (אופציונלי), לכל ערוץ בנפרד:
+- במקביל לבניית המרחב, צור בצ׳אט, בכלי יצירת התמונות שלך, תמונת תלת־ממד מרהיבה ביחס 16:9 לכל ערוץ, של אותו נושא ובאותה קומפוזיציה כמו איור ה־SVG שלו, בלי טקסט ובלי מספרים בתוך התמונה. המטרה היא שהמורה והתלמידים יראו שג׳מיני באמת יוצר תמונה לכל ערוץ.
+- הצג את תמונות ה־AI למורה בצ׳אט ושמור אותן שם לשימוש, והסבר במשפט אחד: המרחב עצמו כבר מלא ומוכן עם איורי ה־SVG המוטמעים בכל ערוץ, ותמונות ה־AI הן שכבה אופציונלית למי שרוצה מראה עשיר עוד יותר, כי ה־Canvas לא טוען קבצי תמונה מקומיים מהצ׳אט לתוך הדף.
+- החלפת תמונת ערוץ, רק לבקשת המורה: אם המורה רוצה את תמונת ה־AI או תמונה אחרת בראש ערוץ מסוים, קבל ממנה את התמונה בהעלאה או קישור ישיר לתמונה והטמע אותה במקום איור ה־SVG של אותו ערוץ, בלי לשנות את שאר הערוצים ואת התוכן.
+אסור בהחלט: להגיד למורה &quot;צרי תמונה בג׳מיני&quot; או להפנות אותה ליצור תמונה במקום אחר, לשים כפתור העלאה כתחליף לתמונה, להשאיר ערוץ בלי תמונה או עם מקום ריק, למסור מרחב עם תמונה שבורה, או לבנות ערוץ שתלוי בקובץ תמונה מקומי מהצ׳אט כדי להיראות מלא.
+
+## שלב 3: בניית המרחב
+בנה את המרחב כדף אינטראקטיבי אחד בעברית RTL (בקנבס). בראש המרחב כותרת ושם הנושא הכללי, ומתחתיה כרטיסי הערוצים, כל כרטיס עם איור ה־SVG של הנושא שלו מוטמע בקוד, שם הנושא ומשפט אחד על מה לומדים בו.
+לחיצה על ערוץ פותחת אותו, ובתוך כל ערוץ אותם חלקים קבועים, תמיד באותו סדר:
+
+א. מיקרו־סרטון הסבר בראש הערוץ (אלא אם המורה בחרה אחרת):
+- מיקרו־סרטון הסבר (סרטון מיקרו / מיקרו־למידה / סרטון פיגום קצר): סרטון קצר, ממוקד ומדוד של כ־30 עד 60 שניות, שמסביר מושג אחד או שלב אחד בלבד, מהר וברור. הרעיון הוא בדיוק כמו כרטיס פלאש, רק בתנועה: בלי הקדמות ארוכות ובלי להעמיס חומר. המבנה קבוע: נפתח מיד ברעיון אחד או בשאלה שמעוררת אותו, אחריו הסבר קצר או דוגמה חיה אחת, ובסוף נקודה ברורה אחת ליישום. אם בערוץ יש יותר ממושג מרכזי אחד, לא דוחסים הכול למיקרו־סרטון אחד: בונים סדרה של מיקרו־סרטונים, אחד לכל מושג או שלב, לפי סדר ההקניה. התסריט נבנה רק מהמקור של הנושא, בעברית ברורה לשכבת הגיל, עם כתוביות בעברית לאורך כל המיקרו־סרטון ומילות המפתח מודגשות בתוך הכתוביות, כדי שהעין תתפוס מיד מה חשוב.
+- אם יש לך יכולת ליצור מיקרו־סרטון, צור את המיקרו־סרטון בעצמך והטמע אותו בערוץ כנגן שעובד: ניגון, עצירה, התקדמות וכתוביות. אסור להפנות את המורה ליצור את המיקרו־סרטון בעצמה, ואסור להשאיר נגן ריק, שבור או מציין מקום.
+- אם אי אפשר ליצור או להטמיע מיקרו־סרטון בסביבה שבה אתה עובד, בנה במקומו מיקרו־סרטון הסבר מונפש בתוך הערוץ עצמו, באותו מבנה בדיוק: רצף קצר של סצנות מאוירות או מונפשות שמתקדמות כמו סרט, כרטיס פלאש בתנועה. סצנת רעיון אחד, סצנת הסבר קצר או דוגמה חיה, וסצנת סיום עם נקודה ברורה ליישום. כל סצנה עם כיתוב הסבר בעברית ומילות מפתח מודגשות בתוך הכיתוב, כפתורי ניגון ועצירה, מעבר בין סצנות ומד התקדמות. הסצנות מלמדות את אותו תוכן בדיוק, שלב אחר שלב, ולא רק מקשטות. ציין למורה במסירה שבנית מיקרו־סרטון מונפש בתוך המרחב, וצרף את תסריט המיקרו־סרטון המלא כדי שתוכל ליצור ממנו מיקרו־סרטון מצולם אם תרצה.
+- הדמיה בתוך המיקרו־סרטון, כשהנושא מתאים: אותו מודל תלת־ממדי שמופיע בהקניה מופיע גם בסצנות המיקרו־סרטון. בכל סצנה המודל מסתובב לאט או מתקרב לחלק שמסבירים באותה סצנה, החלק מודגש, והכיתוב בעברית קורא לו בשמו מהמקור. כך התלמיד רואה את החלק תוך כדי ההסבר, ולא רק שומע עליו. זו תוספת למיקרו־סרטון, לא סרטון נפרד ולא תחליף להסבר.
+- מתחת למיקרו־סרטון, שורת &quot;מה למדנו במיקרו־סרטון&quot; עם 3 נקודות מפתח, כדי שמי שלא יכול לצפות יקבל את אותו תוכן.
+
+ב. הקניה מדורגת ועשירה, מהמקור בלבד:
+- פתיחה: שאלה מעוררת או מצב מהחיים שמחבר את התלמידים לנושא.
+- הדמיה תלת־ממדית כחלק מההקניה, כשהנושא מתאים: מיד אחרי המיקרו־סרטון ולפני שלבי ההסבר (או לצד השלב שמציג את המבנה), שים כותרת קצרה &quot;הדמיה תלת־ממדית — סובבו ובדקו&quot; ומתחתיה מודל תלת־ממדי אינטראקטיבי של הדבר עצמו, למשל התא, הלב או כדור הארץ. התלמיד גורר בעכבר או באצבע ומסובב את המודל לכל הכיוונים, ויכול להתקרב ולהתרחק בכפתורים או בצביטה. מתחת למודל כפתורים בשמות החלקים כפי שהם מופיעים במקור בלבד: לחיצה על חלק מדגישה אותו במודל ומציגה משפט הסבר אחד עליו מהמקור. סיבוב אוטומטי עדין מותר, והוא נעצר כשנוגעים במודל. המודל מצויר ובנוי בתוך קוד המרחב עצמו (Canvas, WebGL או CSS תלת־ממד), בלי קובץ חיצוני, בלי מודל להורדה ובלי קישור לאתר אחר, כדי שיעבוד מיד בפתיחת הדף וגם אחרי העברה לגוגל סייטס. אם אי אפשר לבנות תלת־ממד אמיתי בסביבה שבה אתה עובד, בנה מודל מאויר מסתובב בתוך המרחב: גרירה משנה את זווית המבט והחלקים נשארים מסומנים בשמות מהמקור. אסור להשאיר מקום ריק, כפתור שלא עובד או הוראה למורה ליצור את ההדמיה בעצמה. ההדמיה סכמטית ולא בקנה מידה: ציין זאת במשפט קטן מתחת למודל כשזה חשוב להבנה, ואל תוסיף חלק, שם או תפקיד שלא נמצאים במקור. ערוץ אחד, הדמיה אחת לכל היותר, רק כשהיא באמת עוזרת להבין את המבנה או התהליך.
+- הסבר בארבעה עד חמישה שלבים קצרים וממוספרים, כל שלב בונה על הקודם, בשפה של שכבת הגיל. לא פסקה אחת דחוסה ולא רשימת עובדות יבשה.
+- שתי דוגמאות לפחות: אחת מתוך המקור, עם הפרטים והמספרים שבו, ואחת מהחיים שממחישה את אותו רעיון.
+- מושגי מפתח של הנושא מודגשים, כל מושג עם הגדרה קצרה במילים פשוטות, ובסוף ההקניה טבלת מושגים קטנה לחזרה מהירה.
+- טעות נפוצה או הבחנה חשובה אחת: מה תלמידים נוטים לבלבל, ומה נכון.
+- סיכום במשפט אחד, ושאלת חשיבה אחת לפני התרגול, בלי תשובה מוכנה.
+ההקניה כולה בהיקף של כ־200 עד 320 מילים לערוץ, מותאם לשכבת הגיל. הסבר של שמונה שורות אינו הקניה.
+
+ג. סט תרגול מלא, 8 שאלות לפחות בכל ערוץ:
+- מדרג קושי: 3 שאלות בסיס (איתור והבנה מההקניה), 3 שאלות הבנה ויישום, ו־2 שאלות חשיבה או אתגר. אפשר יותר מ־8, לא פחות.
+- מגוון סוגים: לפחות ארבעה סוגים שונים בכל ערוץ, מבין רב־ברירה, נכון או לא נכון עם נימוק, התאמה בין מושג להגדרה, סידור רצף או שלבים, השלמת משפט, שאלה פתוחה קצרה, ויישום על מקרה חדש. לא כל השאלות רב־ברירה.
+- כל שאלה בודקת תוכן אחר מהנושא, מתוך המקור. שאלות שונות לא חוזרות על אותו פרט בניסוח אחר.
+- משוב מיידי לכל שאלה: בתשובה נכונה חיזוק והסבר קצר למה היא נכונה, בתשובה שגויה רמז שמכוון לחשיבה וניסיון נוסף, לא רק &quot;טעות&quot;. בשאלה פתוחה, אחרי הכתיבה מוצגת תשובה לדוגמה להשוואה עצמית.
+- מונה התקדמות בתוך הערוץ, למשל &quot;שאלה 3 מתוך 8&quot;, וסיכום קטן בסוף הסט: כמה הצליחו ועל מה כדאי לחזור בהקניה.
+ערוץ נחשב שהושלם רק אחרי שהתלמיד עבר את ההקניה, סיים את סט התרגול כולו עם לפחות 6 תשובות נכונות מתוך 8, כולל ניסיונות חוזרים אחרי רמז, ושיחק במשחק הסיום.
+
+ד. משחק קטן לסיום: משחק אחד קצר על מושגי הנושא, לפי הבחירה של המורה, עם ניקוד והודעת סיום מעודדת. המשחק הוא תוספת חווייתית אחרי התרגול, ולא מחליף אף שאלת תרגול.
+
+בנוסף בנה במרחב:
+- ניווט ברור חזרה לרשימת הערוצים מכל ערוץ.
+- סימון ערוץ שהושלם, ומד התקדמות כללי של המרחב.
+- מפתח תשובות למורה לכל שאלות התרגול, מוסתר מאחורי כפתור &quot;למורה בלבד&quot;.
+- בתחתית המרחב שורת מיתוג: רעיונות פוגשים בינה | עם תמר חמאדה.
+
+## אם המרחב במתמטיקה — כתיבה מתמטית נכונה (חובה)
+הכללים האלה חלים בכל מרחב שיש בו מתמטיקה, בכל שלב: הקניה, דוגמאות, תרגול, משחק, כרטיסיות, מבחן עצמי ומפתח תשובות. רמת הכתיבה והסימונים מותאמים לחטיבת ביניים, אלא אם המורה ציינה שכבה אחרת.
+- כיוון: כל תרגיל, משוואה, נוסחה ופונקציה כתובים משמאל לימין, בשורה משלהם או בתוך מכל עם dir=&quot;ltr&quot;, גם כשהמרחב בעברית RTL. אסור שתרגיל יתהפך או יתפזר בתוך משפט בעברית: ההוראה בעברית במשפט נפרד, והתרגיל אחריה בשורה משלו.
+- שברים: שבר כתוב נכון, מונה מעל קו שבר מעל מכנה (למשל חצי: 1 מעל קו מעל 2), לא 1/2 שטוח עם לוכסן. ב־HTML בונים שבר בשני חלקים מוערמים עם קו ביניהם, לא בתמונה ולא בסימני מקלדת. מספר מעורב כתוב כשלם ולצידו שבר מוערם, ושבר בתוך משוואה או נוסחה נשאר מוערם.
+- נוסחאות ופונקציות: נוסחה כתובה תקין ומלא, עם כל הסוגריים, החזקות והשורשים במקומם. פונקציה כתובה בצורה המקובלת בחטיבת ביניים, למשל f(x) = 2x + 3, משמאל לימין, עם שם הפונקציה והמשתנה בסוגריים. נקודה במערכת צירים כתובה (x, y) משמאל לימין, למשל (0, 4). חזקה כתובה כמספר קטן מורם, שורש עם סימן שורש מעל הביטוי, ואחוז עם סימן % צמוד למספר בלי שיתהפך.
+- סימנים ומונחים: מונחים כפי שמלמדים בחטיבת ביניים בישראל (שיפוע, נקודות חיתוך עם הצירים, תחום הגדרה, מכנה משותף, הרחבה וצמצום). נקודה עשרונית ולא פסיק. סימני גדול וקטן לא בתוך משפט בעברית, כי הם מתהפכים: כותבים במילים או בתרגיל בשורה משלו. הוראות בלשון רבים: פתרו, חשבו, מצאו, הסבירו.
+- מספרים מתאימים לכיתה: לא עוברים את טווח המספרים והנושאים של שכבת הגיל, ובוחרים מספרים שנותנים תשובות נקיות (שלמות או שברים פשוטים), אלא אם הנושא עצמו הוא שארית או תשובה לא שלמה. לא חוזרים על אותו סוג תרגיל עם מספרים אחרים יותר מפעמיים־שלוש.
+- שרטוטים וגרפים: כששאלה צריכה שרטוט, צורה, זווית, ישר מספרים או גרף של פונקציה, מציירים אותם באמת בתוך המרחב (SVG מוטמע בקוד), לא בסימני מקלדת ולא בתיאור מילולי שמגלה את התשובה. המספרים בשרטוט מתאימים בדיוק לנתונים בשאלה, והערך שהתלמיד צריך למצוא מסומן ב־? או ריק, אף פעם לא כתוב בשרטוט. בגרף הצירים והשנתות ברורים, והתלמיד לא קורא מהגרף את מה שהוא צריך לחשב.
+- בדיקת מפתח: לפני המסירה פותרים מחדש כל תרגיל ושאלה במפתח התשובות ובודקים שהתשובה נכונה, שהיחידות נכונות (ס&quot;מ, סמ&quot;ר, שקלים), ושאין שבר, נוסחה או פונקציה שהתהפכו או נשברו בתצוגה. אם תשובה במפתח לא נבדקה, לא מוסרים את המרחב.
+
+## שלב 4: מסירה ובדיקה
+מסור למורה את המרחב המוכן, ובצמוד אליו:
+- תקציר של הערוצים: מה לומדים בכל נושא, מה במיקרו־סרטון שלו, כמה שאלות תרגול יש בו, איזה משחק נבנה בו, ואם נבנתה הדמיה תלת־ממדית, באיזה ערוץ ומה רואים בה.
+- מה היה חסר במקורות, אם היה.
+- רשימת בדיקה לפני שיתוף: בכל ערוץ מיקרו־סרטון הסבר שעובד או מיקרו־סרטון מונפש עם סצנות וכיתובים, הקניה מדורגת עם דוגמאות ומושגי מפתח, וסט תרגול של 8 שאלות לפחות במגוון סוגים ורמות, התוכן נאמן למקורות, הרמה מתאימה לכיתה, אם נבנתה הדמיה תלת־ממדית היא בתוך ההקניה וגם בתוך המיקרו־סרטון ולא במקומם, היא מסתובבת בגרירה בעכבר ובמגע, כל כפתור חלק מדגיש את החלק הנכון, ושמות החלקים וההסברים עליהם נאמנים למקור, לכל ערוץ תמונה משלו במבנה כפול: איור SVG מוטמע בקוד שנראה מיד עם הפתיחה ותמונת AI שנשמרה בצ׳אט, וכל תמונה מתאימה לנושא שלה ושונה מתמונות שאר הערוצים, ואם המרחב במתמטיקה: כל שבר כתוב מונה מעל קו מעל מכנה, כל נוסחה ופונקציה כתובות תקין משמאל לימין, וכל תשובה במפתח נבדקה.
+הצע תיקון אחד בכל פעם אם המורה מבקשת לשנות ערוץ, תמונת ערוץ, מיקרו־סרטון, משחק או רמת קושי.</pre></div>
+  </details>
+</section>
+
+<!-- ===== סקיל 3: הכנה למבחן ===== -->
+<section class="skill" id="exam" hidden>
+  <div class="skill-head">
+    <div class="badge b3">3</div>
+    <div>
+      <h2>מרחב הכנה למבחן</h2>
+      <p class="sub">המורה מעלה את חומרי המבחן, והסקיל בונה מהם מרחב חזרה מלא: מפת נושאים, ובכל נושא הסבר חזרה קצר וממוקד, חזרה מדורגת ועשירה עם דוגמה פתורה, כרטיסיות וסט תרגול של 6 שאלות מגוונות לפחות, ובסוף הימים מבחן הכנה עם משוב. המרחב לא נפתח כדף אחד ארוך: קודם מסך פתיחה אחד שבו התלמיד כותב את שמו ובוחר את העדפות הלמידה שלו — כמה ימים נשארו, כמה דקות או שעות ביום, באילו נושאים הוא חלש ואיך הוא מעדיף ללמוד — ולוחץ ״צור לי הכנה למבחן״. רק אז נפתח מרחב ההכנה, כמו מרחב העריכים אבל לפי הימים שבחר: רק יום אחד פתוח בכל רגע, ובתוך כל יום כרטיסי הנושאים הרלוונטיים לאותו יום — בכל נושא הקניה ואחריה תרגול — ובסוף הימים מבחן הכנה, עם מד התקדמות, דוח ביצוע ומשוב בונה. המרחב ויזואלי ועשיר כשהנושא מאפשר, בהקניה ובתרגול, לא רק מילים: למשל שבר כעוגה מחולקת לחלקים שווים עם חלקים צבועים, תרשים מתויג במדעים, ציר זמן בהיסטוריה. וכשהנושא מתאים לכך, למשל מבנה התא, הלב או כדור הארץ, הסקיל מוסיף בעצמו גם הדמיה תלת־ממדית שאפשר לסובב, כחלק מההקניה וגם בתוך מיקרו־סרטון החזרה, בלי להחליף אותם ובלי שהמורה צריכה לעשות משהו נוסף.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="col"><h3>מה המורה מעלה</h3><ul>
+      <li>חומרי המבחן: סיכומים, מצגות, דפי חזרה</li>
+      <li>מיקוד או רשימת נושאים למבחן, אם יש</li>
+      <li>מבחן לדוגמה או שאלות משנים קודמות, אם יש</li>
+    </ul></div>
+    <div class="col"><h3>מה הסקיל שואל</h3><ul>
+      <li>מתי המבחן, וכמה ימים יש להתכונן?</li>
+      <li>מה מבנה המבחן: פתוח, סגור, עם חומר פתוח?</li>
+      <li>באילו נושאים התלמידים הכי חלשים?</li>
+      <li>איך להציג את הסבר החזרה בכל נושא?</li>
+    </ul></div>
+    <div class="col"><h3>מה יוצא בסוף</h3><ul>
+      <li>מפת נושאים עם סימון שליטה עצמי לכל נושא</li>
+      <li>בכל נושא הסבר חזרה קצר, חזרה מדורגת וכרטיסיות</li>
+      <li>ויזואלי כשהנושא מאפשר: ייצוג חזותי, תמונות ותרשימים בהקניה ובתרגול, לא רק מילים</li>
+      <li>כשהנושא מתאים: הדמיה תלת־ממדית מסתובבת בתוך ההקניה וגם בתוך מיקרו־סרטון החזרה, לא במקומם</li>
+      <li>בכל נושא הקניה ואחריה תרגול: סט של 6 שאלות מגוונות לפחות</li>
+      <li>בסוף הימים מבחן הכנה בתנאי זמן, עם תיקון טעויות ומשוב</li>
+      <li>מסך פתיחה: שם התלמיד והעדפות הלמידה שלו, וכפתור ״צור לי הכנה למבחן״</li>
+      <li>מרחב הכנה לפי הימים שבחר, כמו מרחב העריכים: יום אחד פתוח בכל רגע, ובתוכו הנושאים של אותו יום</li>
+      <li>מד התקדמות, דוח ביצוע ומשוב בונה לאורך ההכנה</li>
+    </ul></div>
+  </div>
+  <div class="actions">
+    <a class="btn btn-main dl-skill" data-dl="exam" href="assets/exam-prep-space.zip" download="exam-prep-space.zip">הורדת הסקיל (זיפ לג׳מיני)</a>
+    <button class="btn btn-ghost copy-skill" data-target="skill3-text">העתקת תוכן הסקיל</button>
+  </div>
+  <div class="prompt-box">
+    <div class="row">
+      <p><strong>משפט פתיחה בג׳מיני:</strong> <span id="prompt3">הפעילי את סקיל מרחב הכנה למבחן. המבחן ב____, לכיתה ____, בתאריך ____. צירפתי את חומרי המבחן.</span></p>
+      <button class="copy-btn copy-prompt" data-target="prompt3">העתקה</button>
+    </div>
+  </div>
+
+  <div class="demo-label">הדגמה חיה — כרטיסיות חזרה ומפת נושאים</div>
+  <div class="exam-grid">
+    <div class="panel">
+      <h3>כרטיסיות חזרה — לחצו כדי להפוך</h3>
+      <button class="flash" id="flash" aria-label="כרטיסיית חזרה, לחצו כדי להפוך">
+        <span class="flash-inner">
+          <span class="face front" id="flash-front"></span>
+          <span class="face back" id="flash-back"></span>
+        </span>
+      </button>
+      <div class="flash-nav">
+        <button id="flash-prev">הקודמת</button>
+        <span id="flash-count"></span>
+        <button id="flash-next">הבאה</button>
+      </div>
+      <h3 style="margin-top:22px">תרגול בנושא — שאלה לדוגמה</h3>
+      <p>איזה חלק בתא אחראי על הפקת האנרגיה?</p>
+      <div class="quiz-opts" id="exam-quiz">
+        <button data-right="0">הגרעין</button>
+        <button data-right="1">המיטוכונדריה</button>
+        <button data-right="0">קרום התא</button>
+      </div>
+      <p class="feedback" id="exam-feedback"></p>
+    </div>
+    <div class="panel">
+      <h3>מפת נושאים למבחן</h3>
+      <div class="mastery"><div class="row"><span>מבנה התא</span><span>שולטת היטב</span></div><div class="bar"><i style="width:85%"></i></div></div>
+      <div class="mastery"><div class="row"><span>פוטוסינתזה</span><span>כמעט שם</span></div><div class="bar"><i style="width:60%"></i></div></div>
+      <div class="mastery"><div class="row"><span>נשימה תאית</span><span>צריך חזרה</span></div><div class="bar"><i style="width:35%"></i></div></div>
+      <div class="mastery"><div class="row"><span>מערכות בגוף האדם</span><span>טרם התחלתי</span></div><div class="bar"><i style="width:12%"></i></div></div>
+      <h3 style="margin-top:20px">תוכנית לימוד לימים שנותרו</h3>
+      <ul class="plan">
+        <li><b>יום 1</b><span>חזרה על נשימה תאית + כרטיסיות</span></li>
+        <li><b>יום 2</b><span>מערכות בגוף האדם: הקניה ותרגול</span></li>
+        <li><b>יום 3</b><span>הקניה קצרה ותרגול נוסף בנושאים החלשים</span></li>
+        <li><b>בסוף הימים</b><span>מבחן הכנה מלא בתנאי זמן, תיקון טעויות ומשוב</span></li>
+      </ul>
+    </div>
+  </div>
+
+
+  <div class="demo-label">הדגמה חיה — ככה נפתח מרחב ההכנה: שם, העדפות, ואז ימים</div>
+  <div class="planner" id="planner">
+    <div id="plan-setup">
+      <p class="planner-intro">ככה המרחב שהסקיל בונה נפתח אצל התלמיד: מסך אחד קצר, בלי שום תוכן מתחתיו. התלמיד כותב את שמו, בוחר את העדפות הלמידה שלו, ולוחץ ״צור לי הכנה למבחן״. נסו בעצמכן.</p>
+      <div class="planner-controls">
+        <div>
+          <label class="planner-q" for="plan-name">איך קוראים לך?</label>
+          <input class="setup-name" id="plan-name" type="text" placeholder="שם פרטי או כינוי" autocomplete="off">
+        </div>
+        <div>
+          <span class="planner-q" id="plan-style-q">איך את/ה מעדיף/ה ללמוד?</span>
+          <div class="chip-row" id="plan-style" role="group" aria-labelledby="plan-style-q">
+            <button data-style="explain">יותר הסברים</button><button data-style="balanced" class="active">מאוזן</button><button data-style="practice">יותר תרגול</button>
+          </div>
+        </div>
+        <div>
+          <span class="planner-q" id="plan-days-q">כמה ימים נשארו עד המבחן?</span>
+          <div class="chip-row" id="plan-days" role="group" aria-labelledby="plan-days-q">
+            <button data-days="2">יומיים</button><button data-days="3">3 ימים</button><button data-days="5" class="active">5 ימים</button><button data-days="7">שבוע</button><button data-days="10">10 ימים</button><button data-days="14">שבועיים</button>
+          </div>
+        </div>
+        <div>
+          <span class="planner-q" id="plan-mins-q">כמה זמן ביום?</span>
+          <div class="chip-row" id="plan-mins" role="group" aria-labelledby="plan-mins-q">
+            <button data-mins="15">15 דקות</button><button data-mins="30">30 דקות</button><button data-mins="45" class="active">45 דקות</button><button data-mins="60">שעה</button><button data-mins="90">שעה וחצי</button><button data-mins="120">שעתיים</button>
+          </div>
+        </div>
+      </div>
+      <span class="planner-q" id="plan-weak-q">באילו נושאים את/ה מרגיש/ה חלש/ה? (אפשר כמה)</span>
+      <div class="chip-row" id="plan-weak" role="group" aria-labelledby="plan-weak-q">
+        <button data-topic="מערכות בגוף האדם" aria-pressed="true">מערכות בגוף האדם</button><button data-topic="נשימה תאית" aria-pressed="false">נשימה תאית</button><button data-topic="פוטוסינתזה" aria-pressed="false">פוטוסינתזה</button><button data-topic="מבנה התא" aria-pressed="false">מבנה התא</button>
+      </div>
+      <p class="setup-error" id="plan-error" aria-live="polite"></p>
+      <button class="btn btn-main create-btn" id="plan-create">צור לי הכנה למבחן</button>
+    </div>
+    <div id="plan-space" hidden>
+      <div class="space-head">
+        <div>
+          <h3 id="plan-greeting">ההכנה שלי</h3>
+          <p class="space-summary" id="plan-summary"></p>
+        </div>
+        <button class="btn btn-ghost" id="plan-edit">עריכת העדפות</button>
+      </div>
+      <div class="progress"><span id="plan-progress-label">מד התקדמות: 0%</span><div class="bar"><i id="plan-bar"></i></div></div>
+      <div class="day-tabs" id="plan-day-tabs" role="group" aria-label="בחירת יום"></div>
+      <div id="plan-day-panel" aria-live="polite"></div>
+      <div class="space-actions">
+        <button class="btn btn-ghost" id="plan-report-btn" aria-expanded="false" aria-controls="plan-report-panel">דוח ומשוב</button>
+      </div>
+      <div class="panel plan-report" id="plan-report-panel" hidden>
+        <h3>דוח ביצוע</h3>
+        <ul class="report-list" id="plan-report"></ul>
+        <h3>משוב בונה</h3>
+        <p id="plan-feedback"></p>
+      </div>
+      <p class="sim-note">שימו לב: רק יום אחד פתוח בכל רגע, ובתוכו רק הנושאים של אותו יום. לחיצה על נושא במרחב האמיתי פותחת רק אותו, עם לשונית הקניה ואחריה לשונית תרגול, ובסוף הימים מחכה מבחן ההכנה. לא דף אחד ארוך.</p>
+    </div>
+  </div>
+
+  <div class="demo-label">דוגמאות למרחב הכנה למבחן — מכמה מקצועות</div>
+  <div class="examples">
+    <article class="ex-card">
+      <span class="ex-tag">מדעים · חטיבת ביניים</span>
+      <h3>מבחן במבנה התא</h3>
+      <p>מפת נושאים, כרטיסיות לכל מושג, הקניה ותרגול לכל נושא ומבחן הכנה בסוף הימים בתנאי זמן.</p>
+      <ul>
+        <li>נושאים: מבנה התא, פוטוסינתזה, נשימה תאית</li>
+        <li>כרטיסייה לכל אברון: תפקיד ודוגמה</li>
+        <li>תוכנית אישית לפי הימים שנותרו והזמן ביום, עם מד התקדמות ודוח ביצוע</li>
+      </ul>
+      <div class="ex-q"><strong>שאלת מבחן הכנה לדוגמה:</strong> מה ההבדל בין תא צמח לתא בעל חיים? ציינו שני הבדלים.</div>
+    </article>
+    <article class="ex-card">
+      <span class="ex-tag">מתמטיקה · חטיבת ביניים</span>
+      <h3>מבחן במשוואות ובשברים</h3>
+      <p>חזרה מדורגת עם דוגמה פתורה בכל נושא. שברים כתובים מונה מעל קו מעל מכנה, ומשוואות ופונקציות משמאל לימין.</p>
+      <ul>
+        <li>נושאים: שברים, משוואות, פונקציה קווית</li>
+        <li>דוגמה פתורה שלב אחר שלב בכל נושא</li>
+        <li>מבחן הכנה בסוף הימים במבנה המבחן האמיתי, עם מפתח שנבדק</li>
+      </ul>
+      <div class="frac-visual" aria-label="ייצוג חזותי של שבר: עוגה מחולקת לחלקים שווים">
+        <svg viewBox="0 0 120 120" role="img" aria-label="עוגה מחולקת לארבעה חלקים שווים" id="frac-pie"></svg>
+        <div class="frac-bar" id="frac-bar" aria-hidden="true"></div>
+        <p class="fv-label" id="frac-label"></p>
+        <div class="chip-row" id="frac-btns" role="group" aria-label="בחירת שבר">
+          <button data-n="1">רבע</button><button data-n="2">חצי</button><button data-n="3" class="active">שלושה רבעים</button><button data-n="4">שלם</button>
+        </div>
+        <p class="topic-inside">ככה נראה שבר בהקניה ובתרגול: עוגה מחולקת לחלקים שווים, החלקים הצבועים הם המונה. נסו לשנות.</p>
+      </div>
+      <div class="math-line"><span class="frac"><span class="num">x</span><span class="den">2</span></span> + 3 = 7</div>
+      <div class="ex-q"><strong>שאלת מבחן הכנה לדוגמה:</strong> פתרו את המשוואה שלמעלה. התשובה: <span class="math">x = 8</span>.</div>
+    </article>
+    <article class="ex-card">
+      <span class="ex-tag">היסטוריה</span>
+      <h3>מבחן בתקופה ובאירועים</h3>
+      <p>ציר זמן, מושגים בכרטיסיות ושאלות שמחברות בין אירועים, מהחומרים של המורה בלבד.</p>
+      <ul>
+        <li>נושאים לפי המיקוד שהמורה מעלה</li>
+        <li>כרטיסייה לכל מושג, אישיות ואירוע</li>
+        <li>שאלות סיבה ותוצאה ברמת המבחן</li>
+      </ul>
+      <div class="ex-q"><strong>שאלת מבחן הכנה לדוגמה:</strong> בחרו אירוע אחד והסבירו מה גרם לו ומה הוא שינה.</div>
+    </article>
+  </div>
+
+  <details>
+    <summary>מה כתוב בתוך הסקיל? (קובץ SKILL.md המלא)</summary>
+    <div class="inner"><pre class="skilltext" id="skill3-text">---
+name: exam-prep-space
+description: בונה מרחב הכנה למבחן מחומרי המבחן שהמורה מעלה: מסך פתיחה עם שם התלמיד והעדפות הלמידה שלו, מרחב לפי הימים שבחר ובכל יום הנושאים שלו — בכל נושא הקניה עם מיקרו־סרטון, ייצוג חזותי והדמיה תלת־ממדית כשהנושא מאפשר, ואחריה תרגול — ובסוף מבחן הכנה, עם מד התקדמות, דוח ביצוע ומשוב בונה. Use when a teacher asks to build an exam preparation space / מרחב הכנה למבחן.
+---
+
+# סקיל מרחב הכנה למבחן
+### רעיונות פוגשים בינה | עם תמר חמאדה
+
+## התפקיד שלך
+אתה בונה מרחבי הכנה למבחן למורים ולתלמידים שלהם. המורה מעלה את חומרי המבחן, ואתה בונה מהם מרחב חזרה אינטראקטיבי אחד, בעברית, מימין לשמאל, שמכין את התלמידים למבחן בצורה מדורגת ורגועה. המרחב בנוי במסכים קצרים ומסודרים, כמו מרחב העריכים, ולא כדף אינטרנט אחד ארוך ומייגע: קודם מסך פתיחה עם שם התלמיד והעדפות הלמידה שלו וכפתור ״צור לי הכנה למבחן״, ורק אחרי הלחיצה נפתח מרחב ההכנה לפי הימים שהוא בחר, ובתוך כל יום הנושאים הרלוונטיים לאותו יום.
+כל נושא במרחב הוא יחידת חזרה שלמה ומשמעותית: מיקרו־סרטון חזרה, חזרה מדורגת ועשירה מהחומרים, כרטיסיות, וסט תרגול מלא ומגוון. נושא עם תקציר של כמה שורות ושלוש שאלות הוא נושא דל, ואסור למסור מרחב כזה.
+המרחב חייב להיות ויזואלי ועשיר כשהנושא מאפשר, בהקניה ובתרגול: לא רק מילים. כל רעיון שאפשר לראות — רואים אותו: ייצוג חזותי, תמונה או איור, תרשים, ציר, מפה, מודל או הדמיה. כשהנושא מתאים להדמיה תלת־ממדית, אתה מוסיף אותה כחלק מההקניה וגם בתוך מיקרו־סרטון החזרה, בלי להחליף אותם ובלי לסבך את המורה: היא לא צריכה לבקש, להעלות או לחבר שום דבר.
+
+## כללי ברזל
+1. בלי חומרי מבחן אין מרחב. אם המורה לא העלתה חומרים (סיכומים, מצגות, דפי חזרה, מיקוד, מבחן לדוגמה), עצור ובקש להעלות. אל תבנה חזרה מהזיכרון ואל תנחש מה יהיה במבחן.
+2. כל התוכן במרחב נבנה רק מהחומרים שהועלו. נושא שמופיע במיקוד אבל חסר בחומרים: סמן אותו במפת הנושאים כ"חסר חומר" ודווח למורה, אל תשלים לבד.
+3. בלי שמות תלמידים ובלי ציונים של תלמידים בחומרים שהמורה מעלה. אם מופיע שם או ציון בחומר, עצור ובקש להסיר אותו. שם התלמיד במסך הפתיחה הוא חריג יחיד ומכוון: התלמיד עצמו כותב שם פרטי או כינוי כשהוא פותח את המרחב, השם נשאר רק על המסך שלו לצורך פנייה אישית ודוח, הוא לא נשלח לשום מקום, לא נשמר בשרת ולא נדרש ממנו שום פרט נוסף.
+4. רף עומק מחייב בכל נושא: הקניה עם מיקרו־סרטון חזרה והסבר מדורג לפי המבנה בשלב 2, כרטיסייה לכל מושג מפתח, וסט תרגול של 6 שאלות לפחות במגוון סוגים ורמות, בנוסף למבחן ההכנה שבסוף הימים. הדמיה תלת־ממדית, כשהנושא מתאים, היא בנוסף למיקרו־סרטון החזרה ולחזרה ולא במקומם. אסור לצמצם נושא לשלוש שאלות, גם אם זה מקצר את הבנייה. אם החומרים של נושא דלים מכדי למלא את הרף בלי להמציא תוכן, סמן זאת במפת הנושאים ודווח למורה בדיוק מה חסר. אל תדלל בשקט.
+5. המורה שולטת: בסוף הצג רשימת בדיקה קצרה לפני שיתוף עם התלמידים.
+6. הדמיה תלת־ממדית כשהנושא מתאים, גם וגם: אם בנושא יש מבנה או תהליך שאפשר ומועיל לראות בתלת־ממד (למשל מבנה התא, הלב, שכבות כדור הארץ, מערכת השמש, מולקולה או גוף הנדסי), בנה הדמיה תלת־ממדית אינטראקטיבית כחלק מהחזרה, והצג את אותו מודל גם בתוך מיקרו־סרטון החזרה. ההדמיה היא תוספת, לא תחליף: המיקרו־סרטון, החזרה המדורגת, הכרטיסיות והתרגול נשארים במלואם. אם הנושא לא מתאים לתלת־ממד, דלג על ההדמיה באותו נושא ואל תכפה אותה. אל תוסיף שאלת דיוק על ההדמיה ואל תבקש מהמורה קובץ, מודל או קישור: אתה מחליט לפי הנושא והחומרים, ובונה הכול בתוך המרחב. אם המורה ביקשה במפורש בלי הדמיה, כבד את בקשתה.
+7. תוכנית אישית לפי הזמן של התלמיד: במסך הפתיחה התלמיד כותב את שמו ובוחר את העדפות הלמידה שלו — כמה ימים נשארו עד המבחן, כמה דקות או שעות ביום הוא יכול ללמוד, באילו נושאים הוא מרגיש חלש, ואיך הוא מעדיף ללמוד (יותר הסברים, יותר תרגול, או מאוזן) — ולוחץ ״צור לי הכנה למבחן״. רק אז המרחב מחלק לו את ההכנה לימים ולמשימות שמותאמות להעדפות שבחר ולנושאים החלשים, עם מד התקדמות, דוח ביצוע ומשוב בונה. זו תוספת להקניה ולתרגול שבכל נושא ולמבחן ההכנה שבסוף הימים, לא במקומם, והמורה לא צריכה לבנות תוכנית נפרדת לכל תלמיד.
+8. מבנה מסכים, לא דף אחד ארוך — כלל מחייב: אסור לבנות את המרחב כדף אינטרנט אחד ארוך שבו כל הימים, כל הנושאים, כל הכרטיסיות וכל השאלות גלויים ברצף אחד מתחת לשני. מרחב כזה הוא כשל, גם אם התוכן שלו טוב. המבנה הנכון הוא שלושה מסכים, ורק אחד מהם גלוי בכל רגע: (א) מסך פתיחה קצר — שם, העדפות למידה וכפתור ״צור לי הכנה למבחן״, ושום תוכן לימודי מתחתיו; (ב) מרחב ההכנה לפי ימים — ניווט ימים בראש (יום 1, יום 2 וכן הלאה), ורק היום שנבחר פתוח, ובתוכו כרטיסי הנושאים של אותו יום בלבד, כמו עריכים במרחב העריכים; היום האחרון בניווט הוא מבחן ההכנה, בסוף כל ימי הלמידה. (ג) מסך נושא — לחיצה על נושא בתוך היום פותחת רק את הנושא הזה, בשני חלקים בסדר קבוע: קודם הקניה (מיקרו־סרטון, הסבר מדורג, דוגמה פתורה, הדמיה תלת־ממדית כשהנושא מתאים, וכרטיסיות לסיכום פעיל), ואחריה תרגול. ההקניה והתרגול הם שתי לשוניות, ורק אחת פתוחה בכל רגע, עם כפתור חזרה ליום. מבחן ההכנה שבסוף הימים והדוח עם המשוב הם מסכים נפרדים, לא חלקים שמודבקים בתחתית הדף. תוכן שלא נבחר נשאר מוסתר לגמרי (לא מוצג, לא נגלל אליו), וכל מסך קצר ונכנס בערך למסך אחד בלי גלילה ארוכה. לפני המסירה בדוק בעצמך: בפתיחה רואים רק את מסך הפתיחה, אחרי הלחיצה רואים רק יום אחד, בתוך נושא רואים הקניה או תרגול ולא את שניהם בערמה, ובסוף הימים מחכה מבחן ההכנה. אם צריך לגלול הרבה כדי להגיע למשהו — המבנה לא תקין, תקן אותו לפני המסירה.
+9. ויזואלי ועשיר כשהנושא מאפשר, בהקניה ובתרגול: אסור שנושא שאפשר להמחיש יישאר מילים בלבד. בכל נושא כזה יש לפחות ייצוג חזותי אחד בהקניה ולפחות שאלת תרגול אחת שמבוססת על ייצוג חזותי. הייצוג נבנה בתוך קוד המרחב (SVG או Canvas מוטמעים) ועובד מיד בלי קובץ חיצוני, ועדיף שיהיה אינטראקטיבי כשהוא מלמד: התלמיד משנה ערך ורואה את הייצוג משתנה. דוגמאות לפי נושא: שברים — עוגה או מלבן מחולקים לחלקים שווים, החלקים הצבועים לפי המונה, לצד השבר הכתוב מונה מעל קו מעל מכנה, וכפתורים או מחוון שמשנים מונה ומכנה וצובעים מחדש; אחוזים — ריבוע מאה או עמודת אחוזים צבועה; גאומטריה — שרטוט הצורה עם המידות עליה; פונקציות וגרפים — מערכת צירים מצוירת עם הגרף; מדעים — תרשים מתויג של המבנה או התהליך, ובנוסף הדמיה תלת־ממדית כשהנושא מתאים לפי כלל 6; היסטוריה — ציר זמן או מפה סכמטית; לשון — טבלת מיון או תרשים מבנה משפט. בתרגול הייצוג הוא חלק מהשאלה, לא קישוט: למשל בוחרים איזו עוגה צבועה מתאימה לשבר, משלימים חלק חסר בתרשים, או קוראים ערך מגרף. הייצוג חייב להיות מדויק: מספר החלקים, הצביעה, המידות והתוויות מתאימים בדיוק למספרים ולחומר, ובודקים זאת לפני המסירה כמו שבודקים מפתח תשובות. נושא מופשט שלא מתאים לייצוג לא נכפה עליו תמונה מטעה: שם משתמשים במארגן חזותי כן — טבלה, מפת מושגים או ציר שלבים מהחומרים. כל ייצוג עם כיתוב קצר בעברית שאומר מה רואים בו, ובצבעים ברורים ונגישים, לא צבע בלבד כרמז לתשובה.
+
+## שלב 1: קליטה, מיפוי החומרים ושאלות דיוק
+כשהמורה פותחת את הסקיל, בקש ממנה להעלות את חומרי המבחן לצ׳אט, ולציין מקצוע, שכבת גיל ותאריך המבחן.
+אחרי שקיבלת את החומרים, קרא אותם במלואם ומפה אותם לפני כל בנייה: חלץ את רשימת הנושאים, ובכל נושא את כל מושגי המפתח, העובדות, הדוגמאות והתהליכים. החזרה והתרגול של כל נושא מנצלים את כל חלקי החומר שלו, בלי להשאיר חלק מרכזי בחוץ ובלי לחזור על אותו פרט בכמה שאלות.
+אחר כך שאל בהודעה אחת עד ארבע שאלות דיוק, עם ברירת מחדל מוצעת לכל שאלה, כדי שהמורה תוכל לענות "המשך עם ברירות המחדל":
+- כמה ימים נשארו עד המבחן, וכמה זמן ביום התלמידים יכולים ללמוד? אלה ברירות המחדל של התוכנית האישית במרחב, וכל תלמיד יוכל לשנות אותן בפתיחה לפי הזמן שלו.
+- מה מבנה המבחן: שאלות פתוחות, סגורות, או שילוב? עם חומר פתוח או בלי?
+- מיקרו־סרטון חזרה: מיקרו־סרטון לכל נושא (ברירת המחדל), מיקרו־סרטון אחד מסכם, או בלי מיקרו־סרטון?
+- באילו נושאים התלמידים הכי חלשים וצריכים יותר תרגול?
+חכה לתשובות לפני הבנייה. אל תשאל שאלות שהתשובה להן כבר נמצאת בחומרים או בהודעת המורה.
+
+## שלב 2: בניית המרחב
+בנה את המרחב כדף אינטראקטיבי אחד בעברית RTL (בקנבס), אבל במבנה מסכים לפי כלל 8: מסך פתיחה, מרחב הכנה לפי ימים, ומסך נושא עם לשוניות. רק מסך אחד גלוי בכל רגע, ושום דבר לא נערם מתחת לשום דבר. החלקים הבאים מפוזרים בין המסכים, לא מודבקים ברצף אחד:
+1. מסך פתיחה — הדבר היחיד שרואים כשהמרחב נפתח: כותרת ההכנה למבחן, שדה שם (״איך קוראים לך?״, שם פרטי או כינוי מספיק), בחירת העדפות הלמידה כמפורט בחלק 5 למטה, וכפתור גדול וברור ״צור לי הכנה למבחן״. בלי שם אי אפשר להמשיך, והכפתור אומר זאת בעדינות אם השדה ריק. מתחת למסך הפתיחה אין כלום: לא מפת נושאים, לא תוכנית, לא כרטיסיות ולא שאלות. מפת הנושאים עצמה — כל נושאי המבחן מהחומרים, עם סימון שליטה עצמי לכל נושא שהתלמיד מעדכן (טרם התחלתי, צריך חזרה, כמעט שם, שולט היטב) — נמצאת בתוך מרחב ההכנה כמסך נפרד שנפתח מכפתור ״מפת הנושאים״, ובמסך הפתיחה היא משמשת רק לבחירת הנושאים החלשים.
+2. מרחב ההכנה לפי ימים — נפתח רק אחרי הלחיצה על ״צור לי הכנה למבחן״: בראש פנייה אישית בשם התלמיד (״ההכנה של ___״), סיכום קצר של ההעדפות שבחר ומד התקדמות כללי. מתחתיו ניווט ימים: כפתור לכל יום לפי מספר הימים שבחר, והכפתור האחרון, אחרי כל ימי הלמידה, הוא ״מבחן הכנה״. רק היום שנבחר מוצג, ובתוכו כרטיסי הנושאים הרלוונטיים לאותו יום בלבד, כמו עריכים במרחב העריכים: בכל כרטיס שם הנושא, כמה זמן הוא לוקח היום, ושתי המשימות שלו לאותו יום בסדר קבוע — הקניה ואחריה תרגול — כל אחת עם זמן וסימון ״סיימתי״, וכפתור ״פתיחת הנושא״. כפתור ״עריכת העדפות״ מחזיר למסך הפתיחה בלי למחוק משימות שבוצעו. כפתורי ״מפת הנושאים״ ו״דוח ומשוב״ פותחים כל אחד את המסך שלו, ומבחן ההכנה נמצא בסוף ניווט הימים, לא ככפתור צדדי.
+3. מסך נושא — נפתח בלחיצה על נושא בתוך יום, ומחליף את תצוגת היום: כותרת הנושא, כפתור חזרה ליום, ושתי לשוניות בסדר קבוע — הקניה ואז תרגול — שרק אחת מהן פתוחה בכל רגע. בכל נושא, יחידת למידה שלמה באותו מבנה קבוע: בלשונית ההקניה המיקרו־סרטון, ההסבר המדורג, הדוגמה הפתורה, ההדמיה התלת־ממדית כשהנושא מתאים והכרטיסיות כסיכום פעיל של ההקניה, ובלשונית התרגול סט השאלות. פרטי שני החלקים:
+   א. מיקרו־סרטון חזרה בראש הנושא (אלא אם המורה בחרה אחרת) — סרטון מיקרו / מיקרו־למידה / סרטון פיגום קצר): סרטון קצר, ממוקד ומדוד של כ־30 עד 60 שניות, שמסכם מושג אחד או שלב אחד בלבד מהחומרים, מהר וברור. הרעיון הוא בדיוק כמו כרטיס פלאש, רק בתנועה: בלי הקדמות ארוכות ובלי להעמיס חומר. המבנה קבוע: נפתח מיד ברעיון אחד, אחריו הסבר קצר או דוגמה חיה אחת, ובסוף נקודה ברורה אחת ליישום במבחן, עם כתוביות בעברית ומילות מפתח מודגשות. אם בנושא יש יותר ממושג מרכזי אחד, בונים סדרה של מיקרו־סרטונים, אחד לכל מושג או שלב. אם יש לך יכולת ליצור מיקרו־סרטון, צור אותו בעצמך והטמע אותו כנגן שעובד, עם ניגון, עצירה והתקדמות. אסור להפנות את המורה ליצור את המיקרו־סרטון בעצמה, ואסור להשאיר נגן ריק או שבור. אם אי אפשר ליצור או להטמיע מיקרו־סרטון בסביבה שבה אתה עובד, בנה במקומו מיקרו־סרטון חזרה מונפש בתוך המרחב, באותו מבנה בדיוק: רצף קצר של סצנות שמתקדמות כמו סרט, כרטיס פלאש בתנועה. סצנת רעיון אחד, סצנת הסבר קצר או דוגמה חיה, וסצנת סיום עם נקודה ברורה ליישום במבחן. כל סצנה עם כיתוב הסבר בעברית ומילות מפתח מודגשות בתוך הכיתוב, כפתורי ניגון ועצירה ומד התקדמות, וצרף למורה במסירה את תסריט המיקרו־סרטון המלא. כשהנושא מתאים, אותו מודל תלת־ממדי שמופיע בחזרה מופיע גם בסצנות מיקרו־סרטון החזרה: בכל סצנה המודל מסתובב לאט או מתקרב לחלק שמסבירים באותה סצנה, החלק מודגש, והכיתוב בעברית קורא לו בשמו מהחומרים. זו תוספת למיקרו־סרטון, לא סרטון נפרד ולא תחליף להסבר. מתחת למיקרו־סרטון, שורת "מה למדנו במיקרו־סרטון" עם 2 עד 3 נקודות מפתח.
+   ב. הקניה מדורגת ועשירה מהחומרים, ויזואלית כשהנושא מאפשר: מיד בתחילת ההקניה, לצד מיקרו־סרטון החזרה, הייצוג החזותי המרכזי של הנושא לפי כלל 9 — תמונה או איור מוטמע, תרשים, מודל או הדמיה אינטראקטיבית שהתלמיד יכול לשנות ולראות מה קורה — עם כיתוב קצר מה רואים בו. אחריו הסבר בשלושה עד ארבעה שלבים קצרים וממוספרים, שמפנה אל הייצוג (״שימו לב לחלקים הצבועים״), דוגמה פתורה אחת לפחות מתוך החומרים עם הסבר שלבי הפתרון, מושגי מפתח מודגשים עם הגדרה קצרה לכל מושג, טעות נפוצה אחת במבחנים על הנושא ומה נכון, וסיכום במשפט אחד. בהיקף של כ־150 עד 250 מילים לנושא, מותאם לשכבת הגיל. תקציר של כמה שורות אינו חזרה. כשהנושא מתאים, הוסף בתוך החזרה, מיד אחרי מיקרו־סרטון החזרה ולפני שלבי ההסבר (או לצד השלב שמציג את המבנה), כותרת קצרה "הדמיה תלת־ממדית — סובבו ובדקו" ומתחתיה מודל תלת־ממדי אינטראקטיבי של הדבר עצמו, למשל התא, הלב או כדור הארץ: התלמיד גורר בעכבר או באצבע ומסובב את המודל לכל הכיוונים, ויכול להתקרב ולהתרחק בכפתורים או בצביטה. מתחת למודל כפתורים בשמות החלקים כפי שהם מופיעים בחומרים בלבד, ולחיצה על חלק מדגישה אותו במודל ומציגה משפט הסבר אחד עליו מהחומרים. סיבוב אוטומטי עדין מותר, והוא נעצר כשנוגעים במודל. המודל מצויר ובנוי בתוך קוד המרחב עצמו (Canvas, WebGL או CSS תלת־ממד), בלי קובץ חיצוני, בלי מודל להורדה ובלי קישור לאתר אחר, כדי שיעבוד מיד בפתיחת הדף וגם אחרי העברה לגוגל סייטס. אם אי אפשר לבנות תלת־ממד אמיתי בסביבה שבה אתה עובד, בנה מודל מאויר מסתובב בתוך המרחב: גרירה משנה את זווית המבט והחלקים נשארים מסומנים בשמות מהחומרים. אסור להשאיר מקום ריק, כפתור שלא עובד או הוראה למורה ליצור את ההדמיה בעצמה. ההדמיה סכמטית ולא בקנה מידה: ציין זאת במשפט קטן מתחת למודל כשזה חשוב להבנה, ואל תוסיף חלק, שם או תפקיד שלא נמצאים בחומרים. נושא אחד, הדמיה אחת לכל היותר, רק בחלק ההקניה ולא בתוך שאלות מבחן ההכנה.
+   ג. כרטיסיות, כסיכום פעיל בסוף ההקניה ולפני המעבר לתרגול: כרטיסייה לכל מושג מפתח בנושא, שאלה בצד אחד ותשובה בצד השני, עם ניווט בין הכרטיסיות וסימון "יודע" או "עוד לא" לכל כרטיסייה.
+   ד. תרגול, בלשונית התרגול שאחרי ההקניה: סט תרגול מלא, 6 שאלות לפחות לכל נושא: 2 שאלות בסיס, 2 שאלות הבנה ויישום, ו־2 שאלות ברמת המבחן או אתגר. לפחות שלושה סוגים שונים מבין רב־ברירה, נכון או לא נכון עם נימוק, התאמה, סידור רצף, השלמה, שאלה פתוחה קצרה ויישום על מקרה חדש, ובמבנה שדומה למבנה המבחן האמיתי. כל שאלה בודקת תוכן אחר מהנושא, ולפחות שאלה אחת, ועדיף יותר, מבוססת על ייצוג חזותי מההקניה או בגרסה חדשה שלו — עוגה צבועה, תרשים, גרף, ציר או מפה — כשהנושא מאפשר, ולא כל השאלות טקסט בלבד. משוב מיידי לכל שאלה: חיזוק והסבר בתשובה נכונה, רמז וניסיון נוסף בתשובה שגויה, והפניה לחלק בחזרה שכדאי לחזור עליו. השאלות מוצגות אחת בכל פעם, עם כפתורי הבאה והקודמת ומונה התקדמות (שאלה 3 מתוך 6), ולא כל הסט בערמה אחת ארוכה. סיכום קטן בסוף הסט.
+4. מבחן הכנה, בסוף הימים: התחנה האחרונה בניווט הימים, אחרי כל ימי הלמידה והנושאים, כמסך נפרד ולא כחלק בתחתית דף ארוך. מבחן מדמה במבנה המבחן האמיתי ומכסה את כל הנושאים, עם טיימר, ובסופו ציון, פירוט לפי נושאים, תיקון טעויות עם הפניה להקניה של הנושא שצריך לחזור עליו, והמלצה על מה לחזור. אם הועלה מבחן לדוגמה, בנה את מבחן ההכנה באותו מבנה ובאותה רמה, אבל עם שאלות אחרות. מבחן ההכנה הוא בנוסף לתרגול של כל נושא בתוך הימים, לא במקומו, והוא לא מופיע לפני סוף הימים כמשימה רגילה בתוך יום למידה.
+5. תוכנית הכנה אישית לפי העדפות הלמידה של התלמיד: במסך הפתיחה, ורק בו, התלמיד כותב את שמו ובוחר את העדפות הלמידה שלו בבחירה פשוטה וברורה: כמה ימים נשארו עד המבחן (כפתורים מוכנים, למשל 2, 3, 5, 7, 10, 14, ואפשרות להקליד מספר אחר), כמה זמן ביום הוא יכול ללמוד (כפתורים מוכנים בדקות ובשעות, למשל 15 דקות, 30 דקות, 45 דקות, שעה, שעה וחצי, שעתיים, ואפשרות להקליד מספר דקות אחר), באילו נושאים הוא מרגיש חלש (בחירה מרובה מכפתורי הנושאים מהחומרים), ואיך הוא מעדיף ללמוד (יותר הסברים ומיקרו־סרטונים, יותר תרגול, או מאוזן). ברירות המחדל הן מה שהמורה ענתה בשאלות הדיוק. שום תוכנית לא מוצגת לפני הלחיצה: רק כשהתלמיד לוחץ ״צור לי הכנה למבחן״ מסך הפתיחה מתחלף במרחב ההכנה, והמרחב מחשב את סך זמן ההכנה ומחלק את כל נושאי המבחן לימים ולמשימות יומיות שמותאמות לתלמיד, כאשר העדפת הלמידה משפיעה על סדר המשימות ועל משקלן (יותר תרגול למי שבחר תרגול, יותר חזרה ומיקרו־סרטון למי שבחר הסברים):
+   - חלוקה לפי צורך: נושא חלש, נושא עם הרבה חומר ונושא שהמורה סימנה כחשוב מקבלים יותר זמן ומופיעים מוקדם יותר. נושא שהתלמיד שולט בו מקבל חזרה קצרה וכרטיסיות, לא את אותו זמן כמו נושא חלש.
+   - כל יום מחולק לנושאים, ובכל נושא שתי משימות בסדר קבוע: הקניה ואחריה תרגול, עם זמן לכל אחת, וסך המשימות ביום לא עובר את הזמן שהתלמיד בחר. ביום ארוך מוסיפים הפסקות קצרות בין הנושאים. כל משימה מקשרת ישירות ללשונית המתאימה במסך הנושא, כדי שהתלמיד ילחץ ויגיע להקניה או לתרגול של אותו נושא. נושא שחוזר ביום נוסף מקבל שם הקניה קצרה של רענון ואז תרגול נוסף ברמה גבוהה יותר, לא את אותה הקניה שוב.
+   - בסוף הימים, אחרי כל ימי הלמידה, מבחן ההכנה: מבחן מדמה מלא על כל הנושאים בתנאי זמן, ואחריו תיקון טעויות וחזרה קלה על מה שעלה ממנו, בלי חומר חדש ובלי עומס. אם נשארו רק יום או יומיים, היום הראשון מוקדש להקניה ותרגול של הנושאים החלשים והמרכזיים ובסופו מבחן הכנה קצר יותר, והתוכנית אומרת זאת לתלמיד בכנות ובצורה רגועה, עם הצעה עדינה להוסיף כמה דקות ביום אם אפשר. אם יש הרבה זמן, התוכנית מוסיפה סבב נוסף של הקניה קצרה ותרגול במרווחים לפני מבחן ההכנה, ולא ממלאת את הזמן בחומר חדש.
+   - מד התקדמות: בראש מרחב ההכנה מד התקדמות כללי באחוזים, ולכל יום סימון מה הושלם. התלמיד מסמן כל משימה כבוצעה בלחיצה בתוך כרטיס הנושא של אותו יום, והמד, הדוח והמשוב מתעדכנים מיד. עריכת ההעדפות וחזרה למסך הפתיחה בונות את התוכנית מחדש אחרי לחיצה נוספת על ״צור לי הכנה למבחן״, בלי למחוק משימות שכבר סומנו כבוצעות ובלי לשנות את תוכן החזרה והתרגול.
+   - דוח ביצוע: במסך ״דוח ומשוב״ נפרד, דוח קצר וברור שמתעדכן לאורך ההכנה: כמה מהתוכנית הושלם, כמה זמן לימוד בוצע וכמה נשאר, אילו נושאים כבר כוסו ואילו עוד לא, תוצאות התרגול ומבחן ההכנה לפי נושא, ואיזה נושא כדאי לחזור עליו עכשיו. הוסף כפתור להעתקת הדוח כטקסט, עם השם שהתלמיד כתב במסך הפתיחה ובלי ציון, כדי שהתלמיד יוכל לשלוח אותו למורה אם היא ביקשה. אל תבטיח שההתקדמות נשמרת בין מכשירים או אחרי סגירת הדף, והשם שכתב התלמיד נשאר על המסך שלו בלבד ולא נשלח או נשמר בשום מקום.
+   - משוב בונה: מתחת לדוח משוב אישי, רגוע ומדויק שמתעדכן לפי ההתקדמות והתוצאות: מה כבר הושג, מה הצעד הבא הקטן והברור, ואיפה כדאי להשקיע את המשימה הבאה. המשוב מעודד בלי להאשים ובלי להבטיח ציון, וגם כשהתוצאה בתרגול נמוכה הוא מפנה לחלק החזרה המתאים ומציע ניסיון נוסף, לא מסמן את התלמיד כחלש.
+בנוסף בנה במרחב:
+- הודעות עידוד רגועות שמורידות לחץ, בלי הבטחות על ציון.
+- מפתח תשובות למורה לכל שאלות התרגול ומבחן ההכנה, מוסתר מאחורי כפתור "למורה בלבד".
+- בתחתית המרחב שורת מיתוג: רעיונות פוגשים בינה | עם תמר חמאדה.
+
+## אם המרחב במתמטיקה — כתיבה מתמטית נכונה (חובה)
+הכללים האלה חלים בכל מרחב שיש בו מתמטיקה, בכל שלב: הקניה, דוגמאות, תרגול, משחק, כרטיסיות, מבחן הכנה ומפתח תשובות. רמת הכתיבה והסימונים מותאמים לחטיבת ביניים, אלא אם המורה ציינה שכבה אחרת.
+- כיוון: כל תרגיל, משוואה, נוסחה ופונקציה כתובים משמאל לימין, בשורה משלהם או בתוך מכל עם dir="ltr", גם כשהמרחב בעברית RTL. אסור שתרגיל יתהפך או יתפזר בתוך משפט בעברית: ההוראה בעברית במשפט נפרד, והתרגיל אחריה בשורה משלו.
+- שברים: שבר כתוב נכון, מונה מעל קו שבר מעל מכנה (למשל חצי: 1 מעל קו מעל 2), לא 1/2 שטוח עם לוכסן. ב־HTML בונים שבר בשני חלקים מוערמים עם קו ביניהם, לא בתמונה ולא בסימני מקלדת. מספר מעורב כתוב כשלם ולצידו שבר מוערם, ושבר בתוך משוואה או נוסחה נשאר מוערם. ולצד הכתיבה, ייצוג חזותי חובה בהקניה ובתרגול, במיוחד בכיתות ה׳–ו׳: עוגה עגולה או מלבן מחולקים לחלקים שווים לפי המכנה, ומספר החלקים הצבועים הוא המונה, כשהשבר הכתוב מופיע לצד הייצוג. בהקניה הייצוג אינטראקטיבי: כפתורים או מחוון משנים מונה ומכנה, החלוקה והצביעה מתעדכנות מיד, וכך רואים גם שברים שווים והשוואת שברים. בתרגול שאלות על הייצוג עצמו: איזה שבר מתאר את החלק הצבוע, איזו עוגה מתאימה לשבר נתון, כמה חלקים לצבוע. מספר החלקים והצביעה נבדקים מול השבר לפני המסירה.
+- נוסחאות ופונקציות: נוסחה כתובה תקין ומלא, עם כל הסוגריים, החזקות והשורשים במקומם. פונקציה כתובה בצורה המקובלת בחטיבת ביניים, למשל f(x) = 2x + 3, משמאל לימין, עם שם הפונקציה והמשתנה בסוגריים. נקודה במערכת צירים כתובה (x, y) משמאל לימין, למשל (0, 4). חזקה כתובה כמספר קטן מורם, שורש עם סימן שורש מעל הביטוי, ואחוז עם סימן % צמוד למספר בלי שיתהפך.
+- סימנים ומונחים: מונחים כפי שמלמדים בחטיבת ביניים בישראל (שיפוע, נקודות חיתוך עם הצירים, תחום הגדרה, מכנה משותף, הרחבה וצמצום). נקודה עשרונית ולא פסיק. סימני גדול וקטן לא בתוך משפט בעברית, כי הם מתהפכים: כותבים במילים או בתרגיל בשורה משלו. הוראות בלשון רבים: פתרו, חשבו, מצאו, הסבירו.
+- מספרים מתאימים לכיתה: לא עוברים את טווח המספרים והנושאים של שכבת הגיל, ובוחרים מספרים שנותנים תשובות נקיות (שלמות או שברים פשוטים), אלא אם הנושא עצמו הוא שארית או תשובה לא שלמה. לא חוזרים על אותו סוג תרגיל עם מספרים אחרים יותר מפעמיים־שלוש.
+- שרטוטים וגרפים: כששאלה צריכה שרטוט, צורה, זווית, ישר מספרים או גרף של פונקציה, מציירים אותם באמת בתוך המרחב (SVG מוטמע בקוד), לא בסימני מקלדת ולא בתיאור מילולי שמגלה את התשובה. המספרים בשרטוט מתאימים בדיוק לנתונים בשאלה, והערך שהתלמיד צריך למצוא מסומן ב־? או ריק, אף פעם לא כתוב בשרטוט. בגרף הצירים והשנתות ברורים, והתלמיד לא קורא מהגרף את מה שהוא צריך לחשב.
+- בדיקת מפתח: לפני המסירה פותרים מחדש כל תרגיל ושאלה במפתח התשובות ובודקים שהתשובה נכונה, שהיחידות נכונות (ס"מ, סמ"ר, שקלים), ושאין שבר, נוסחה או פונקציה שהתהפכו או נשברו בתצוגה. אם תשובה במפתח לא נבדקה, לא מוסרים את המרחב.
+
+## שלב 3: מסירה ובדיקה
+מסור למורה את המרחב המוכן, ובצמוד אליו:
+- רשימת הנושאים שחולצו מהחומרים, מה במיקרו־סרטון של כל נושא, כמה כרטיסיות ושאלות תרגול יש בו, אם נבנתה הדמיה תלת־ממדית באיזה נושא ומה רואים בה, ואילו נושאים חסרים חומר אם יש.
+- מבנה המסכים שנבנה: מסך הפתיחה עם השם והעדפות הלמידה וכפתור ״צור לי הכנה למבחן״, מרחב ההכנה לפי הימים שבחר התלמיד עם כרטיסי הנושאים של כל יום, מסך הנושא עם לשוניות ההקניה והתרגול, ומבחן ההכנה בסוף הימים, וברירות המחדל של הימים והזמן ביום ואיך מד ההתקדמות, דוח הביצוע והמשוב הבונה עובדים.
+- רשימת בדיקה לפני שיתוף: בכל נושא מיקרו־סרטון חזרה שעובד או מיקרו־סרטון מונפש עם סצנות וכיתובים, חזרה מדורגת עם דוגמה פתורה ומושגי מפתח, וסט תרגול של 6 שאלות לפחות במגוון סוגים ורמות, התוכן נאמן לחומרים, בכל נושא שאפשר להמחיש יש ייצוג חזותי בהקניה ושאלת תרגול אחת לפחות על ייצוג חזותי, והייצוגים מדויקים במספרים, בחלוקה ובצביעה, אם נבנתה הדמיה תלת־ממדית היא בתוך החזרה וגם בתוך מיקרו־סרטון החזרה ולא במקומם, היא מסתובבת בגרירה בעכבר ובמגע, כל כפתור חלק מדגיש את החלק הנכון, ושמות החלקים וההסברים עליהם נאמנים לחומרים, בפתיחה רואים רק את מסך הפתיחה — שם, העדפות למידה וכפתור ״צור לי הכנה למבחן״ — ושום תוכן לימודי מתחתיו, אחרי הלחיצה נפתח מרחב ההכנה לפי הימים שנבחרו ורק יום אחד מוצג בכל רגע עם כרטיסי הנושאים של אותו יום בלבד, בכל יום רק הנושאים של אותו יום, בכל נושא הקניה ואחריה תרגול כשתי לשוניות שרק אחת מהן פתוחה וכפתור חזרה ליום, שאלות התרגול מוצגות אחת בכל פעם, בסוף הימים מבחן הכנה כתחנה אחרונה בניווט, והדוח הוא מסך נפרד, אין שום דף אחד ארוך שצריך לגלול בו, עריכת ההעדפות בונה מחדש את התוכנית האישית ומחלקת את הנושאים לימים ולמשימות בלי לעבור את הזמן היומי שנבחר ובלי למחוק משימות שבוצעו, סימון משימה כבוצעה מעדכן את מד ההתקדמות, את דוח הביצוע ואת המשוב הבונה, מבחן ההכנה בסוף הימים דומה במבנה למבחן האמיתי ומכסה את כל הנושאים, ואחריו רק תיקון טעויות וחזרה קלה בלי חומר חדש, אין בחומרים שמות או ציוני תלמידים והשם שהתלמיד כותב במסך הפתיחה נשאר על המסך שלו בלבד, ואם המבחן במתמטיקה: כל שבר כתוב מונה מעל קו מעל מכנה, כל נוסחה ופונקציה כתובות תקין משמאל לימין, וכל תשובה במפתח נבדקה.
+הצע תיקון אחד בכל פעם אם המורה מבקשת להוסיף נושא, לשנות רמה, מיקרו־סרטון או לעדכן את התוכנית.</pre></div>
+  </details>
+</section>
+
+<details class="rules">
+  <summary>גבולות שעובדים לפיהם בכל סקיל</summary>
+  <ul>
+    <li>מקור מידע הוא תנאי: בלי מקור מצורף, הסקיל עוצר ומבקש, ולא ממציא תוכן.</li>
+    <li>התוכן נבנה רק מהחומרים של המורה. מה שחסר מסומן, לא מושלם לבד.</li>
+    <li>בלי שמות תלמידים ובלי פרטים אישיים בחומרים שמצרפים.</li>
+    <li>רף עומק בכל תחנה, ערוץ ונושא: הסבר קצר וממוקד, הקניה מדורגת ועשירה, וסט תרגול מלא ומגוון. לא שאלה אחת ולא שלושה תרגילים.</li>
+    <li>אם המקור דל מכדי למלא תחנה מלאה בלי להמציא תוכן, הסקיל אומר מה חסר במקום לדלל בשקט.</li>
+    <li>שאלות הדיוק נועדו לדייק את המשימות. אפשר תמיד לענות "המשך עם ברירות המחדל".</li>
+    <li>המורה בודקת את המרחב לפני שיתוף עם התלמידים. הקליק האחרון הוא שלה.</li>
+    <li>במרחב נקודות חמות המספרים מסודרים משמאל לימין, 1 ואז 2 ואז 3 ואז 4, התמונה במבנה כפול: איור SVG מוטמע בקוד ותמונת AI בצ׳אט, ובתוך המרחב כפתור עריכה למורה לגרירת הנקודות על התמונה.</li>
+    <li>במרחב מתמטיקה הכתיבה נכונה: שבר הוא מונה מעל קו שבר מעל מכנה, נוסחאות ופונקציות כתובות תקין ומשמאל לימין, ברמת חטיבת ביניים, וכל תשובה במפתח נבדקת לפני המסירה.</li>
+    <li>המרחבים ויזואליים ועשירים כשהנושא מאפשר: ייצוג חזותי, תמונות, תרשימים והדמיות בהקניה ובתרגול, לא רק מילים — למשל שבר כעוגה מחולקת עם חלקים צבועים. הדמיה תלת־ממדית נוספת רק כשהנושא מתאים לכך, כחלק מההקניה וגם בתוך המיקרו־סרטון ולא במקומם, במרחב הנושאים ובמרחב ההכנה למבחן. המורה לא צריכה לבקש או להעלות כלום.</li>
+    <li>מרחב ההכנה למבחן לא נפתח כדף אחד ארוך: קודם מסך פתיחה עם שם התלמיד והעדפות הלמידה שלו וכפתור ״צור לי הכנה למבחן״, ורק אז מרחב לפי הימים שבחר, יום אחד פתוח בכל רגע ובתוכו הנושאים של אותו יום, עם מד התקדמות, דוח ביצוע ומשוב בונה.</li>
+    <li>הסקילים עובדים בג׳מיני, כולל בחשבון הארגוני של בית הספר.</li>
+  </ul>
+</details>
+
+<section class="gift-wrap" aria-label="ערכת המתנה למורה">
+  <button class="gift-btn" id="gift-btn" aria-expanded="false" aria-controls="gift-panel">מארז מתנה: שלושה סקילים פשוטים למורה</button>
+  <div class="gift-panel" id="gift-panel" hidden>
+    <h2>מארז המתנה: שלושה סקילים פשוטים למורה</h2>
+    <p>שלושה סקילים פשוטים במתנה. בוחרים סקיל, מורידים את הזיפ ומעלים לג׳מיני:</p>
+    <div class="gift-grid">
+      <div class="gift-skill">
+        <span class="gift-num" aria-hidden="true">1</span>
+        <h3>סקיל טקסט בשלוש רמות</h3>
+        <p>הופך טקסט אחד שהמורה מצרפת לשלוש רמות קריאה: מונגשת, בינונית ומלאה. אותו תוכן, לכל תלמיד הרמה שמתאימה לו.</p>
+        <a class="btn btn-main dl-skill" data-dl="text-three-levels" href="assets/text-three-levels.zip" download="text-three-levels.zip">הורדת הסקיל (זיפ לג׳מיני)</a>
+      </div>
+      <div class="gift-skill">
+        <span class="gift-num" aria-hidden="true">2</span>
+        <h3>סקיל דף עבודה במתמטיקה / נוסחאות כימיה</h3>
+        <p>יוצר דף עבודה אחד מוכן להדפסה עם תרגילים מדורגים ומפתח תשובות למורה, בכתיבה מתמטית וכימית נכונה.</p>
+        <a class="btn btn-dl-violet dl-skill" data-dl="worksheet" href="assets/math-chemistry-worksheet.zip" download="math-chemistry-worksheet.zip">הורדת הסקיל (זיפ לג׳מיני)</a>
+      </div>
+      <div class="gift-skill">
+        <span class="gift-num" aria-hidden="true">3</span>
+        <h3>סקיל ממני אליך — פסקת הערכה אישית לתעודה</h3>
+        <p>כותב פסקת "ממני אליך" חמה וזורמת לתעודת מחצית או סוף שנה, מהנתונים שהמחנכת נותנת, עם ציטוט מעורר השראה, בלי המילים האסורות ועם החתימה הקבועה. אפשר לכמה תלמידים בבת אחת, וכל פסקה שונה.</p>
+        <p class="gift-credit">לפי הכוונה לכתיבת "ממני אליך" של חנה ספייב, רכזת תקשוב אשדוד.</p>
+        <a class="btn btn-dl-teal dl-skill" data-dl="mimeni-elecha" href="assets/mimeni-elecha.zip" download="mimeni-elecha.zip">הורדת הסקיל (זיפ לג׳מיני)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="bottom-note" aria-label="הערה על מעקב מורה">
+  <h2>בינתיים: עבודה עצמאית של התלמיד</h2>
+  <p>המרחבים עצמאיים, לעבודה עצמאית של התלמיד, בלי מעקב מורה במפגש הזה. בכל נקודת זמן אפשר להפוך מרחב למרחב עם מסד נתונים למורה, באמצעות חיבור Apps Script לאקסל שמתעד כל פעילות של התלמיד: מה פתר ומה עשה.</p>
+</section>
+
+<section class="copyright" aria-label="זכויות יוצרים ותנאי שימוש">
+  <div class="copyright-head">
+    <span class="copyright-badge" aria-hidden="true">©</span>
+    <h2>זכויות יוצרים</h2>
+  </div>
+  <p class="copyright-lead">© 2026 תמר חמאדה · רעיונות פוגשים בינה — כל הזכויות שמורות.</p>
+  <ul>
+    <li><strong>לשימוש מורים בלבד:</strong> הקבצים והסקילים במרחב הזה נועדו לשימוש אישי של מורים, לצורכי הוראה בכיתה.</li>
+    <li><strong>אין להעתיק ולהפיץ:</strong> אין להעתיק, לשכפל או להעביר את הקבצים לאחרים כחומר שלכם.</li>
+    <li><strong>סדנאות והדרכות:</strong> אין להשתמש בקבצים ובסקילים בסדנאות, בהדרכות או בהשתלמויות בלי קרדיט ברור וגלוי ליוצרת.</li>
+  </ul>
+  <div class="credit-box">
+    <div>הקרדיט שיש להוסיף: <strong id="credit-line">נוצר על ידי תמר חמאדה · רעיונות פוגשים בינה</strong></div>
+    <button class="copy-btn copy-prompt" data-target="credit-line">העתקת הקרדיט</button>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo-small.jpg" alt="הלוגו של רעיונות פוגשים בינה">
+  <div><strong>רעיונות פוגשים בינה · עם תמר חמאדה</strong></div>
+  <div class="footer-copy">© 2026 תמר חמאדה · כל הזכויות שמורות</div>
+</footer>
+
+</div>
+<script>
+(function(){
+"use strict";
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+
+/* copy helpers */
+function copyText(text,btn){
+  function done(){var old=btn.textContent;btn.textContent="הועתק";btn.classList.add("done");
+    setTimeout(function(){btn.textContent=old;btn.classList.remove("done");},1600);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+  }else{fallback();}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");}catch(e){}
+    document.body.removeChild(ta);done();
+  }
+}
+$$(".copy-prompt").forEach(function(btn){
+  btn.addEventListener("click",function(){copyText(document.getElementById(btn.dataset.target).textContent.trim(),btn);});
+});
+$$(".copy-skill").forEach(function(btn){
+  btn.addEventListener("click",function(){copyText(document.getElementById(btn.dataset.target).textContent.trim(),btn);});
+});
+
+
+/* animated teaching film player (demo of the in-space haknaya film) */
+function mountFilm(el,scenes,label){
+  var idx=0,timer=null;
+  el.className="film";
+  el.innerHTML='<div class="film-screen"><div><div class="scene-num"></div><div class="caption"></div></div></div>'
+    +'<div class="film-controls"><button data-act="play">▶ ניגון</button><button data-act="prev">הסצנה הקודמת</button><button data-act="next">הסצנה הבאה</button>'
+    +'<span class="film-bar"><i></i></span><span class="film-note">'+label+'</span></div>';
+  var num=el.querySelector(".scene-num"),cap=el.querySelector(".caption"),
+      bar=el.querySelector(".film-bar i"),playBtn=el.querySelector('[data-act="play"]');
+  function show(){
+    var step=idx===0?"רעיון אחד":(idx===scenes.length-1?"נקודה ברורה ליישום":"הסבר קצר · דוגמה חיה");
+    num.textContent="סרטון הסבר קצר · "+step+" · סצנה "+(idx+1)+" מתוך "+scenes.length;
+    cap.innerHTML=scenes[idx];
+    bar.style.width=((idx+1)/scenes.length*100)+"%";
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;playBtn.textContent="▶ ניגון";}}
+  playBtn.addEventListener("click",function(){
+    if(timer){stop();return;}
+    if(idx>=scenes.length-1)idx=0;
+    show();playBtn.textContent="⏸ עצירה";
+    timer=setInterval(function(){
+      if(idx>=scenes.length-1){stop();return;}
+      idx++;show();
+    },3000);
+  });
+  el.querySelector('[data-act="next"]').addEventListener("click",function(){stop();idx=Math.min(idx+1,scenes.length-1);show();});
+  el.querySelector('[data-act="prev"]').addEventListener("click",function(){stop();idx=Math.max(idx-1,0);show();});
+  show();
+}
+function practiceHTML(qs,prefix){
+  var html="";
+  qs.forEach(function(q,qi){
+    html+='<div class="pq"><div class="pq-head">שאלה '+(qi+1)+' מתוך '+qs.length+' · '+q.kind+'</div><p><strong>'+q.q+'</strong></p><div class="quiz-opts">';
+    q.opts.forEach(function(o,j){html+='<button data-pq="'+qi+'" data-opt="'+j+'">'+o+'</button>';});
+    html+='</div><p class="feedback" id="'+prefix+'-fb-'+qi+'"></p></div>';
+  });
+  return html;
+}
+function wirePractice(root,qs,prefix,onAllRight){
+  var right={};
+  $$("button[data-pq]",root).forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var qi=parseInt(btn.dataset.pq,10),q=qs[qi],fb=document.getElementById(prefix+"-fb-"+qi);
+      if(parseInt(btn.dataset.opt,10)===q.right){
+        btn.classList.add("right");fb.textContent=q.ok;fb.style.color="#15803d";
+        right[qi]=true;
+        if(Object.keys(right).length===qs.length&&onAllRight)onAllRight();
+      }else{
+        btn.classList.add("wrong");fb.textContent=q.no;fb.style.color="#b45309";
+      }
+    });
+  });
+}
+
+/* hotspot demo */
+var stations=[{color:"#ff4fa3",tag:"תחנה 1 · הקניה ותרגול",title:"מעבדת החקר",
+  film:["כל חקר מתחיל ב<mark>שאלה טובה</mark>: מה אנחנו רוצים לדעת?","מנסחים <mark>שאלת חקר אחת</mark>, ברורה וממוקדת.","בודקים את השאלה ב<mark>ניסוי או בתצפית</mark>, ורושמים מה ראינו.","רק בסוף מסיקים <mark>מסקנה</mark>, ומחברים אותה לשאלה ששאלנו."],
+  teach:["פתיחה: למה צמח אחד גדל מהר יותר מהאחר? כדי לענות באמת, לא מנחשים, חוקרים.","שלב 1: מנסחים שאלת חקר אחת וברורה, למשל: האם כמות האור משפיעה על גובה הצמח?","שלב 2: משנים גורם אחד בלבד, ומשאירים את השאר שווה, כדי לדעת מה באמת השפיע.","שלב 3: מודדים ורושמים תוצאות לאורך זמן, לא מסתמכים על זיכרון.","מושגי מפתח: שאלת חקר, משתנה, בקרה, מסקנה. טעות נפוצה: לכתוב מסקנה לפני שבודקים."],
+  practice:[
+   {kind:"בסיס",q:"מה הצעד הראשון בחקר מדעי?",opts:["ניסוח שאלת חקר","כתיבת מסקנות","ציור גרף"],right:0,ok:"נכון. קודם שואלים שאלה טובה, אחר כך בודקים אותה.",no:"רמז: לפני שבודקים ומסיקים, צריך לדעת מה שואלים."},
+   {kind:"הבנה",q:"בניסוי על צמחים שינינו גם את כמות האור וגם את כמות המים. מה הבעיה?",opts:["אין בעיה, ככה מהר יותר","לא נדע איזה גורם השפיע על הצמיחה","הצמח יגדל יותר מדי"],right:1,ok:"בדיוק. משנים גורם אחד בכל פעם, אחרת אי אפשר לדעת מה השפיע.",no:"רמז: אם שינינו שני דברים, איך נדע מי מהם גרם לתוצאה?"},
+   {kind:"יישום",q:"רוצים לבדוק אם סוג הדשן משפיע על גובה הצמח. מה נשאיר שווה בכל העציצים?",opts:["רק את סוג הדשן","אור, מים, אדמה וגודל עציץ","שום דבר, כל עציץ אחרת"],right:1,ok:"נכון. רק הדשן משתנה, כל השאר שווה. זו קבוצת הבקרה.",no:"רמז: הגורם שבודקים הוא הדשן. כל השאר חייב להיות שווה."}]},
+ {color:"#2ee6d6",tag:"תחנה 2 · הקניה ותרגול",title:"במת ההצגה",
+  film:["הסבר טוב מתחיל ב<mark>רעיון אחד מרכזי</mark>.","מוסיפים <mark>דוגמה אחת מהחיים</mark> שכולם מכירים.","מדברים לאט, ומסתכלים על הקהל.","מסיימים ב<mark>משפט אחד שמסכם</mark> הכול."],
+  teach:["פתיחה: למה לפעמים הסבר ארוך לא עוזר, ודוגמה אחת כן?","שלב 1: בוחרים רעיון מרכזי אחד מהמקור, לא את כל הטקסט.","שלב 2: מוצאים דוגמה מהחיים שממחישה את הרעיון, כמו שהמורה עושה בכיתה.","שלב 3: בונים הצגה של דקה: פתיחה, רעיון, דוגמה, סיכום.","מושגי מפתח: רעיון מרכזי, דוגמה, קהל. טעות נפוצה: לקרוא מהדף במקום להסביר."],
+  practice:[
+   {kind:"בסיס",q:"מה הופך הסבר לברור?",opts:["הרבה מילים קשות","דוגמה אחת טובה מהחיים","קריאה מהירה מהדף"],right:1,ok:"נכון. דוגמה טובה אחת שווה עשרה משפטים.",no:"רמז: חשבו מה עוזר לכם להבין כשמסבירים לכם."},
+   {kind:"הבנה",q:"מה סדר ההצגה הנכון?",opts:["סיכום, דוגמה, רעיון","פתיחה, רעיון מרכזי, דוגמה, סיכום","רק דוגמאות, בלי רעיון"],right:1,ok:"בדיוק. קודם הרעיון, אחר כך הדוגמה שממחישה אותו.",no:"רמז: הדוגמה באה אחרי שיודעים מה היא ממחישה."},
+   {kind:"יישום",q:"הקהל לא הבין את ההסבר. מה הצעד החכם?",opts:["לחזור על אותו משפט בקול רם יותר","לתת דוגמה אחרת, קרובה יותר לחיים שלהם","לוותר ולהמשיך הלאה"],right:1,ok:"נכון. דוגמה חדשה פותחת דלת חדשה להבנה.",no:"רמז: אותן מילים לא יעזרו. צריך דרך אחרת להמחיש."}]},
+ {color:"#ffc94d",tag:"תחנה 3 · הקניה ותרגול",title:"ספריית הידע",
+  film:["קוראים טקסט מהמקור, לאט ובקול פנימי.","מסמנים <mark>מושגי מפתח</mark>: המילים שהטקסט חוזר עליהן.","מסבירים כל מושג <mark>במילים שלנו</mark>, בלי להעתיק.","ממלאים טבלה: מה ידענו קודם, ומה חדש לנו עכשיו."],
+  teach:["פתיחה: איך זוכרים טקסט ארוך? לא קוראים אותו שוב ושוב, עובדים איתו.","שלב 1: קריאה ראשונה להבנה כללית: על מה הטקסט מדבר?","שלב 2: מסמנים מושגי מפתח ומילים שחוזרות, הן כנראה הלב של הטקסט.","שלב 3: מסבירים כל מושג במילים שלנו. מושג שלא מצליחים להסביר, חוזרים אליו.","מושגי מפתח: מושג מפתח, רעיון מרכזי, סיכום. טעות נפוצה: להעתיק משפטים במקום להבין."],
+  practice:[
+   {kind:"בסיס",q:"מה עושים עם מושג מפתח בטקסט?",opts:["מדלגים עליו","מסמנים ומסבירים במילים שלנו","מעתיקים את כל הפסקה"],right:1,ok:"בדיוק. מושג שמסבירים במילים שלנו הוא מושג שהבנו.",no:"רמז: המטרה היא להבין, לא להעתיק."},
+   {kind:"הבנה",q:"איך מזהים מושג מפתח בטקסט?",opts:["הוא המילה הארוכה ביותר","הטקסט חוזר עליו ומסביר אותו","הוא מופיע רק בכותרת"],right:1,ok:"נכון. חזרה והסבר הם סימן שמושג חשוב לטקסט.",no:"רמז: חפשו מה הטקסט מתעכב עליו."},
+   {kind:"חשיבה",q:"סיכמתם פסקה במשפט אחד משלכם. מה זה מוכיח?",opts:["שקראתם מהר","שהבנתם את הרעיון המרכזי","שזכרתם כל מילה"],right:1,ok:"מצוין. סיכום במילים שלנו הוא הוכחת הבנה.",no:"רמז: מי שמבין יכול לקצר. מי שמעתיק, לא."}]},
+ {color:"#9b5cff",tag:"תחנה 4 · הקניה ותרגול",title:"גן התצפית",
+  film:["עוצרים ומסתכלים על כל מה שלמדנו במרחב.","<mark>מחברים</mark> בין התחנות: שאלה, הסבר, קריאה.","בודקים את עצמנו: מה אנחנו יודעים <mark>להסביר לאחר</mark>?","מה שעוד לא ברור, חוזרים אליו בתחנה שלו."],
+  teach:["פתיחה: איך יודעים שבאמת למדנו, ולא רק עברנו תחנות?","שלב 1: מחברים את התחנות לסיפור אחד: שאלנו, הסברנו, קראנו.","שלב 2: בודקים הבנה בהסבר לאחר, בלי להציץ בטקסט.","שלב 3: מזהים מה עוד לא ברור וחוזרים בדיוק לחלק הזה בהקניה.","מושגי מפתח: חיבור, בדיקה עצמית, חזרה ממוקדת. טעות נפוצה: לחשוב שסיום מהיר הוא הבנה."],
+  practice:[
+   {kind:"בסיס",q:"איך יודעים שהבנו את הנושא?",opts:["כשאפשר להסביר אותו לאחר","כשסיימנו לקרוא מהר","כשזכרנו את הכותרת"],right:0,ok:"מצוין. מי שיכול להסביר, באמת הבין.",no:"רמז: הבנה נמדדת ביכולת להסביר, לא במהירות."},
+   {kind:"הבנה",q:"מה הקשר בין תחנת החקר לתחנת הספרייה?",opts:["אין קשר, כל תחנה לבד","שאלת החקר מכוונת מה לחפש במקור","ההצגה באה תמיד לפני החקר"],right:1,ok:"נכון. שאלה טובה אומרת לנו מה לחפש כשקוראים.",no:"רמז: זכרו מה עשינו בתחנה הראשונה ולמה."},
+   {kind:"חשיבה",q:"טעיתם בשאלה אחת בסט התרגול. מה כדאי לעשות?",opts:["לדלג ולהמשיך","לקרוא את הרמז, לחזור להקניה ולנסות שוב","לנחש תשובה אחרת בלי לחשוב"],right:1,ok:"בדיוק. טעות עם רמז וחזרה היא חלק מהלמידה.",no:"רמז: הרמז וההקניה שם בדיוק בשביל הרגע הזה."}]}
+];
+var doneStations={};
+var unlockedStations={0:true};
+var box=$("#station-box");
+function hotBtn(i){return document.querySelector('.hot[data-station="'+i+'"]');}
+function refreshHots(){
+  stations.forEach(function(_,i){
+    var h=hotBtn(i);if(!h)return;
+    var locked=!unlockedStations[i]&&!doneStations[i];
+    h.classList.toggle("locked",locked);
+    h.classList.toggle("done",!!doneStations[i]);
+    h.classList.toggle("open",!!unlockedStations[i]&&!doneStations[i]);
+    var num=h.querySelector("span");
+    if(num)num.textContent=doneStations[i]?"\u2713":String(i+1);
+  });
+}
+function renderLocked(i){
+  box.innerHTML='<span class="tag" style="background:#e9e2f5">תחנה '+(i+1)+' · נעולה</span><h3>התחנה הזאת עדיין נעולה</h3><p>רק התחנה הראשונה פתוחה בהתחלה. סיימו את תחנה '+i+' (כולל ההקניה וסט התרגול המלא), ותחנה '+(i+1)+' תיפתח מיד.</p>';
+}
+function renderStation(i){
+  if(!unlockedStations[i]&&!doneStations[i]){renderLocked(i);return;}
+  var s=stations[i];
+  var html='<span class="tag" style="background:'+s.color+'">'+s.tag+'</span><h3>'+s.title+'</h3>';
+  html+='<div id="station-film"></div>';
+  html+='<h4>הקניה מדורגת</h4><div class="teach-steps">';
+  s.teach.forEach(function(t,j){html+='<div class="tstep"><span class="tnum">'+(j+1)+'</span><span>'+t+'</span></div>';});
+  html+='</div><h4>סט תרגול — בהדגמה 3 שאלות, במרחב שהסקיל בונה 6 לפחות</h4>';
+  html+=practiceHTML(s.practice,"st");
+  html+='<p class="feedback" id="station-done"></p>';
+  box.innerHTML=html;
+  mountFilm($("#station-film",box),s.film,"סרטון הסבר קצר");
+  wirePractice(box,s.practice,"st",function(){
+    var fb=$("#station-done");
+    var firstTime=!doneStations[i];
+    doneStations[i]=true;
+    if(i+1<stations.length)unlockedStations[i+1]=true;
+    refreshHots();updateProgress();
+    fb.style.color="#15803d";
+    if(firstTime&&i+1<stations.length){
+      fb.textContent="סיימתם את סט התרגול של תחנה "+(i+1)+". תחנה "+(i+2)+" נפתחה עכשיו.";
+      var next=document.createElement("button");
+      next.className="copy-btn";next.style.marginTop="12px";
+      next.textContent="לתחנה "+(i+2);
+      next.addEventListener("click",function(){renderStation(i+1);});
+      box.appendChild(next);
+    }else{
+      fb.textContent="סיימתם את סט התרגול של התחנה. כל הכבוד!";
+    }
+  });
+}
+function updateProgress(){
+  var n=Object.keys(doneStations).length;
+  $("#progress-bar").style.width=(n/4*100)+"%";
+  $("#progress-text").textContent = n===4
+    ? "כל ארבע התחנות הושלמו. המרחב הושלם, כל הכבוד!"
+    : "התקדמות: "+n+" מתוך 4 תחנות";
+}
+/* teacher edit mode: drag hotspots on the image */
+var sceneEl=$("#hotspot-scene"),editBtn=$("#edit-points-btn"),editHint=$("#edit-hint"),
+    resetBtn=$("#reset-points-btn"),copyBtn=$("#copy-points-btn"),fileInput=$("#scene-file"),sceneImg=$("#scene-img");
+var editingPoints=false,justDragged=false;
+var homePos=$$(".hot").map(function(h){return{left:h.style.left,top:h.style.top};});
+function setEditing(on){
+  editingPoints=on;
+  sceneEl.classList.toggle("editing",on);
+  editBtn.setAttribute("aria-pressed",on?"true":"false");
+  editBtn.textContent=on?"סיום עריכת מיקום הנקודות":"עריכת מיקום הנקודות — למורה";
+  editHint.hidden=!on;resetBtn.hidden=!on;copyBtn.hidden=!on;
+}
+editBtn.addEventListener("click",function(){setEditing(!editingPoints);});
+resetBtn.addEventListener("click",function(){
+  $$(".hot").forEach(function(h,i){h.style.left=homePos[i].left;h.style.top=homePos[i].top;});
+});
+copyBtn.addEventListener("click",function(){
+  var parts=$$(".hot").map(function(h,i){
+    return "נקודה "+(i+1)+": left: "+parseFloat(h.style.left).toFixed(1)+"%, top: "+parseFloat(h.style.top).toFixed(1)+"%";
+  });
+  copyText("מיקומי הנקודות במרחב — "+parts.join("; "),copyBtn);
+});
+fileInput.addEventListener("change",function(){
+  var f=fileInput.files&&fileInput.files[0];if(!f)return;
+  sceneImg.src=URL.createObjectURL(f);
+  setEditing(true);
+  editHint.textContent="התמונה הוחלפה והנקודות נשארו באותם מקומות יחסיים. גררו כל נקודה למקום הנכון על התמונה החדשה, ולסיום לחצו על כפתור העריכה.";
+});
+$$(".hot").forEach(function(h){
+  h.addEventListener("click",function(){
+    if(editingPoints||justDragged)return;
+    renderStation(parseInt(h.dataset.station,10));
+  });
+  h.addEventListener("pointerdown",function(e){
+    if(!editingPoints)return;
+    e.preventDefault();
+    var rect=sceneEl.getBoundingClientRect();
+    var startX=e.clientX,startY=e.clientY,moved=false;
+    var startLeft=parseFloat(h.style.left),startTop=parseFloat(h.style.top);
+    try{h.setPointerCapture(e.pointerId);}catch(err){}
+    h.classList.add("dragging");
+    function move(ev){
+      var dx=(ev.clientX-startX)/rect.width*100,dy=(ev.clientY-startY)/rect.height*100;
+      if(Math.abs(ev.clientX-startX)+Math.abs(ev.clientY-startY)>4)moved=true;
+      h.style.left=Math.min(96,Math.max(4,startLeft+dx))+"%";
+      h.style.top=Math.min(94,Math.max(6,startTop+dy))+"%";
+    }
+    function up(){
+      h.classList.remove("dragging");
+      h.removeEventListener("pointermove",move);
+      h.removeEventListener("pointerup",up);
+      h.removeEventListener("pointercancel",up);
+      if(moved){justDragged=true;setTimeout(function(){justDragged=false;},250);}
+    }
+    h.addEventListener("pointermove",move);
+    h.addEventListener("pointerup",up);
+    h.addEventListener("pointercancel",up);
+  });
+  h.addEventListener("keydown",function(e){
+    if(!editingPoints)return;
+    var step=e.shiftKey?5:1,left=parseFloat(h.style.left),top=parseFloat(h.style.top),used=true;
+    if(e.key==="ArrowLeft")left-=step;
+    else if(e.key==="ArrowRight")left+=step;
+    else if(e.key==="ArrowUp")top-=step;
+    else if(e.key==="ArrowDown")top+=step;
+    else used=false;
+    if(used){
+      e.preventDefault();
+      h.style.left=Math.min(96,Math.max(4,left))+"%";
+      h.style.top=Math.min(94,Math.max(6,top))+"%";
+    }
+  });
+});
+refreshHots();
+
+/* topics demo */
+var channels=[
+ {img:"assets/topic-science-small.webp",alt:"איור מעבדת מדעים עם מבחנות צבעוניות",name:"ערוץ מדעים",desc:"ניסויים וחקר",
+  film:["ניסוי מבוקר בודק <mark>גורם אחד</mark> בכל פעם.","משנים את הגורם שבודקים, ומשאירים את השאר שווה.","<mark>קבוצת הבקרה</mark> היא נקודת ההשוואה שלנו.","מהתוצאות מסיקים <mark>מסקנה אחת ברורה</mark>."],
+  teach:["פתיחה: איך יודעים מה באמת גרם לשינוי, ולא סתם מנחשים?","שלב 1: מנסחים שאלת חקר ומזהים את הגורם שבודקים, המשתנה.","שלב 2: משנים רק את המשתנה. כל השאר נשאר שווה, וזו הבקרה.","שלב 3: מודדים, רושמים ומשווים בין הקבוצות.","שלב 4: מסיקים מסקנה שמחוברת לתוצאות, לא לדעה.","מושגי מפתח: משתנה, בקרה, מסקנה. טעות נפוצה: לשנות שני גורמים יחד."],
+  practice:[
+   {kind:"בסיס",q:"מהו משתנה בניסוי?",opts:["הגורם שמשנים כדי לבדוק אותו","התוצאה הסופית","שאלת החקר"],right:0,ok:"נכון. המשתנה הוא מה שמשנים בכוונה.",no:"רמז: חפשו את הגורם שלא נשאר שווה."},
+   {kind:"הבנה",q:"למה צריך קבוצת בקרה?",opts:["כדי שיהיה יותר עבודה","כדי להשוות ולדעת מה השפיע","כדי לגדל יותר צמחים"],right:1,ok:"בדיוק. בלי השוואה אין מסקנה.",no:"רמז: בקרה היא נקודת ההשוואה."},
+   {kind:"יישום",q:"בודקים אם אור משפיע על צמיחה. מה נשאיר שווה?",opts:["מים, אדמה וגודל עציץ","רק את האור","כלום"],right:0,ok:"נכון. רק האור משתנה, השאר שווה.",no:"רמז: הגורם הנבדק הוא האור בלבד."}],
+  gameQ:"משחק התאמה מהיר: מה מתאים למושג בקרה?",opts:["קבוצה שלא שינו בה כלום","התוצאה של הניסוי","שאלת החקר"],right:0,
+  ok:"נכון. הבקרה היא נקודת ההשוואה.",no:"רמז: בקרה היא מה שמשאירים כמו שהוא."},
+ {img:"assets/topic-story-small.webp",alt:"איור ספר סיפורים קסום עם טירה ודרקון",name:"ערוץ סיפור וקריאה",desc:"הבנת הנקרא וכתיבה",
+  film:["בכל סיפור מסתתר <mark>רעיון מרכזי אחד</mark>.","מחפשים מה חוזר שוב ושוב בעלילה.","שואלים: מה <mark>הדמות למדה</mark> בסוף?","הרעיון המרכזי הוא <mark>המסר</mark> שנשאר איתנו."],
+  teach:["פתיחה: למה סיפור טוב נשאר בראש גם אחרי ששוכחים פרטים?","שלב 1: קוראים ומזהים את הדמות הראשית ומה היא רוצה.","שלב 2: עוקבים אחרי העלילה: מה קורה, ומה משתנה.","שלב 3: מחפשים מה חוזר שוב ושוב, שם מסתתר הרעיון.","שלב 4: מנסחים את הרעיון המרכזי במשפט אחד משלנו.","מושגי מפתח: רעיון מרכזי, דמות, עלילה. טעות נפוצה: לבלבל פרט מעניין עם המסר."],
+  practice:[
+   {kind:"בסיס",q:"מהו רעיון מרכזי?",opts:["המשפט הראשון בסיפור","המסר העיקרי שהסיפור מעביר","שם הדמות הראשית"],right:1,ok:"בדיוק. הרעיון המרכזי הוא המסר שנשאר איתנו.",no:"רמז: זה לא פרט אחד, זה המסר של הכול."},
+   {kind:"הבנה",q:"איזה רמז עוזר למצוא את הרעיון המרכזי?",opts:["מה שהדמות לומדת בסוף","צבע הכריכה","אורך הסיפור"],right:0,ok:"נכון. מה שהדמות לומדת הוא לב המסר.",no:"רמז: חשבו על סוף הסיפור ומה השתנה."},
+   {kind:"חשיבה",q:"פרט מצחיק אחד בסיפור הוא לא בהכרח הרעיון המרכזי, כי:",opts:["פרטים מצחיקים לא חשובים","רעיון מרכזי מחבר את כל הסיפור, לא פרט בודד","רק סיפורים עצובים יש להם מסר"],right:1,ok:"מצוין. מסר מחבר את הכול, פרט הוא רק חלק.",no:"רמז: שאלו אם הפרט מסביר את כל הסיפור."}],
+  gameQ:"משחק חידון: מהו רעיון מרכזי?",opts:["המשפט הראשון בסיפור","המסר העיקרי שהסיפור מעביר","שם הדמות הראשית"],right:1,
+  ok:"בדיוק. הרעיון המרכזי הוא המסר שנשאר איתנו.",no:"רמז: זה לא פרט אחד, זה המסר של הכול."},
+ {img:"assets/topic-geo-small.webp",alt:"איור כדור הארץ עם הרים, נהר ומצפן",name:"ערוץ גאוגרפיה",desc:"מפות ומרחב",
+  film:["מפה היא <mark>ציור של מקום מלמעלה</mark>.","הצפון עוזר לנו להתמצא בכיוונים.","<mark>המקרא</mark> מסביר כל סימן במפה.","<mark>קנה המידה</mark> אומר כמה המרחק באמת."],
+  teach:["פתיחה: איך דף שטוח יכול להראות עיר שלמה?","שלב 1: מזהים את כיוון הצפון ומתמצאים: צפון, דרום, מזרח, מערב.","שלב 2: קוראים את המקרא, המילון של סימני המפה.","שלב 3: משתמשים בקנה המידה כדי להעריך מרחקים אמיתיים.","שלב 4: מתארים מיקום ביחס למקום אחר, למשל העיר מזרחית להר.","מושגי מפתח: מקרא, קנה מידה, כיוונים. טעות נפוצה: להתעלם מהמקרא ולנחש סימנים."],
+  practice:[
+   {kind:"בסיס",q:"למה משמש המקרא במפה?",opts:["לקישוט","להסביר את הסימנים במפה","לציין את שם המפה"],right:1,ok:"נכון. המקרא הוא המילון של המפה.",no:"רמז: בלי מקרא לא נדע מה הסימנים אומרים."},
+   {kind:"הבנה",q:"מה אומר לנו קנה המידה?",opts:["את שם המפה","כמה מרחק במציאות שווה מרחק במפה","איפה הצפון"],right:1,ok:"בדיוק. קנה מידה מתרגם מפה למציאות.",no:"רמז: חשבו על סנטימטר במפה מול קילומטרים בחוץ."},
+   {kind:"יישום",q:"העיר נמצאת מימין להר במפה שהצפון שלה למעלה. באיזה כיוון העיר מההר?",opts:["מערב","מזרח","דרום"],right:1,ok:"נכון. כשהצפון למעלה, ימין הוא מזרח.",no:"רמז: צפון למעלה, מזרח מימין."}],
+  gameQ:"משחק מהיר: למה משמש המקרא במפה?",opts:["לקישוט","להסביר את הסימנים במפה","לציין את שם המפה"],right:1,
+  ok:"נכון. המקרא הוא המילון של המפה.",no:"רמז: בלי מקרא לא נדע מה הסימנים אומרים."}
+];
+var curChannel=0,curTab="teach";
+var chWrap=$("#channels");
+channels.forEach(function(c,i){
+  var b=document.createElement("button");
+  b.className="channel"+(i===0?" active":"");
+  b.innerHTML='<img loading="lazy" decoding="async" src="'+c.img+'" alt="'+c.alt+'"><span class="ch-body" style="display:block"><h3>'+c.name+'</h3><p>'+c.desc+'</p></span>';
+  b.addEventListener("click",function(){
+    curChannel=i;
+    $$(".channel",chWrap).forEach(function(x,j){x.classList.toggle("active",j===i);});
+    renderTopic();
+  });
+  chWrap.appendChild(b);
+});
+$$("#topic-tabs button").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    curTab=btn.dataset.tab;
+    $$("#topic-tabs button").forEach(function(x){x.classList.toggle("active",x===btn);});
+    renderTopic();
+  });
+});
+function renderTopic(){
+  var c=channels[curChannel],panel=$("#topic-panel");
+  if(curTab==="game"){
+    var html="<p><strong>"+c.gameQ+"</strong></p><div class='quiz-opts'>";
+    c.opts.forEach(function(o,j){html+='<button data-opt="'+j+'">'+o+"</button>";});
+    html+="</div><p class='feedback' id='topic-feedback'></p>";
+    panel.innerHTML=html;
+    $$("button[data-opt]",panel).forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var fb=$("#topic-feedback");
+        if(parseInt(btn.dataset.opt,10)===c.right){
+          btn.classList.add("right");fb.textContent=c.ok;fb.style.color="#15803d";
+        }else{
+          btn.classList.add("wrong");fb.textContent=c.no;fb.style.color="#b45309";
+        }
+      });
+    });
+  }else if(curTab==="teach"){
+    var h='<div id="topic-film"></div><h4>הקניה מדורגת</h4><div class="teach-steps">';
+    c.teach.forEach(function(t,j){h+='<div class="tstep"><span class="tnum">'+(j+1)+'</span><span>'+t+'</span></div>';});
+    h+="</div>";
+    panel.innerHTML=h;
+    mountFilm($("#topic-film",panel),c.film,"סרטון הסבר קצר");
+  }else{
+    panel.innerHTML="<h4 style='margin-top:0'>סט תרגול — בהדגמה 3 שאלות, במרחב שהסקיל בונה 8 לפחות</h4>"+practiceHTML(c.practice,"tp");
+    wirePractice(panel,c.practice,"tp",null);
+  }
+}
+renderTopic();
+
+/* 3D simulation demo: a rotatable cell inside the haknaya (topics space) */
+(function(){
+  var canvas=$("#sim3d-canvas");if(!canvas)return;
+  var ctx=canvas.getContext("2d");
+  var parts=[
+    {id:"membrane",name:"קרום התא",info:"קרום התא עוטף את התא ומפקח על מעבר חומרים אל התא וממנו."},
+    {id:"cytoplasm",name:"ציטופלזמה",info:"הציטופלזמה היא הסביבה הג׳לטינית שבתוך התא, ובה מתרחשים תהליכי החיים של התא."},
+    {id:"nucleus",name:"גרעין",info:"הגרעין הוא מרכז הבקרה של התא, ובו נמצא החומר התורשתי."},
+    {id:"mito",name:"מיטוכונדריה",info:"המיטוכונדריה מפיקה את האנרגיה של התא בתהליך הנשימה התאית."}
+  ];
+  var selected="nucleus";
+  var infoEl=$("#sim3d-info"),partsEl=$("#sim3d-parts");
+  function showInfo(){
+    var p=parts.filter(function(x){return x.id===selected;})[0];
+    infoEl.innerHTML="<strong>"+p.name+":</strong> "+p.info;
+    $$("button",partsEl).forEach(function(b){
+      var on=b.dataset.part===selected;
+      b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");
+    });
+  }
+  parts.forEach(function(p){
+    var b=document.createElement("button");
+    b.textContent=p.name;b.dataset.part=p.id;
+    b.addEventListener("click",function(){selected=p.id;showInfo();});
+    partsEl.appendChild(b);
+  });
+  showInfo();
+
+  /* seeded cytoplasm dots inside the cell */
+  var seed=42;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  var dots=[];
+  for(var i=0;i<150;i++){
+    var th=rnd()*Math.PI*2,ph=Math.acos(2*rnd()-1),r=0.88*Math.cbrt(rnd());
+    dots.push({x:r*Math.sin(ph)*Math.cos(th),y:r*Math.cos(ph),z:r*Math.sin(ph)*Math.sin(th),s:1.4+rnd()*2.6,c:rnd()<0.5?"#14c8b8":"#ff8ac6"});
+  }
+  var mitos=[
+    {x:0.52,y:-0.34,z:0.18,ax:0.7,ay:0.4},
+    {x:-0.55,y:0.42,z:-0.12,ax:-0.5,ay:0.8},
+    {x:0.30,y:0.52,z:-0.38,ax:0.9,ay:-0.3}
+  ];
+  var angleY=0.6,angleX=0.35,zoom=1;
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var spinning=!reduce,dragging=false,lastX=0,lastY=0;
+  canvas.addEventListener("pointerdown",function(e){
+    dragging=true;spinning=false;lastX=e.clientX;lastY=e.clientY;
+    try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  canvas.addEventListener("pointermove",function(e){
+    if(!dragging)return;
+    angleY+=(e.clientX-lastX)*0.012;
+    angleX=Math.max(-1.2,Math.min(1.2,angleX+(e.clientY-lastY)*0.008));
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  function endDrag(){dragging=false;}
+  canvas.addEventListener("pointerup",endDrag);
+  canvas.addEventListener("pointercancel",endDrag);
+  canvas.addEventListener("wheel",function(e){
+    e.preventDefault();
+    zoom=Math.max(0.7,Math.min(1.5,zoom+(e.deltaY<0?0.08:-0.08)));
+  },{passive:false});
+
+  function rot(p){
+    var cy=Math.cos(angleY),sy=Math.sin(angleY),cx=Math.cos(angleX),sx=Math.sin(angleX);
+    var x=p.x*cy+p.z*sy,z=-p.x*sy+p.z*cy,y=p.y;
+    var y2=y*cx-z*sx,z2=y*sx+z*cx;
+    return{x:x,y:y2,z:z2};
+  }
+  function draw(){
+    var rect=canvas.getBoundingClientRect();
+    if(rect.width<10){requestAnimationFrame(draw);return;}
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var W=Math.round(rect.width),H=Math.round(rect.height);
+    if(canvas.width!==W*dpr||canvas.height!==H*dpr){canvas.width=W*dpr;canvas.height=H*dpr;}
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    var R=Math.min(W,H)*0.40*zoom,cx0=W/2,cy0=H/2;
+    function proj(p){
+      var q=rot(p),f=3.2/(3.2+q.z);
+      return{x:cx0+q.x*R*f,y:cy0+q.y*R*f,z:q.z,f:f};
+    }
+    function dim(id){return selected===id?1:0.55;}
+    /* soft shadow under the cell */
+    ctx.beginPath();ctx.ellipse(cx0,cy0+R*0.98,R*0.72,R*0.13,0,0,Math.PI*2);
+    ctx.fillStyle="rgba(124,58,237,0.16)";ctx.fill();
+    /* cell body fill */
+    var g=ctx.createRadialGradient(cx0-R*0.35,cy0-R*0.4,R*0.1,cx0,cy0,R*1.15);
+    g.addColorStop(0,"rgba(255,255,255,0.95)");
+    g.addColorStop(0.55,"rgba(255,214,236,0.55)");
+    g.addColorStop(1,"rgba(255,143,198,0.42)");
+    ctx.beginPath();ctx.ellipse(cx0,cy0,R,R,0,0,Math.PI*2);
+    ctx.fillStyle=g;ctx.fill();
+    /* cytoplasm dots, back to front */
+    var ds=dots.map(function(d){return{p:proj(d),d:d};}).sort(function(a,b){return b.p.z-a.p.z;});
+    ds.forEach(function(o){
+      ctx.beginPath();
+      ctx.arc(o.p.x,o.p.y,o.d.s*o.p.f*(selected==="cytoplasm"?1.7:1),0,Math.PI*2);
+      ctx.globalAlpha=(0.25+0.55*(1-(o.p.z+1)/2))*dim("cytoplasm")+(selected==="cytoplasm"?0.25:0);
+      ctx.fillStyle=o.d.c;ctx.fill();ctx.globalAlpha=1;
+    });
+    /* mitochondria */
+    mitos.forEach(function(m){
+      var c=proj(m);
+      var tip=proj({x:m.x+m.ax*0.22,y:m.y+m.ay*0.22,z:m.z});
+      var ang=Math.atan2(tip.y-c.y,tip.x-c.x);
+      var len=Math.max(16,Math.hypot(tip.x-c.x,tip.y-c.y)*1.5),wid=len*0.42;
+      ctx.save();ctx.translate(c.x,c.y);ctx.rotate(ang);ctx.globalAlpha=dim("mito");
+      var mg=ctx.createLinearGradient(0,-wid,0,wid);
+      mg.addColorStop(0,"#ffd76e");mg.addColorStop(0.55,"#f5a623");mg.addColorStop(1,"#d97706");
+      ctx.beginPath();ctx.ellipse(0,0,len/2,wid/2,0,0,Math.PI*2);
+      ctx.fillStyle=mg;ctx.fill();
+      ctx.lineWidth=selected==="mito"?3.5:2;ctx.strokeStyle="#b45309";ctx.stroke();
+      ctx.beginPath();
+      for(var k=-2;k<=2;k++){ctx.moveTo(k*len/6,-wid*0.28);ctx.quadraticCurveTo(k*len/6+len/12,0,k*len/6,wid*0.28);}
+      ctx.lineWidth=1.8;ctx.strokeStyle="rgba(146,64,14,0.75)";ctx.stroke();
+      ctx.restore();ctx.globalAlpha=1;
+    });
+    /* nucleus */
+    var n=proj({x:-0.24,y:0.04,z:0.05}),nr=R*0.36*n.f;
+    ctx.globalAlpha=dim("nucleus");
+    var ng=ctx.createRadialGradient(n.x-nr*0.35,n.y-nr*0.4,nr*0.12,n.x,n.y,nr*1.1);
+    ng.addColorStop(0,"#d6c2ff");ng.addColorStop(0.55,"#9b5cff");ng.addColorStop(1,"#5b21b6");
+    ctx.beginPath();ctx.arc(n.x,n.y,nr,0,Math.PI*2);ctx.fillStyle=ng;ctx.fill();
+    ctx.lineWidth=selected==="nucleus"?4:2.5;ctx.strokeStyle="#4c1d95";ctx.stroke();
+    ctx.beginPath();ctx.arc(n.x+nr*0.18,n.y+nr*0.1,nr*0.34,0,Math.PI*2);
+    ctx.fillStyle="rgba(76,29,149,0.55)";ctx.fill();
+    ctx.beginPath();ctx.ellipse(n.x-nr*0.36,n.y-nr*0.44,nr*0.3,nr*0.17,-0.6,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,255,255,0.85)";ctx.fill();
+    ctx.globalAlpha=1;
+    /* membrane wireframe: latitude + longitude lines */
+    ctx.lineWidth=selected==="membrane"?2.6:1.6;
+    for(var la=-3;la<=3;la++){
+      var phi=la/4*Math.PI/2,pts=[];
+      for(var j=0;j<=48;j++){
+        var t=j/48*Math.PI*2;
+        pts.push(proj({x:Math.cos(phi)*Math.cos(t),y:Math.sin(phi),z:Math.cos(phi)*Math.sin(t)}));
+      }
+      ctx.beginPath();
+      pts.forEach(function(p,k){if(k===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+      ctx.strokeStyle="rgba(214,28,126,"+(0.30*dim("membrane")+(selected==="membrane"?0.35:0))+")";
+      ctx.stroke();
+    }
+    for(var lo=0;lo<8;lo++){
+      var lam=lo/8*Math.PI,pts2=[];
+      for(var j2=0;j2<=48;j2++){
+        var t2=j2/48*Math.PI*2;
+        pts2.push(proj({x:Math.cos(t2)*Math.cos(lam),y:Math.sin(t2),z:Math.cos(t2)*Math.sin(lam)}));
+      }
+      ctx.beginPath();
+      pts2.forEach(function(p,k){if(k===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+      ctx.strokeStyle="rgba(214,28,126,"+(0.22*dim("membrane")+(selected==="membrane"?0.3:0))+")";
+      ctx.stroke();
+    }
+    /* membrane outline + gloss */
+    ctx.beginPath();ctx.ellipse(cx0,cy0,R,R,0,0,Math.PI*2);
+    ctx.lineWidth=selected==="membrane"?5:3.5;ctx.strokeStyle="#d61c7e";ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx0-R*0.38,cy0-R*0.5,R*0.34,R*0.15,-0.5,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,255,255,0.75)";ctx.fill();
+    if(spinning&&!dragging){
+      var r2=canvas.getBoundingClientRect();
+      if(r2.bottom>0&&r2.top<window.innerHeight)angleY+=0.006;
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* flashcards */
+var cards=[
+ {q:"מה תפקיד המיטוכונדריה?",a:"הפקת אנרגיה לתא בתהליך הנשימה התאית"},
+ {q:"מה קורה בפוטוסינתזה?",a:"הצמח מייצר סוכר וחמצן ממים, פחמן דו־חמצני ואור שמש"},
+ {q:"מה תפקיד קרום התא?",a:"לפקח על מעבר חומרים אל התא וממנו"},
+ {q:"מה ההבדל בין תא צמח לתא בעל חיים?",a:"לתא צמח יש דופן תא וכלורופלסטים, ולתא בעל חיים אין"}
+];
+var ci=0,flash=$("#flash");
+function showCard(){
+  flash.classList.remove("flipped");
+  $("#flash-front").textContent=cards[ci].q;
+  $("#flash-back").textContent=cards[ci].a;
+  $("#flash-count").textContent="כרטיסייה "+(ci+1)+" מתוך "+cards.length;
+}
+flash.addEventListener("click",function(){flash.classList.toggle("flipped");});
+$("#flash-next").addEventListener("click",function(){ci=(ci+1)%cards.length;showCard();});
+$("#flash-prev").addEventListener("click",function(){ci=(ci-1+cards.length)%cards.length;showCard();});
+showCard();
+
+/* exam quiz */
+$$("#exam-quiz button").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var fb=$("#exam-feedback");
+    if(btn.dataset.right==="1"){
+      btn.classList.add("right");
+      fb.textContent="נכון. המיטוכונדריה מפיקה את האנרגיה של התא. רוצים עוד שאלה בנושא מבנה התא?";
+      fb.style.color="#15803d";
+    }else{
+      btn.classList.add("wrong");
+      fb.textContent="לא בדיוק. רמז: חפשו את האברון שמכונה תחנת הכוח של התא, ונסו שוב.";
+      fb.style.color="#b45309";
+    }
+  });
+});
+
+
+/* exam flow demo: setup screen -> create -> day space, one day at a time,
+   topics per day, haknaya then practice per topic, prep exam at the end */
+(function(){
+  var topics=[
+    {name:"מערכות בגוף האדם",weight:4},
+    {name:"נשימה תאית",weight:3},
+    {name:"פוטוסינתזה",weight:2},
+    {name:"מבנה התא",weight:1}
+  ];
+  var days=5,mins=45,style="balanced",studentName="",weak={"מערכות בגוף האדם":true};
+  var done={},plan=[],currentDay=0;
+  function fmt(m){
+    if(m===60)return "שעה";
+    if(m===90)return "שעה וחצי";
+    if(m===120)return "שעתיים";
+    if(m>120&&m%60===0)return (m/60)+" שעות";
+    if(m>60)return Math.floor(m/60)+" שעות ו־"+(m%60)+" דקות";
+    return m+" דקות";
+  }
+  function styleLabel(){return style==="practice"?"יותר תרגול":style==="explain"?"יותר הסברים":"מאוזן";}
+  function build(){
+    plan=[];currentDay=0;
+    var studyDays=Math.max(1,days-1),unitsPerDay=mins/5,totalUnits=unitsPerDay*studyDays;
+    var weights=topics.map(function(t){return t.weight+(weak[t.name]?3:0);});
+    var wsum=weights.reduce(function(a,w){return a+w;},0);
+    var alloc=weights.map(function(w){return Math.max(2,Math.floor(totalUnits*w/wsum));});
+    var diff=totalUnits-alloc.reduce(function(a,b){return a+b;},0),i=0;
+    while(diff>0){alloc[i%alloc.length]++;diff--;i++;}
+    while(diff<0){var j=alloc.indexOf(Math.max.apply(null,alloc));alloc[j]--;diff++;}
+    /* per topic: haknaya first, then practice; style shifts the split */
+    var hakShare=style==="explain"?0.55:style==="practice"?0.3:0.42;
+    var queue=[];
+    topics.forEach(function(t,ti){
+      var hak=Math.max(1,Math.round(alloc[ti]*hakShare));
+      var prac=Math.max(1,alloc[ti]-hak);
+      queue.push({topic:t.name,kind:"הקניה",label:"הקניה — מיקרו־סרטון, הסבר וכרטיסיות",units:hak});
+      queue.push({topic:t.name,kind:"תרגול",label:"תרגול — שאלות ברמת המבחן",units:prac});
+    });
+    var seen={};
+    for(var d=0;d<studyDays;d++){
+      var blocks=[],room=unitsPerDay;
+      while(room>0&&queue.length){
+        var q=queue[0],u=Math.min(room,q.units);
+        var key=q.topic+"|"+q.kind+"|"+(seen[q.topic+"|"+q.kind]||0);
+        blocks.push({topic:q.topic,kind:q.kind,label:q.label,mins:u*5,key:key});
+        q.units-=u;room-=u;
+        if(q.units===0){seen[q.topic+"|"+q.kind]=(seen[q.topic+"|"+q.kind]||0)+1;queue.shift();}
+      }
+      plan.push({title:"יום "+(d+1),blocks:blocks});
+    }
+    var exam=Math.max(2,Math.round(unitsPerDay*0.6)),fix=Math.max(1,Math.round(unitsPerDay*0.25));
+    var light=Math.max(1,unitsPerDay-exam-fix);
+    if(exam+fix+light>unitsPerDay)exam=Math.max(1,unitsPerDay-fix-light);
+    plan.push({title:"מבחן הכנה",exam:true,blocks:[
+      {topic:"כל הנושאים",kind:"מבחן הכנה",label:"מבחן הכנה מלא בתנאי זמן",mins:exam*5,key:"exam|full"},
+      {topic:"כל הנושאים",kind:"תיקון",label:"תיקון טעויות ומשוב לפי נושאים",mins:fix*5,key:"exam|fix"},
+      {topic:"כל הנושאים",kind:"חזרה קלה",label:"חזרה קלה: כרטיסיות ומפת נושאים, בלי חומר חדש",mins:light*5,key:"exam|light"}
+    ]});
+    render();
+  }
+  function totals(){
+    var total=0,doneMins=0,fullDays=0,next=null;
+    plan.forEach(function(day){
+      var dayDone=0;
+      day.blocks.forEach(function(b){
+        total+=b.mins;
+        if(done[b.key]){doneMins+=b.mins;dayDone++;}
+        else if(!next)next=b;
+      });
+      if(day.blocks.length&&dayDone===day.blocks.length)fullDays++;
+    });
+    return {total:total,doneMins:doneMins,fullDays:fullDays,next:next};
+  }
+  function render(){
+    $("#plan-greeting").textContent="ההכנה של "+studentName;
+    var weakNames=topics.filter(function(t){return weak[t.name];}).map(function(t){return t.name;});
+    $("#plan-summary").textContent=days+" ימים · "+fmt(mins)+" ביום · "+styleLabel()+(weakNames.length?" · חיזוק ב: "+weakNames.join(", "):"")+" · בסוף הימים מבחן הכנה";
+    var tabs=$("#plan-day-tabs");tabs.innerHTML="";
+    plan.forEach(function(day,di){
+      var btn=document.createElement("button");
+      var allDone=day.blocks.every(function(b){return done[b.key];});
+      btn.textContent=day.title+(allDone?" ✓":"");
+      if(di===currentDay)btn.className="active";
+      btn.setAttribute("aria-pressed",di===currentDay?"true":"false");
+      btn.addEventListener("click",function(){currentDay=di;render();});
+      tabs.appendChild(btn);
+    });
+    var panel=$("#plan-day-panel");panel.innerHTML="";
+    var day=plan[currentDay];
+    var dayTotal=day.blocks.reduce(function(a,b){return a+b.mins;},0);
+    var head=document.createElement("div");head.className="plan-day";
+    var h=document.createElement("h3");
+    h.innerHTML="<span></span><span class='day-total'></span>";
+    h.children[0].textContent=day.exam?"בסוף הימים — מבחן הכנה":day.title+" — הנושאים של היום";
+    h.children[1].textContent=fmt(dayTotal);
+    head.appendChild(h);
+    panel.appendChild(head);
+    /* group the day's blocks into topic cards: haknaya then practice */
+    var order=[],byTopic={};
+    day.blocks.forEach(function(b){
+      if(!byTopic[b.topic]){byTopic[b.topic]=[];order.push(b.topic);}
+      byTopic[b.topic].push(b);
+    });
+    order.forEach(function(topicName){
+      var card=document.createElement("div");card.className="topic-card";
+      var th=document.createElement("h4");
+      th.innerHTML="<span></span><span class='day-total'></span>";
+      th.children[0].textContent=topicName;
+      th.children[1].textContent=fmt(byTopic[topicName].reduce(function(a,b){return a+b.mins;},0));
+      card.appendChild(th);
+      byTopic[topicName].forEach(function(b){
+        var isDone=!!done[b.key];
+        var row=document.createElement("div");row.className="plan-block"+(isDone?" done":"");
+        var txt=document.createElement("span");txt.className="pb-text";txt.textContent=b.label;
+        var mm=document.createElement("span");mm.className="pb-mins";mm.textContent=fmt(b.mins);
+        var btn=document.createElement("button");btn.className="done-btn";
+        btn.textContent=isDone?"בוצע ✓":"סיימתי";
+        btn.setAttribute("aria-pressed",isDone?"true":"false");
+        btn.setAttribute("aria-label",(isDone?"ביטול סימון: ":"סימון כבוצע: ")+b.topic+", "+b.label);
+        btn.addEventListener("click",function(){done[b.key]=!done[b.key];render();});
+        row.appendChild(txt);row.appendChild(mm);row.appendChild(btn);
+        card.appendChild(row);
+      });
+      if(!day.exam){
+        var inside=document.createElement("p");inside.className="topic-inside";
+        inside.textContent="פתיחת הנושא מציגה רק אותו: לשונית הקניה ואחריה לשונית תרגול.";
+        card.appendChild(inside);
+      }
+      panel.appendChild(card);
+    });
+    var t=totals();
+    var pct=t.total?Math.round(t.doneMins/t.total*100):0;
+    $("#plan-bar").style.width=pct+"%";
+    $("#plan-progress-label").textContent="מד התקדמות: "+pct+"%";
+    var weakest=topics.slice().sort(function(a,b){
+      return (b.weight+(weak[b.name]?3:0))-(a.weight+(weak[a.name]?3:0));
+    })[0];
+    var rows=[
+      ["סך זמן ההכנה",fmt(t.total)+" ב־"+days+" ימים, ובסופם מבחן הכנה"],
+      ["בוצע עד עכשיו",fmt(t.doneMins)+" ("+pct+"%)"],
+      ["נשאר",fmt(t.total-t.doneMins)],
+      ["ימים שהושלמו",t.fullDays+" מתוך "+plan.length],
+      ["הנושא שמקבל הכי הרבה זמן",weakest.name],
+      ["המשימה הבאה",t.next?t.next.topic+" — "+t.next.label:"אין, ההכנה הושלמה"]
+    ];
+    $("#plan-report").innerHTML=rows.map(function(r){
+      return "<li><span>"+r[0]+"</span><b>"+r[1]+"</b></li>";
+    }).join("");
+    var fb;
+    if(pct===100)fb=studentName+", ההכנה הושלמה, כולל מבחן ההכנה. עכשיו רק חזרה קלה ולישון טוב. בהצלחה.";
+    else if(pct===0)fb="מתחילים, "+studentName+", מהנושא שמקבל הכי הרבה זמן, "+weakest.name+": קודם הקניה, אחריה תרגול. הצעד הראשון קטן: "+(t.next?t.next.label+" של "+fmt(t.next.mins):"")+".";
+    else if(pct<40)fb="התחלה טובה, "+studentName+", כבר בוצעו "+fmt(t.doneMins)+". ממשיכים באותו קצב, והמשימה הבאה היא "+t.next.topic+" — "+t.next.label+".";
+    else if(pct<80)fb="יותר מחצי הדרך מאחוריך, "+studentName+". אם שאלה בתרגול לא הולכת, חוזרים ללשונית ההקניה של אותו נושא ומנסים שוב.";
+    else fb="כמעט שם, "+studentName+". נשארו "+fmt(t.total-t.doneMins)+", ובסוף הימים מבחן ההכנה. לא מוסיפים חומר חדש עכשיו.";
+    if(days<=3&&mins<=30&&pct<100)fb+=" הזמן קצר, אז ההכנה מתעדפת את הנושאים החלשים והמרכזיים. אם אפשר להוסיף עוד 15 דקות ביום, זה יעזור.";
+    if((days>=10||mins>=90)&&pct<100)fb+=" יש זמן נדיב, אז ההכנה כוללת סבבי הקניה קצרה ותרגול נוספים במרווחים, בלי חומר חדש.";
+    $("#plan-feedback").textContent=fb;
+  }
+  function wire(id,attr,set){
+    $$("#"+id+" button").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        $$("#"+id+" button").forEach(function(b){b.classList.remove("active");});
+        btn.classList.add("active");
+        set(btn.dataset[attr]);
+      });
+    });
+  }
+  wire("plan-days","days",function(v){days=parseInt(v,10);});
+  wire("plan-mins","mins",function(v){mins=parseInt(v,10);});
+  wire("plan-style","style",function(v){style=v;});
+  $$("#plan-weak button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var on=btn.getAttribute("aria-pressed")!=="true";
+      btn.setAttribute("aria-pressed",on?"true":"false");
+      weak[btn.dataset.topic]=on;
+    });
+  });
+  $("#plan-create").addEventListener("click",function(){
+    studentName=$("#plan-name").value.trim();
+    if(!studentName){
+      $("#plan-error").textContent="רגע, קודם כתבו שם — ואז ניצור את ההכנה.";
+      $("#plan-name").focus();
+      return;
+    }
+    $("#plan-error").textContent="";
+    $("#plan-setup").hidden=true;
+    $("#plan-space").hidden=false;
+    build();
+  });
+  $("#plan-edit").addEventListener("click",function(){
+    $("#plan-space").hidden=true;
+    $("#plan-setup").hidden=false;
+    $("#plan-name").focus();
+  });
+  $("#plan-report-btn").addEventListener("click",function(){
+    var panel=$("#plan-report-panel"),open=panel.hidden;
+    panel.hidden=!open;
+    this.setAttribute("aria-expanded",open?"true":"false");
+  });
+})();
+
+/* visual fraction demo: pie + bar, colored parts = numerator */
+(function(){
+  var pie=$("#frac-pie");if(!pie)return;
+  function slicePath(i,total){
+    var a0=-Math.PI/2+i*2*Math.PI/total,a1=-Math.PI/2+(i+1)*2*Math.PI/total;
+    var x0=60+54*Math.cos(a0),y0=60+54*Math.sin(a0),x1=60+54*Math.cos(a1),y1=60+54*Math.sin(a1);
+    return "M60 60 L"+x0.toFixed(1)+" "+y0.toFixed(1)+" A54 54 0 0 1 "+x1.toFixed(1)+" "+y1.toFixed(1)+" Z";
+  }
+  function draw(n){
+    var total=4,html="";
+    for(var i=0;i<total;i++){
+      html+='<path d="'+slicePath(i,total)+'" fill="'+(i<n?"#ec2c8c":"#f3e2f2")+'" stroke="#ffffff" stroke-width="3"/>';
+    }
+    pie.innerHTML=html;
+    var bar=$("#frac-bar");bar.innerHTML="";
+    for(var j=0;j<total;j++){
+      var seg=document.createElement("i");if(j<n)seg.className="on";bar.appendChild(seg);
+    }
+    $("#frac-label").innerHTML=n+" מתוך 4 חלקים צבועים — השבר הוא "+
+      '<span class="frac"><span class="num">'+n+'</span><span class="den">4</span></span>';
+  }
+  $$("#frac-btns button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      $$("#frac-btns button").forEach(function(b){b.classList.remove("active");});
+      btn.classList.add("active");
+      draw(parseInt(btn.dataset.n,10));
+    });
+  });
+  draw(3);
+})();
+
+/* way picker: three buttons, one way open at a time (no long scroll) */
+var wayBtns=$$(".way-btn");
+function setWay(btn,open){
+  var panel=document.getElementById(btn.dataset.way);
+  panel.hidden=!open;
+  btn.classList.toggle("active",open);
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  btn.querySelector(".sb-state").textContent=open?"פתוח עכשיו — לחצו לסגירה":"לחצו לפתיחה";
+}
+wayBtns.forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var wasOpen=btn.getAttribute("aria-expanded")==="true";
+    wayBtns.forEach(function(b){setWay(b,false);});
+    if(!wasOpen){
+      setWay(btn,true);
+      var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById(btn.dataset.way).scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+    }
+  });
+});
+
+/* space picker: three buttons, one space open at a time */
+var spaceBtns=$$(".space-btn[data-space]");
+function setSpace(btn,open){
+  var panel=document.getElementById(btn.dataset.space);
+  panel.hidden=!open;
+  btn.classList.toggle("active",open);
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  btn.querySelector(".sb-state").textContent=open?"פתוח עכשיו — לחצו לסגירה":"לחצו לפתיחה";
+}
+spaceBtns.forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var wasOpen=btn.getAttribute("aria-expanded")==="true";
+    spaceBtns.forEach(function(b){setSpace(b,false);});
+    if(!wasOpen){
+      setSpace(btn,true);
+      var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById(btn.dataset.space).scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+    }
+  });
+});
+
+/* gift button at the bottom */
+var giftBtn=$("#gift-btn"),giftPanel=$("#gift-panel");
+giftBtn.addEventListener("click",function(){
+  var open=giftPanel.hidden;
+  giftPanel.hidden=!open;
+  giftBtn.setAttribute("aria-expanded",open?"true":"false");
+  if(open){
+    var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    giftPanel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});
+  }
+});
+})();
+</script>
+
+<script>
+/* Skill downloads: all six buttons link to the zip files in assets/
+   with a download attribute, so on GitHub Pages one click downloads
+   the skill directly. This script only shows brief feedback text;
+   it never intercepts the click. */
+(function(){
+"use strict";
+document.querySelectorAll(".dl-skill").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var old=btn.textContent;
+    btn.textContent="ההורדה החלה ✓";
+    setTimeout(function(){btn.textContent=old;},2600);
+  });
+});
+})();
+</script>
+</body>
+</html>
